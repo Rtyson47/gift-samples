@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en-GB">
-<head>
+<head><meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Scroll to Open: a personalised gift page, ready within 24 hours</title>
@@ -9,7 +9,7 @@
 <meta property="og:description" content="Last-minute Christmas present. Order by noon on 23 December, delivered within 24 hours.">
 <!--
   SALES + ORDER PAGE. Placeholders are filled by ../deploy.sh from ../config.env:
-  Scroll to Open £35 #order noon on 23 December hello@example.com
+  Scroll to Open £35 #order noon on 23 December 
   Never edit the filled copy in dist/; edit this file.
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -136,7 +136,7 @@
       <h1>A web page about them, with their present at the end.</h1>
       <p class="lede">You send me some photos and a few stories. I turn them into a private page they scroll through on their phone. It walks through your best moments, then opens an envelope to show what you've got them.</p>
       <div class="ctas">
-        <a class="btn btn-pay" href="#order">Order yours, £35</a>
+        <span class="btn btn-pay" style="opacity:.6;cursor:default">Ordering opens soon</span>
         <a id="sampleBtn" class="btn btn-ghost" href="sample/" target="_blank" rel="noopener">See a full sample</a>
       </div>
       <p class="when"><b>Ready within 24 hours</b> of your order form. You see it first.</p>
@@ -197,7 +197,7 @@
       <p class="eyebrow" style="color:var(--gold)">One page, made by hand</p>
       <div class="price">£35</div>
       <p>Order by noon on 23 December. Ready within 24 hours.</p>
-      <a class="btn btn-pay" href="#order">Order yours</a>
+      <span class="btn btn-pay" style="opacity:.6;cursor:default">Ordering opens soon</span>
       <p class="after">After paying you land on the order form. That's where you upload the photos and tell me the stories.</p>
     </div>
   </div>
@@ -218,14 +218,14 @@
 
 <footer>
   <div class="wrap">
-    <p><b>Scroll to Open</b>. Made by Rich Tyson in the UK. Questions: <a href="mailto:hello@example.com">hello@example.com</a></p>
+    <p><b>Scroll to Open</b>. Made by Rich Tyson in the UK.</p>
     <p>Each page is made to order from your photos and words, so it can't be returned once it's delivered. If the first draft isn't right, tell me and I'll fix it.</p>
   </div>
 </footer>
 
 <div class="paybar" id="paybar">
   <div class="t"><b>£35, ready in 24 hours</b>Order by noon on 23 December</div>
-  <a class="btn btn-pay" href="#order">Order</a>
+  <span class="btn btn-pay" style="opacity:.6;cursor:default">Opens soon</span>
 </div>
 
 <script>
