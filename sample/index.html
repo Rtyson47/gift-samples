@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>For Priya (sample gift page)</title>
+<!-- ============================================================
+  SAMPLE gift-reveal page: made-up couple (Priya and Tom), illustrations only.
+  It is also the TEMPLATE for real orders: see ../build-prompt.md.
+  Sections: intro > where it started > the moments (stamps + tally) >
+  the dream > envelope reveal > lock question > note > outro.
+  Search "EDIT" for every per-order slot. Lock answer here: nigel.
+  New lock hash: open on localhost, run genHash('answer') in the console.
+  Preview:  python3 -m http.server  ->  http://localhost:8000
+============================================================= -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400;1,9..144,500&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#0a1022;
+    --night-2:#121a33;
+    --ivory:#f3ecdf;
+    --ivory-dim:#d3cab9;
+    --gold:#d4af5a;
+    --gold-soft:#a98a45;
+    --tudor:#1f5a44;
+    --tudor-deep:#123829;
+    --steam:#a9b2c3;
+    --ink:#1e1a16;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--night);color:var(--ivory);font-family:'Archivo',sans-serif;overflow-x:hidden}
+  ::selection{background:var(--gold);color:var(--night)}
+  img{display:block}
+
+  .eyebrow{font-size:11px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+  .cue{position:absolute;bottom:max(28px, env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+    display:flex;flex-direction:column;align-items:center;gap:10px;z-index:2;
+    font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--steam)}
+  .cue::after{content:"";width:1px;height:42px;background:linear-gradient(var(--gold), transparent);
+    animation:drip 1.8s ease-in-out infinite}
+  @keyframes drip{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}
+    55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+  section{position:relative}
+  .sticky{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;
+    display:flex;align-items:center;justify-content:center}
+
+  /* photo layers: sharp picture over a blurred copy of itself */
+  .layer{position:absolute;inset:0;opacity:0;will-change:opacity}
+  .layer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+  .layer img.fill{filter:blur(46px) brightness(.45);transform:scale(1.15);object-position:50% 50%}
+  @media (min-aspect-ratio: 4/5){
+    .layer img.pic{object-fit:contain}
+  }
+  .vignette{position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse at center, transparent 48%, rgba(10,16,34,.8) 100%)}
+  .shade{position:absolute;left:0;right:0;bottom:0;height:46%;pointer-events:none;
+    background:linear-gradient(transparent, rgba(10,16,34,.92))}
+
+  /* ---------- 1 · intro ---------- */
+  #intro{height:100vh;height:100dvh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+  #introBg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;transform:scale(1.04)}
+  #intro::after{content:"";position:absolute;inset:0;
+    background:radial-gradient(ellipse at center, rgba(10,16,34,.25) 0%, rgba(10,16,34,.93) 80%)}
+  #intro .inner{padding:0 24px;max-width:760px;position:relative;z-index:1}
+  #intro h1{font-family:'Fraunces',serif;font-style:italic;font-weight:500;
+    font-size:clamp(44px, 9vw, 104px);line-height:1.04;margin:22px 0 18px}
+  #intro .sub{color:var(--ivory-dim);font-size:clamp(15px,2.4vw,19px);letter-spacing:.02em}
+
+  /* ---------- 2 · where it started ---------- */
+  #start{height:220vh}
+  #start .layer{opacity:1}
+  #start .layer img.pic{object-fit:cover;object-position:50% 50%}
+
+  .callout{position:absolute;left:50%;bottom:13%;transform:translateX(-50%) translateY(12px);
+    opacity:0;text-align:center;width:min(86vw,560px);z-index:3;
+    font-family:'Fraunces',serif;font-style:italic;font-size:clamp(22px,4.2vw,34px);line-height:1.25;
+    text-shadow:0 2px 24px rgba(0,0,0,.8);padding-bottom:14px}
+  .callout::after{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);
+    width:34px;height:1px;background:var(--gold)}
+
+  /* ---------- 3 · the moments ---------- */
+  #moments{height:820vh}
+  .cap{position:absolute;left:0;right:0;bottom:max(9vh, calc(env(safe-area-inset-bottom) + 40px));
+    text-align:center;padding:0 22px;opacity:0;z-index:3}
+  .cap .num{font-size:11px;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+  .cap .name{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(30px,6.6vw,58px);
+    line-height:1.05;margin:10px 0 8px;text-shadow:0 2px 30px rgba(0,0,0,.8)}
+  .cap .yrs{font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--ivory-dim)}
+  .stamp{position:absolute;left:50%;top:50%;z-index:4;opacity:0;pointer-events:none;
+    font-family:'Archivo',sans-serif;font-weight:800;text-transform:uppercase;
+    font-size:clamp(30px,8.6vw,88px);letter-spacing:.06em;line-height:1;
+    color:#ff6f61;padding:.18em .36em .14em;
+    border:.08em solid #ff6f61;border-radius:.12em;
+    background:rgba(10,16,34,.72);
+    box-shadow:0 10px 40px rgba(0,0,0,.55), 0 0 0 .05em rgba(10,16,34,.72);
+    white-space:nowrap}
+  .stamp.survived{color:var(--gold);border-color:var(--gold)}
+  /* running tally of the rhyme, top of screen */
+  #rhyme{position:absolute;top:max(18px, env(safe-area-inset-top));left:0;right:0;z-index:5;
+    display:flex;justify-content:center;flex-wrap:wrap;gap:4px 12px;padding:0 14px;
+    font-size:clamp(9px,2.3vw,11px);font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+  #rhyme span{color:rgba(243,236,223,.16);transition:color .4s ease}
+  #rhyme span.on{color:var(--ivory)}
+  #rhyme span.on.red{color:#5ef0a4}
+
+  /* ---------- 4 · the dream ---------- */
+  #dream{height:340vh}
+  #dream .layer img.pic{transform-origin:50% 25%}
+  #dream .fadeout{position:absolute;inset:0;background:var(--night);opacity:0;pointer-events:none;z-index:6}
+
+  /* ---------- 5 · reveal (envelope → ticket) ---------- */
+  #reveal{height:430vh;background:var(--night)}
+  #reveal .sticky{flex-direction:column;gap:26px}
+  #revEyebrow{opacity:0;transform:translateY(10px)}
+  .stage{position:relative;width:min(86vw,430px);aspect-ratio:1.5/1;perspective:1100px;opacity:0;transform:translateY(9vh)}
+  .env-back,.env-pocket,.env-flap{position:absolute;border-radius:7px}
+  .env-back{inset:0;background:linear-gradient(160deg,var(--tudor) 0%,var(--tudor-deep) 100%);
+    box-shadow:0 30px 80px rgba(0,0,0,.6), inset 0 0 0 1px rgba(243,236,223,.07);z-index:1}
+  .ticket{position:absolute;left:4.5%;width:91%;aspect-ratio:2.05/1;top:11%;z-index:2;
+    border-radius:6px;overflow:hidden;color:var(--ink);
+    background:
+      radial-gradient(120% 160% at 18% 0%, #f0d894 0%, transparent 55%),
+      linear-gradient(150deg,#e2c272 0%, var(--gold) 38%, #9c7d36 72%, #d4af5a 100%);
+    box-shadow:0 18px 50px rgba(0,0,0,.55);
+    display:flex;flex-direction:column;justify-content:space-between;
+    padding:clamp(10px,2.6vw,16px) clamp(12px,3vw,18px)}
+  .ticket::before,.ticket::after{content:"";position:absolute;top:6%;bottom:6%;width:0;border-left:2px dashed rgba(30,26,22,.4)}
+  .ticket::before{left:9px}
+  .ticket::after{right:9px}
+  .ticket .t-top{display:flex;justify-content:space-between;align-items:baseline;
+    font-size:clamp(8px,1.9vw,10px);font-weight:700;letter-spacing:.3em;text-transform:uppercase;padding:0 14px}
+  .ticket .t-main{font-family:'Fraunces',serif;font-weight:800;text-align:center;
+    font-size:clamp(40px,11vw,68px);line-height:.9;letter-spacing:.14em;text-indent:.14em}
+  .ticket .t-sub{text-align:center;font-size:clamp(9px,2.1vw,11.5px);letter-spacing:.14em;
+    text-transform:uppercase;font-weight:700;color:#4a3c22;padding:0 14px}
+  .env-pocket{inset:0;z-index:3;
+    background:linear-gradient(170deg,#2a6b52 0%,var(--tudor) 45%,var(--tudor-deep) 100%);
+    clip-path:polygon(0 0, 50% 46%, 100% 0, 100% 100%, 0 100%);
+    box-shadow:inset 0 0 0 1px rgba(243,236,223,.06)}
+  .env-flap{left:0;right:0;top:0;height:52%;z-index:4;transform-origin:top center;
+    background:linear-gradient(180deg,#2d7258 0%, var(--tudor-deep) 100%);
+    clip-path:polygon(0 0, 100% 0, 50% 100%);backface-visibility:hidden}
+  .stage.open .env-flap{z-index:1}
+  .seal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;
+    width:58px;aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #e8cf8e, var(--gold) 55%, #8a6d2c 100%);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Fraunces',serif;font-style:italic;font-weight:600;font-size:24px;color:var(--tudor-deep);
+    box-shadow:0 6px 18px rgba(0,0,0,.45), inset 0 0 0 3px rgba(106,18,32,.25)}
+  #ticketMeta{opacity:0;text-align:center;max-width:min(88vw,520px);
+    font-family:'Fraunces',serif;font-style:italic;font-size:clamp(20px,4.4vw,30px);line-height:1.35}
+  #ticketMeta .small{display:block;margin-top:14px;font-family:'Archivo',sans-serif;font-style:normal;
+    font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+
+  /* ---------- 6 · gate + note ---------- */
+  #gate{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;
+    padding:14vh 24px;transition:min-height .8s ease}
+  .gatebox{text-align:center;max-width:520px;display:flex;flex-direction:column;align-items:center;gap:22px}
+  .gateseal{width:74px;aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #2d7258, var(--tudor) 55%, var(--tudor-deep) 100%);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Fraunces',serif;font-style:italic;font-weight:600;font-size:30px;color:#e8cf8e;
+    box-shadow:0 10px 30px rgba(0,0,0,.5), inset 0 0 0 3px rgba(212,175,90,.3);
+    transition:transform .7s ease, opacity .7s ease}
+  .gateriddle{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(22px,4.6vw,30px);line-height:1.35}
+  .gaterow{display:flex;gap:10px;align-items:center;justify-content:center;width:100%}
+  #gateInput{background:transparent;border:0;border-bottom:1px solid var(--gold-soft);border-radius:0;
+    color:var(--ivory);font-family:'Archivo',sans-serif;font-size:16px;letter-spacing:.18em;
+    text-align:center;padding:10px 6px;width:min(64vw,280px);outline:none}
+  #gateInput:focus{border-bottom-color:var(--gold)}
+  #gateInput::placeholder{color:rgba(176,169,160,.5);letter-spacing:.3em}
+  #gateBtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);cursor:pointer;
+    background:transparent;color:var(--gold);font-size:18px;line-height:1;flex:0 0 auto;
+    transition:background .25s ease,color .25s ease}
+  #gateBtn:hover{background:var(--gold);color:var(--night)}
+  #gateHint{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--steam);
+    opacity:0;transition:opacity .6s ease;min-height:1.4em}
+  #gateHint.show{opacity:.85}
+  .gatebox.wrong{animation:shake .4s ease}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-9px)}50%{transform:translateX(8px)}75%{transform:translateX(-5px)}}
+  #gate.done{min-height:34vh}
+  #gate.done .gateriddle,#gate.done .gaterow,#gate.done #gateHint{display:none}
+  #gate.done .gateseal{transform:scale(1.18) rotate(14deg);opacity:.35}
+
+  #note{display:none;min-height:100vh;min-height:100dvh;align-items:center;justify-content:center;padding:10vh 20px 14vh}
+  #note.show{display:flex}
+  .notecard{width:min(92vw,560px);color:var(--ink);position:relative;transform:rotate(-.4deg);
+    background:radial-gradient(120% 100% at 50% 0%, #fbf5ea 0%, var(--ivory) 55%, #e9dfcb 100%);
+    border-radius:3px;padding:clamp(34px,7vw,58px) clamp(24px,6vw,52px);
+    box-shadow:0 40px 100px rgba(0,0,0,.65), 0 0 0 1px rgba(212,175,90,.3)}
+  .notecard .n-eyebrow{font-size:10px;font-weight:700;letter-spacing:.34em;text-transform:uppercase;
+    color:var(--tudor);text-align:center;margin-bottom:22px}
+  .notecard p.body{font-family:'Fraunces',serif;font-size:clamp(16.5px,3.7vw,19.5px);line-height:1.75;margin:0 0 1em}
+  .notecard .sign{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(19px,4.2vw,23px);text-align:right;margin-top:26px}
+  .notecard .nseal{width:54px;aspect-ratio:1;border-radius:50%;margin:26px auto 0;
+    background:radial-gradient(circle at 35% 30%, #2d7258, var(--tudor) 55%, var(--tudor-deep) 100%);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Fraunces',serif;font-style:italic;font-weight:600;font-size:22px;color:#e8cf8e;
+    box-shadow:inset 0 0 0 2px rgba(212,175,90,.3)}
+
+  /* ---------- 7 · outro ---------- */
+  #outro{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;overflow:hidden;padding:12vh 0 0}
+  #outro .inner{padding:0 24px;position:relative;z-index:1}
+  #outro h2{font-family:'Fraunces',serif;font-style:italic;font-weight:500;font-size:clamp(36px,8vw,84px);line-height:1.08;margin:18px 0 14px}
+  #outro .sub{color:var(--ivory-dim);font-size:clamp(15px,2.4vw,18px)}
+  #confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  #credits{position:relative;z-index:1;margin-top:auto;padding:28px 20px max(20px, env(safe-area-inset-bottom));
+    font-size:10px;line-height:1.6;color:rgba(176,169,160,.55);max-width:640px}
+  #credits a{color:inherit}
+
+  @media (prefers-reduced-motion: reduce){ .cue::after{animation:none} }
+
+  #sampleTag{position:fixed;right:12px;bottom:max(12px, env(safe-area-inset-bottom));z-index:50;
+    font:600 11px/1 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;
+    color:var(--night);background:var(--gold);padding:9px 12px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+  #credits{font-size:12px}
+  #credits a{color:var(--gold)}
+</style>
+</head>
+<body>
+<a id="sampleTag" href="../" target="_top">Sample &middot; get one made</a>
+
+<!-- ================= 1 · INTRO (EDIT: name, line) ================= -->
+<section id="intro">
+  <img id="introBg" src="img/whitby.svg" alt="" onerror="this.style.display='none'">
+  <div class="inner">
+    <p class="eyebrow">For Priya</p>
+    <h1>I got you something.</h1>
+    <p class="sub">But first, five years in five pictures.</p>
+  </div>
+  <div class="cue">scroll</div>
+</section>
+
+<!-- ================= 2 · WHERE IT STARTED (EDIT: photo, two lines) ================= -->
+<section id="start">
+  <div class="sticky">
+    <div class="layer"><img class="pic" src="img/whitby.svg" alt="Whitby harbour at dusk"></div>
+    <div class="vignette"></div>
+    <p class="callout" data-at="0.30">Whitby. October 2019.</p>
+    <p class="callout" data-at="0.72">Chips in the rain. You ate all the scraps.</p>
+  </div>
+</section>
+
+<!-- ================= 3 · THE MOMENTS (EDIT: MOMENTS array in the script) ================= -->
+<section id="moments">
+  <div class="sticky">
+    <div id="queenLayers"></div>
+    <div class="vignette"></div>
+    <div class="shade"></div>
+    <div id="rhyme"></div>
+    <div id="queenCaps"></div>
+  </div>
+</section>
+
+<!-- ================= 4 · THE DREAM (EDIT: photo, two lines that point at the gift) ================= -->
+<section id="dream">
+  <div class="sticky">
+    <div class="layer" id="henryLayer">
+      <img class="fill" src="img/aurora.svg" alt="">
+      <img class="pic" src="img/aurora.svg" alt="The Northern Lights over a snowy cabin">
+    </div>
+    <div class="vignette"></div>
+    <p class="callout" data-at="0.30">And there's one thing you always say.</p>
+    <p class="callout" data-at="0.62">&ldquo;One day, I want to see the Northern Lights.&rdquo;</p>
+    <div class="fadeout" id="henryFade"></div>
+  </div>
+</section>
+
+<!-- ================= 5 · ENVELOPE → TICKET (EDIT: ticket text, seal letter, line under) ================= -->
+<section id="reveal">
+  <div class="sticky">
+    <p class="eyebrow" id="revEyebrow">Go on, open it</p>
+    <div class="stage" id="stage">
+      <div class="env-back"></div>
+      <div class="ticket" id="ticket">
+        <div class="t-top"><span>Norway</span><span>Three nights</span></div>
+        <div class="t-main">TROMS&Oslash;</div>
+        <div class="t-sub">Thursday 4 February 2027 &middot; admit two</div>
+      </div>
+      <div class="env-pocket"></div>
+      <div class="env-flap" id="flap"></div>
+      <div class="seal">T</div>
+    </div>
+    <p id="ticketMeta">
+      One day is February.
+      <span class="small">Troms&oslash; &middot; 4 to 7 February 2027</span>
+    </p>
+  </div>
+</section>
+
+<!-- ================= 6 · THE LOCK (EDIT: question here, hashes in GATE) ================= -->
+<section id="gate">
+  <div class="gatebox" id="gatebox">
+    <div class="gateseal">?</div>
+    <p class="eyebrow">One last lock</p>
+    <p class="gateriddle" id="gateRiddle">This part is just for you.<br>What did we name the tent?</p>
+    <div class="gaterow">
+      <input id="gateInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="answer">
+      <button id="gateBtn" aria-label="unlock">&rarr;</button>
+    </div>
+    <p id="gateHint"></p>
+  </div>
+</section>
+
+<!-- ================= 7 · THE NOTE (EDIT: the buyer's own words) ================= -->
+<section id="note">
+  <div class="notecard">
+    <p class="n-eyebrow">For Priya</p>
+    <p class="body">Priya,</p>
+    <p class="body">Five years ago you let a stranger share your chips in the rain, and I've been trying to keep up with you ever since.</p>
+    <p class="body">You've said &ldquo;one day&rdquo; about the Northern Lights every winter we've known each other. So I booked it. Thermals are on me. Nigel stays at home.</p>
+    <p class="body">Merry Christmas.</p>
+    <p class="sign">Love, Tom x</p>
+    <div class="nseal">T</div>
+  </div>
+</section>
+
+<!-- ================= 8 · OUTRO (EDIT: tally line, sign-off) ================= -->
+<section id="outro">
+  <canvas id="confetti"></canvas>
+  <div class="inner">
+    <p class="eyebrow">Collapsed &middot; adopted &middot; built-ish &middot; passed &middot; married</p>
+    <h2>Pack your thermals.</h2>
+    <p class="sub">Merry Christmas, Priya x</p>
+  </div>
+  <p id="credits">This is a sample page. Priya, Tom and Nigel the tent are made up, so the pictures are illustrations. Your page uses your own photos and your own stories. <a href="../" target="_top">Get one made &rarr;</a></p>
+</section>
+
+<script>
+/* ============================================================
+   THE MOMENTS (EDIT per order: 4-6 of them)
+============================================================ */
+const MOMENTS = [
+  {num:'Snowdonia, 2020', name:'The tent',          yrs:'Our first camping trip. Night one.',      fate:'Collapsed', img:'img/tent.svg'},
+  {num:'Leeds, 2021',     name:'Biscuit came home', yrs:'He chose you. He still does.',           fate:'Adopted',   img:'img/dog.svg'},
+  {num:'The flat, 2022',  name:'The wardrobe',      yrs:'Three screws left over. Still standing.', fate:'Built-ish', img:'img/wardrobe.svg'},
+  {num:'March 2023',      name:'Your driving test', yrs:'Second go. We don\'t talk about the first.', fate:'Passed',  img:'img/car.svg'},
+  {num:'June 2024',       name:'The big day',       yrs:'Best day of my life.',                    fate:'Married',   img:'img/wedding.svg'},
+];
+const GOLD_FATES = ['Married'];  // stamps drawn in gold instead of red
+
+/* ---------- helpers ---------- */
+const clamp = (v,a,b)=>Math.min(b,Math.max(a,v));
+const phase = (p,a,b)=>clamp((p-a)/(b-a),0,1);
+const ease  = t=>t<0.5 ? 2*t*t : 1-Math.pow(-2*t+2,2)/2;
+const pop   = t=>{ const c=1.7; return 1 + (c+1)*Math.pow(t-1,3) + c*Math.pow(t-1,2); }; // overshoot
+const prog  = el=>{
+  const r = el.getBoundingClientRect();
+  const total = el.offsetHeight - innerHeight;
+  return total<=0 ? (r.top<0?1:0) : clamp(-r.top/total,0,1);
+};
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* placeholder if a picture is missing */
+function placeholder(label){
+  const c = document.createElement('canvas'); c.width=900; c.height=1200;
+  const x = c.getContext('2d');
+  const g = x.createLinearGradient(0,0,0,1200); g.addColorStop(0,'#1a2445'); g.addColorStop(1,'#0a1022');
+  x.fillStyle=g; x.fillRect(0,0,900,1200);
+  x.fillStyle='rgba(243,236,223,.35)'; x.textAlign='center'; x.font='600 44px Archivo, sans-serif';
+  x.fillText(label, 450, 560);
+  return c.toDataURL('image/jpeg',.85);
+}
+document.querySelectorAll('img').forEach(im=>{
+  if (im.id==='introBg') return;
+  im.addEventListener('error', ()=>{ im.src = placeholder(im.alt || 'picture'); }, {once:true});
+});
+
+/* ============================================================
+   BUILD THE MOMENT LAYERS
+============================================================ */
+const qLayers = document.getElementById('queenLayers');
+const qCaps = document.getElementById('queenCaps');
+const rhyme = document.getElementById('rhyme');
+const Q = MOMENTS.map((q,i)=>{
+  const layer = document.createElement('div'); layer.className='layer';
+  layer.innerHTML = `<img class="fill" src="${q.img}" alt=""><img class="pic" src="${q.img}" alt="${q.name}">`;
+  layer.querySelectorAll('img').forEach(im=>im.addEventListener('error',()=>{ im.src = placeholder(q.name); },{once:true}));
+  qLayers.appendChild(layer);
+  const cap = document.createElement('div'); cap.className='cap';
+  cap.innerHTML = `<p class="num">${q.num}</p><p class="name">${q.name}</p><p class="yrs">${q.yrs}</p>`;
+  qCaps.appendChild(cap);
+  const stamp = document.createElement('div');
+  stamp.className = 'stamp' + (GOLD_FATES.includes(q.fate) ? ' survived' : '');
+  stamp.textContent = q.fate;
+  qCaps.appendChild(stamp);
+  const word = document.createElement('span'); word.textContent = q.fate;
+  if (GOLD_FATES.includes(q.fate)) word.classList.add('red');
+  rhyme.appendChild(word);
+  return {layer, pic:layer.querySelector('.pic'), cap, stamp, word};
+});
+
+function updateQueens(p){
+  const n = Q.length, slot = 1/n;
+  Q.forEach((q,i)=>{
+    const s = i*slot;
+    const local = (p - s)/slot;                 // 0..1 inside this queen's slot
+    const fadeIn  = i===0 ? ease(phase(p, 0, .03)) : ease(phase(local, -.12, .06));
+    const fadeOut = i===n-1 ? 1 - ease(phase(p, .97, 1)) : 1 - ease(phase(local, .9, 1.06));
+    const o = Math.min(fadeIn, fadeOut);
+    q.layer.style.opacity = o;
+    q.pic.style.transform = `scale(${1.05 - .05*clamp(local,0,1)})`;
+    q.cap.style.opacity = Math.min(ease(phase(local, .04, .2)), fadeOut);
+    q.cap.style.transform = `translateY(${(1-ease(phase(local,.04,.2)))*14}px)`;
+    // the stamp lands
+    const st = phase(local, .36, .5);
+    const tilt = (i%2 ? 7 : -8);
+    q.stamp.style.opacity = st>0 ? Math.min(1, st*3) * fadeOut : 0;
+    q.stamp.style.transform = `translate(-50%,-50%) rotate(${tilt}deg) scale(${st>0 ? 2.2 - 1.2*pop(st) : 2.2})`;
+    q.word.classList.toggle('on', local >= .45);
+  });
+}
+
+/* ---------- callouts ---------- */
+function updateCallouts(section, p){
+  section.querySelectorAll('.callout').forEach(el=>{
+    const d = Math.abs(p - parseFloat(el.dataset.at));
+    const o = clamp(1 - d/0.12, 0, 1);
+    el.style.opacity = o;
+    el.style.transform = `translateX(-50%) translateY(${(1-o)*12}px)`;
+  });
+}
+
+/* ============================================================
+   ENVELOPE → TICKET
+============================================================ */
+const stage = document.getElementById('stage');
+const flap = document.getElementById('flap');
+const seal = document.querySelector('.seal');
+const ticket = document.getElementById('ticket');
+const ticketMeta = document.getElementById('ticketMeta');
+const revEyebrow = document.getElementById('revEyebrow');
+const envBack = document.querySelector('.env-back');
+const envPocket = document.querySelector('.env-pocket');
+
+function updateReveal(p){
+  const enter = ease(phase(p, 0, .16));
+  stage.style.opacity = enter;
+  stage.style.transform = `translateY(${(1-enter)*9}vh)`;
+  revEyebrow.style.opacity = enter * (1 - phase(p,.30,.42));
+  revEyebrow.style.transform = `translateY(${(1-enter)*10}px)`;
+  const sealP = ease(phase(p, .18, .30));
+  seal.style.opacity = 1 - sealP;
+  seal.style.transform = `translate(-50%,-50%) scale(${1 + sealP*.25}) rotate(${sealP*14}deg)`;
+  const flapP = ease(phase(p, .30, .52));
+  flap.style.transform = `rotateX(${flapP*-178}deg)`;
+  stage.classList.toggle('open', flapP > .5);
+  const rise   = ease(phase(p, .52, .78));
+  const settle = ease(phase(p, .78, .92));
+  const ty = -88*rise + 40*settle;
+  ticket.style.transform = `translateY(${ty}%) rotate(${-2.5*rise + 2.5*settle*rise}deg) scale(${.97 + .03*rise + .06*settle})`;
+  ticket.style.boxShadow = `0 ${18+settle*22}px ${50+settle*40}px rgba(0,0,0,.55)`;
+  const envFade = 1 - settle;
+  [envBack, envPocket, flap].forEach(el=>{
+    el.style.opacity = envFade;
+    el.style.transform = (el===flap ? `rotateX(${flapP*-178}deg) ` : '') + `translateY(${settle*16}vh)`;
+  });
+  const metaP = ease(phase(p, .88, 1));
+  ticketMeta.style.opacity = metaP;
+  ticketMeta.style.transform = `translateY(${(1-metaP)*10}px)`;
+}
+
+/* ============================================================
+   MAIN LOOP
+============================================================ */
+const castleSec = document.getElementById('start');
+const queensSec = document.getElementById('moments');
+const henrySec = document.getElementById('dream');
+const henryLayer = document.getElementById('henryLayer');
+const henryPic = henryLayer.querySelector('.pic');
+const henryFade = document.getElementById('henryFade');
+const revealSec = document.getElementById('reveal');
+
+function tick(){
+  updateCallouts(castleSec, prog(castleSec));
+  updateQueens(prog(queensSec));
+  const hp = prog(henrySec);
+  henryLayer.style.opacity = ease(phase(hp, .02, .2));
+  henryPic.style.transform = `scale(${1.12 - .12*ease(phase(hp, 0, .8))})`;
+  updateCallouts(henrySec, hp);
+  henryFade.style.opacity = ease(phase(hp, .84, 1));
+  updateReveal(prog(revealSec));
+  requestAnimationFrame(tick);
+}
+
+/* ============================================================
+   CONFETTI
+============================================================ */
+const io = new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting && e.target.id==='outro') fireConfetti(); });
+},{threshold:.35});
+io.observe(document.getElementById('outro'));
+
+let confettiDone = false;
+function fireConfetti(){
+  if (confettiDone || reduced) return; confettiDone = true;
+  const c = document.getElementById('confetti');
+  const x = c.getContext('2d');
+  const dpr = Math.min(devicePixelRatio||1,2);
+  c.width = c.clientWidth*dpr; c.height = c.clientHeight*dpr;
+  const colors = ['#e8c06a','#f3ecdf','#5ef0a4','#8f7dff'];
+  const bits = Array.from({length:120},()=>({
+    px: Math.random()*c.width, py: -20 - Math.random()*c.height*.5,
+    vx:(Math.random()-.5)*1.6*dpr, vy:(1.4+Math.random()*2.4)*dpr,
+    w:(4+Math.random()*5)*dpr, h:(7+Math.random()*9)*dpr,
+    rot:Math.random()*Math.PI, vr:(Math.random()-.5)*.18,
+    col: colors[Math.random()*colors.length|0],
+  }));
+  const t0 = performance.now();
+  (function anim(t){
+    x.clearRect(0,0,c.width,c.height);
+    bits.forEach(b=>{
+      b.px+=b.vx; b.py+=b.vy; b.rot+=b.vr; b.vy+=.015*dpr;
+      x.save(); x.translate(b.px,b.py); x.rotate(b.rot);
+      x.fillStyle=b.col; x.fillRect(-b.w/2,-b.h/2,b.w,b.h); x.restore();
+    });
+    if(t - t0 < 4200) requestAnimationFrame(anim); else x.clearRect(0,0,c.width,c.height);
+  })(t0);
+}
+
+/* ============================================================
+   THE LOCK → NOTE
+   Only a SHA-256 hash of the answer is in the page. To set it:
+   open the page on localhost, run  genHash('answer')  in the console,
+   paste the printed hash below. Add variants; any of them unlocks.
+   Sample answer: nigel
+============================================================ */
+const GATE = {
+  hashes: [
+    'ac104ff596d79b3a890e851b9f80fdc4c0690ea00c5bb9a28e3d80a7f680cad6', // nigel
+    '1bae8f89ebd04b87b43f8dc680c89f1af955b9f2df9d3903bc52481a579c8d2c', // nige
+  ],
+  hint: 'sample page: the answer is nigel', // shows after 3 misses
+};
+const normAns = s => s.toLowerCase().replace(/[^a-z0-9]/g,'');
+async function sha256hex(s){
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+window.genHash = async s => { const h = await sha256hex(normAns(s)); console.log(h); return h; };
+
+const gateSec = document.getElementById('gate');
+const gatebox = document.getElementById('gatebox');
+const gateInput = document.getElementById('gateInput');
+const gateBtn = document.getElementById('gateBtn');
+const gateHint = document.getElementById('gateHint');
+const noteSec = document.getElementById('note');
+let gateTries = 0;
+async function tryGate(){
+  const v = normAns(gateInput.value);
+  if(!v) return;
+  const h = await sha256hex(v);
+  if (GATE.hashes.includes(h)){
+    gateSec.classList.add('done');
+    noteSec.classList.add('show');
+    setTimeout(()=> noteSec.scrollIntoView({behavior: reduced ? 'auto' : 'smooth'}), 450);
+  } else {
+    gateTries++;
+    gatebox.classList.remove('wrong'); void gatebox.offsetWidth; gatebox.classList.add('wrong');
+    if (gateTries >= 3){ gateHint.textContent = GATE.hint; gateHint.classList.add('show'); }
+    gateInput.select();
+  }
+}
+gateBtn.addEventListener('click', tryGate);
+gateInput.addEventListener('keydown', e=>{ if(e.key==='Enter') tryGate(); });
+
+// inside the sales page's phone frame, hide the "get one made" pill
+const sampleTag = document.getElementById('sampleTag');
+if (sampleTag) {
+  if (window.top !== window.self) sampleTag.style.display = 'none';
+  else { // only on the intro screen, so it never covers a caption
+    sampleTag.style.transition = 'opacity .3s ease';
+    const showTag = () => { const on = scrollY < innerHeight*0.4; sampleTag.style.opacity = on ? 1 : 0; sampleTag.style.pointerEvents = on ? 'auto' : 'none'; };
+    addEventListener('scroll', showTag, {passive:true}); showTag();
+  }
+}
+
+/* fit the ticket's place name to the ticket: current size is the maximum, shrink for long words */
+(function(){
+  const el = document.querySelector('.ticket .t-main');
+  if (!el) return;
+  function fit(){
+    el.style.fontSize = ''; el.style.whiteSpace = 'nowrap';
+    const w = el.clientWidth; if (!w) return;
+    let size = parseFloat(getComputedStyle(el).fontSize);
+    for (let i = 0; i < 4 && el.scrollWidth > w; i++){
+      size = Math.floor(size * w / el.scrollWidth * 0.98 * 10) / 10;
+      el.style.fontSize = size + 'px';
+    }
+  }
+  fit();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  addEventListener('load', fit);
+  addEventListener('resize', fit);
+})();
+
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

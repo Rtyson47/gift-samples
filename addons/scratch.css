@@ -1,0 +1,17 @@
+/* Scratch-off card add-on: see scratch.js for how to switch it on. */
+.sc-foil{position:absolute;inset:0;width:100%;height:100%;z-index:5;border-radius:inherit;
+  pointer-events:none;touch-action:auto;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+  transition:opacity .6s ease}
+/* armed: the foil takes the finger and the page must not scroll under it */
+.sc-card.sc-armed{touch-action:none}
+.sc-card.sc-armed .sc-foil{pointer-events:auto;touch-action:none;cursor:grab}
+.sc-card.sc-armed .sc-foil:active{cursor:grabbing}
+.sc-card.sc-done{touch-action:auto}
+.sc-card.sc-done .sc-foil{opacity:0;pointer-events:none}
+.sc-btn{font:600 12px/1 'Archivo',system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold,#d4af5a);background:transparent;border:1px solid currentColor;border-radius:999px;
+  padding:12px 18px;min-height:44px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .5s ease}
+.sc-btn.sc-show,.sc-btn:focus-visible{opacity:1;pointer-events:auto;position:relative;z-index:50} /* above any envelope layer the page draws (2026-12-17: .env-pocket covered it on phones) */
+.sc-btn:disabled{display:none}
+.sc-burst{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:60}
+@media (prefers-reduced-motion: reduce){.sc-foil,.sc-btn{transition:none}}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" preserveAspectRatio="xMidYMid slice">
+<rect width="900" height="1200" fill="#cfd8d3"/>
+<rect y="860" width="900" height="340" fill="#a87b52"/>
+<g stroke="#946a45" stroke-width="3"><line x1="0" y1="930" x2="900" y2="930"/><line x1="0" y1="1010" x2="900" y2="1010"/><line x1="0" y1="1100" x2="900" y2="1100"/></g>
+<rect x="560" y="180" width="200" height="260" fill="#e9efe9" stroke="#b2bcb6" stroke-width="10"/>
+<path d="M600 400 L640 320 L680 370 L700 340 L730 400 Z" fill="#9db3a8"/>
+<g transform="rotate(-4 380 760)"><rect x="160" y="560" width="440" height="320" fill="#c9a06c"/><rect x="160" y="560" width="440" height="40" fill="#b48a57"/><rect x="330" y="560" width="100" height="320" fill="#e3d3a8" opacity=".55"/>
+<text x="380" y="760" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="40" fill="#6b4e2e">WARDROBE</text><text x="380" y="806" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" fill="#6b4e2e">box 1 of 4</text></g>
+<g transform="rotate(8 680 840)"><rect x="560" y="720" width="260" height="170" fill="#bf9562"/><text x="690" y="820" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="28" fill="#6b4e2e">2 of 4</text></g>
+<path d="M200 1000 L320 1000 L320 1060" stroke="#4b5560" stroke-width="16" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<g fill="#8a939b"><rect x="520" y="990" width="60" height="12" rx="6" transform="rotate(20 550 996)"/><circle cx="520" cy="985" r="12"/><rect x="620" y="1040" width="60" height="12" rx="6" transform="rotate(-30 650 1046)"/><circle cx="620" cy="1060" r="12"/><rect x="700" y="990" width="60" height="12" rx="6" transform="rotate(70 730 996)"/><circle cx="725" cy="965" r="12"/></g>
+</svg>
