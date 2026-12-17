@@ -1,1 +1,252 @@
-<!DOCTYPE html><meta http-equiv="refresh" content="0;url=sample/"><meta name="robots" content="noindex">
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scroll to Open: a personalised gift page, ready within 24 hours</title>
+<meta name="description" content="Send photos and a few stories. Within 24 hours you get a private web page about them that ends by revealing their present. £35.">
+<meta property="og:title" content="Scroll to Open: a web page about them, with their present at the end">
+<meta property="og:description" content="Last-minute Christmas present. Order by noon on 23 December, delivered within 24 hours.">
+<!--
+  SALES + ORDER PAGE. Placeholders are filled by ../deploy.sh from ../config.env:
+  Scroll to Open £35 #order noon on 23 December hello@example.com
+  Never edit the filled copy in dist/; edit this file.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,400;1,9..144,500&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#f7f1e6; --paper:#fffaf1; --ink:#14192b; --ink-2:#4a4f61;
+    --green:#1f5a44; --green-2:#174634; --gold:#d9a943; --line:#e6dccb;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--cream);color:var(--ink);font-family:'Archivo',sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:var(--green)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{font-family:'Fraunces',serif;font-weight:700;line-height:1.12;letter-spacing:-.01em}
+  h1{font-size:clamp(34px,7.4vw,58px)}
+  h2{font-size:clamp(26px,5vw,38px);margin-bottom:18px}
+  h3{font-size:20px;margin-bottom:6px}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--green)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;
+    font-weight:700;font-size:17px;text-decoration:none;transition:transform .15s ease, background .15s ease}
+  .btn:active{transform:scale(.98)}
+  .btn-pay{background:var(--green);color:#fff;box-shadow:0 8px 24px rgba(31,90,68,.28)}
+  .btn-pay:hover{background:var(--green-2)}
+  .btn-ghost{color:var(--ink);border:1.5px solid var(--ink)}
+  .btn-ghost:hover{background:var(--ink);color:var(--cream)}
+
+  /* top strip */
+  .strip{background:var(--ink);color:var(--cream);text-align:center;font-size:14px;font-weight:600;padding:10px 16px}
+  .strip b{color:var(--gold)}
+
+  /* hero */
+  .hero{padding:44px 0 56px}
+  .hero .grid{display:grid;gap:40px;align-items:center}
+  .hero h1{margin:14px 0 16px}
+  .hero .lede{font-size:clamp(17px,2.4vw,20px);color:var(--ink-2);max-width:34em}
+  .ctas{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 14px}
+  .when{font-size:15px;color:var(--ink-2)}
+  .when b{color:var(--ink)}
+
+  /* phone with the live sample */
+  .phone{justify-self:center;width:min(300px,82vw);aspect-ratio:9/18.5;border-radius:42px;background:#0b0f1d;padding:38px 12px 12px;
+    box-shadow:0 30px 70px rgba(20,25,43,.35), inset 0 0 0 2px #2a3047;position:relative}
+  .phone iframe{width:100%;height:100%;border:0;border-radius:32px;background:#0a1022;display:block}
+  .phone .notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:84px;height:22px;border-radius:12px;background:#0b0f1d;z-index:2}
+  .phone-cap{text-align:center;font-size:14px;color:var(--ink-2);margin-top:14px}
+  /* sample switcher above the phone */
+  .switch{display:flex;justify-content:center;gap:6px;margin:0 auto 16px;padding:4px;width:max-content;max-width:100%;
+    background:var(--paper);border:1px solid var(--line);border-radius:999px}
+  .switch button{font:600 14px/1 'Archivo',sans-serif;color:var(--ink-2);background:none;border:0;border-radius:999px;
+    padding:10px 14px;min-height:40px;cursor:pointer;white-space:nowrap}
+  .switch button[aria-selected="true"]{background:var(--ink);color:var(--cream)}
+  .anything{font-size:15px;color:var(--ink-2);margin-top:10px}
+
+  .two>div+div{margin-top:56px}
+  section.band{padding:56px 0;border-top:1px solid var(--line)}
+  .paper{background:var(--paper)}
+
+  /* why */
+  .why{display:grid;gap:22px}
+  .why p{color:var(--ink-2)}
+
+  /* what you get */
+  .gets{list-style:none;display:grid;gap:14px}
+  .gets li{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px 16px 52px;position:relative}
+  .gets li::before{content:"";position:absolute;left:18px;top:20px;width:20px;height:20px;border-radius:50%;
+    background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 6.5' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+  .gets b{display:block}
+  .gets span{color:var(--ink-2);font-size:16px}
+
+  /* steps */
+  .steps{list-style:none;counter-reset:s;display:grid;gap:18px}
+  .steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+  .steps li::before{content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--cream);
+    display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:700;font-size:20px}
+  .steps p{color:var(--ink-2)}
+
+  /* price box */
+  .pricebox{background:var(--ink);color:var(--cream);border-radius:22px;padding:34px 24px;text-align:center}
+  .pricebox .price{font-family:'Fraunces',serif;font-size:clamp(44px,10vw,64px);font-weight:700;line-height:1;margin:10px 0 8px;color:var(--gold)}
+  .pricebox p{color:#c9cede}
+  .pricebox .btn-pay{background:var(--gold);color:var(--ink);box-shadow:none;margin:22px 0 14px;width:min(100%,360px)}
+  .pricebox .btn-pay:hover{background:#e8bd5c}
+  .pricebox .after{font-size:15px;max-width:30em;margin:0 auto}
+
+  /* faq */
+  details{border-bottom:1px solid var(--line);padding:16px 0}
+  summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-family:'Fraunces',serif;font-size:24px;line-height:1;color:var(--green)}
+  details[open] summary::after{content:"−"}
+  details p{color:var(--ink-2);margin-top:10px}
+
+  footer{padding:40px 0 60px;font-size:14px;color:var(--ink-2);border-top:1px solid var(--line)}
+  footer p+p{margin-top:8px}
+
+  /* sticky pay bar on phones */
+  .paybar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(247,241,230,.96);backdrop-filter:blur(8px);
+    border-top:1px solid var(--line);padding:10px 16px max(10px, env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;
+    transform:translateY(110%);transition:transform .3s ease}
+  .paybar.show{transform:none}
+  .paybar .t{font-size:14px;line-height:1.3;flex:1}
+  .paybar .t b{display:block;font-size:16px}
+  .paybar .btn{min-height:46px;padding:0 20px;font-size:16px}
+
+  @media (min-width:860px){
+    .hero .grid{grid-template-columns:1.15fr .85fr}
+    .why{grid-template-columns:repeat(3,1fr)}
+    .paybar{display:none}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+    .two>div+div{margin-top:0}
+  }
+</style>
+</head>
+<body>
+
+<div class="strip">Order by <b>noon on 23 December</b> and it's ready within 24 hours</div>
+
+<header class="hero">
+  <div class="wrap grid">
+    <div>
+      <p class="eyebrow">A last-minute Christmas present</p>
+      <h1>A web page about them, with their present at the end.</h1>
+      <p class="lede">You send me some photos and a few stories. I turn them into a private page they scroll through on their phone. It walks through your best moments, then opens an envelope to show what you've got them.</p>
+      <div class="ctas">
+        <a class="btn btn-pay" href="#order">Order yours, £35</a>
+        <a id="sampleBtn" class="btn btn-ghost" href="sample/" target="_blank" rel="noopener">See a full sample</a>
+      </div>
+      <p class="when"><b>Ready within 24 hours</b> of your order form. You see it first.</p>
+      <p class="anything">It can be built around anything: your own photos, drawings, or a theme they love, like Henry VIII and his six wives.</p>
+    </div>
+    <div>
+      <div class="switch" role="tablist" aria-label="Choose a sample">
+        <button type="button" role="tab" aria-selected="true" data-src="sample/" data-name="drawn sample">Drawn</button>
+        <button type="button" role="tab" aria-selected="false" data-src="sample-photos/" data-name="photo sample">Your photos</button>
+        <button type="button" role="tab" aria-selected="false" data-src="sample-tudor/" data-name="Henry VIII sample">A theme</button>
+      </div>
+      <div class="phone"><div class="notch"></div><iframe id="sampleFrame" src="sample/" title="Sample gift page" loading="lazy"></iframe></div>
+      <p class="phone-cap">That's the <span id="sampleName">drawn sample</span>. Scroll inside the phone, or <a id="sampleFull" href="sample/" target="_blank" rel="noopener">open it full screen</a>.</p>
+    </div>
+  </div>
+</header>
+
+<section class="band paper">
+  <div class="wrap">
+    <h2>Why it works when you're short on time</h2>
+    <div class="why">
+      <div><h3>The present can be anything</h3><p>Tickets, a trip, a voucher, a day out, "I'm cooking". The page is how they find out.</p></div>
+      <div><h3>It still lands on the day</h3><p>If the real present won't arrive before Christmas, this is what they open instead. Print the card, put it under the tree.</p></div>
+      <div><h3>It's about the two of you</h3><p>Your photos, your in-jokes, a question only they can answer, then a note from you. Nobody else has one like it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap two">
+    <div>
+      <h2>What you get</h2>
+      <ul class="gets">
+        <li><b>Their own private page</b><span>At a random link only you can share. It isn't on Google.</span></li>
+        <li><b>Your story in five moments</b><span>Your photos, one line each, in the order they happened.</span></li>
+        <li><b>The envelope</b><span>It opens as they scroll and shows the present.</span></li>
+        <li><b>A lock only they can open</b><span>A question about the two of you. The right answer opens your note.</span></li>
+        <li><b>A printable card</b><span>A6, their name and a QR code that opens the page.</span></li>
+        <li><b>One round of changes</b><span>Tell me what to change in the first draft and I'll fix it.</span></li>
+      </ul>
+    </div>
+    <div>
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><div><h3>Pay</h3><p>£35, by card, Apple Pay or Google Pay.</p></div></li>
+        <li><div><h3>Fill in the form</h3><p>About 10 minutes. You'll go straight to it after paying. Have 5 to 10 photos ready.</p></div></li>
+        <li><div><h3>Get the first draft</h3><p>By email, within 24 hours of your form. Open it on your phone before they do.</p></div></li>
+        <li><div><h3>Ask for changes</h3><p>Words, photos, order. One round, usually back the same day.</p></div></li>
+        <li><div><h3>Give it to them</h3><p>Send them the link, or print the card and wrap it.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band paper" id="order">
+  <div class="wrap">
+    <div class="pricebox">
+      <p class="eyebrow" style="color:var(--gold)">One page, made by hand</p>
+      <div class="price">£35</div>
+      <p>Order by noon on 23 December. Ready within 24 hours.</p>
+      <a class="btn btn-pay" href="#order">Order yours</a>
+      <p class="after">After paying you land on the order form. That's where you upload the photos and tell me the stories.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap" style="max-width:760px">
+    <h2>Questions</h2>
+    <details><summary>Who makes it?</summary><p>I do. I'm Rich. I've made six of these for family and friends, and this Christmas I'm making them for other people too. Each one is built by hand, with AI tools doing the heavy lifting.</p></details>
+    <details><summary>Do they need an app?</summary><p>No. It's a web page. It opens on any phone, tablet or laptop.</p></details>
+    <details><summary>Who can see it?</summary><p>Anyone you give the link to, and nobody else. The address is long and random, the page tells search engines not to list it, and nothing links to it. Ask and I'll take it down.</p></details>
+    <details><summary>What happens to my photos?</summary><p>They're used for your page and nothing else. I don't post them or reuse them. Email me and I'll delete them and the page.</p></details>
+    <details><summary>What should the present be?</summary><p>Whatever you've already got them, or are about to book. It works best for something they don't see coming: tickets, a trip, a night out, a puppy (please check first).</p></details>
+    <details><summary>Can I see it before they do?</summary><p>Yes. The first draft comes to you. Nothing goes to them until you send it.</p></details>
+    <details><summary>What if I need it faster?</summary><p>Order and email me straight after. If I can do it sooner, I will.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>Scroll to Open</b>. Made by Rich Tyson in the UK. Questions: <a href="mailto:hello@example.com">hello@example.com</a></p>
+    <p>Each page is made to order from your photos and words, so it can't be returned once it's delivered. If the first draft isn't right, tell me and I'll fix it.</p>
+  </div>
+</footer>
+
+<div class="paybar" id="paybar">
+  <div class="t"><b>£35, ready in 24 hours</b>Order by noon on 23 December</div>
+  <a class="btn btn-pay" href="#order">Order</a>
+</div>
+
+<script>
+  // sample switcher: swap the phone's page and the full-screen link
+  const frame = document.getElementById('sampleFrame');
+  document.querySelectorAll('.switch button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.switch button').forEach(x => x.setAttribute('aria-selected', x === b));
+    frame.src = b.dataset.src;
+    document.getElementById('sampleFull').href = b.dataset.src;
+    document.getElementById('sampleBtn').href = b.dataset.src;
+    document.getElementById('sampleName').textContent = b.dataset.name;
+  }));
+
+  // show the pay bar on phones once the hero buttons have scrolled away
+  const bar = document.getElementById('paybar');
+  const ctas = document.querySelector('.ctas');
+  const price = document.getElementById('order');
+  let ctasGone = false, priceOn = false;
+  const set = ()=> bar.classList.toggle('show', ctasGone && !priceOn);
+  new IntersectionObserver(([e])=>{ ctasGone = !e.isIntersecting && e.boundingClientRect.top < 0; set(); }).observe(ctas);
+  new IntersectionObserver(([e])=>{ priceOn = e.isIntersecting; set(); }).observe(price);
+</script>
+</body>
+</html>
