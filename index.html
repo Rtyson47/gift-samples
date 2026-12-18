@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en-GB" data-express="on" data-price="£20">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Drumroll: a personalised gift page, ready within 24 hours</title>
-<meta name="description" content="Haven't got them anything yet, or they've got everything? Send photos and a few stories and I'll make a private web page about them that ends by revealing their present. £20 until noon on 23 December, ready within 24 hours of paying.">
+<meta name="description" content="Haven't got them anything yet, or they've got everything? Send photos and a few stories and I'll make a private web page about them that ends by revealing their present. £20 within 24 hours of paying, or £35 within 3 hours. Orders close at midnight on 24 December.">
 <meta property="og:title" content="Drumroll: a web page about them, with their present at the end">
-<meta property="og:description" content="A last-minute Christmas present. £20 until noon on 23 December, ready within 24 hours of paying.">
+<meta property="og:description" content="A last-minute Christmas present. £20 within 24 hours of paying, or £35 within 3 hours. Orders close at midnight on 24 December.">
 <!-- Share preview for WhatsApp, Messenger and Facebook (audit note 2). og:url and og:image are the GitHub Pages
      address the page is published at today (PUBLISH.md); change both if it moves to Cloudflare Pages.
      og.png is site/og.png, 1200 x 630: it must sit next to index.html wherever the page is published. -->
@@ -102,7 +102,18 @@
 
   /* price box */
   .pricebox{background:var(--ink);color:var(--cream);border-radius:22px;padding:34px 24px;text-align:center}
-  .pricebox .price{font-family:'Fraunces',serif;font-size:clamp(44px,10vw,64px);font-weight:700;line-height:1;margin:10px 0 8px;color:var(--gold)}
+  .pricebox .price{font-family:'Fraunces',serif;font-size:clamp(40px,9vw,60px);font-weight:700;line-height:1;margin:8px 0 8px;color:var(--gold)}
+  /* two tiers side by side (PRICING.md, Rich 2026-12-18); Express hides with EXPRESS="off" */
+  .tiers{display:flex;gap:12px;justify-content:center;margin-top:16px}
+  .tier{flex:1 1 0;max-width:340px;border:1px solid #2e3550;border-radius:16px;padding:18px 12px 16px;display:flex;flex-direction:column;align-items:center}
+  .tier h3{font-family:'Archivo',sans-serif;font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--cream);margin:0}
+  .tier p{font-size:15px;line-height:1.4;flex:1}
+  .tier .btn-pay{margin:16px 0 0;width:100%;min-height:48px;padding:0 12px;font-size:16px}
+  .tier.exp .btn-pay{background:transparent;color:var(--gold);border:1.5px solid var(--gold)}
+  .tier.exp .btn-pay:hover{background:var(--gold);color:var(--ink)}
+  [data-express="off"] .exp{display:none !important}
+  [data-express="on"] .noexp{display:none !important}
+  [data-price="£35"] .launch{display:none !important}
   .pricebox p{color:#c9cede}
   .pricebox .was{font-size:.5em;color:#8f96ad;font-weight:500;margin-right:.15em;vertical-align:.35em}
   .pricebox .btn-pay{background:var(--gold);color:var(--ink);box-shadow:none;margin:22px 0 14px;width:min(100%,360px)}
@@ -157,7 +168,7 @@
 </head>
 <body>
 
-<div class="strip"><b>£20</b> launch price until noon on 23 December (usually £35). Ready within 24 hours of paying.</div>
+<div class="strip"><b>£20</b> within 24 hours of paying<span class="exp">, or <b>£35</b> within 3 hours</span>.<span class="launch"> Launch price until noon on 23 December (usually £35).</span></div>
 
 <header class="hero">
   <div class="wrap grid">
@@ -167,10 +178,10 @@
       <p class="h1-sub">Or have they already got everything?</p>
       <p class="lede">Book them a day out, a trip or a meal, and I'll make the part they open. It's a private web page of your photos and stories that they scroll through on their phone, and it ends by showing the present.</p>
       <div class="ctas">
-        <a class="btn btn-pay" href="https://tally.so/r/q5Bga5">Order yours, £20</a>
+        <a class="btn btn-pay" href="https://tally.so/r/q5Bga5">Order yours, from £20</a>
         <a id="sampleBtn" class="btn btn-ghost" href="sample/" target="_blank" rel="noopener">See a full sample</a>
       </div>
-      <p class="when"><b>Ready within 24 hours of paying.</b> You see it before they do.</p>
+      <p class="when"><b>Ready within 24 hours of paying<span class="exp">, or within 3 hours with Express</span>.</b> You see it before they do.</p>
       <p class="anything">It can be built around anything: your own photos, drawings, or a theme they love, like Henry VIII and his six wives.</p>
     </div>
     <div>
@@ -190,7 +201,7 @@
   <div class="wrap">
     <h2>Who it's for</h2>
     <div class="why">
-      <div><h3>You've left it late</h3><p>Fill in the form tonight and the page is ready within 24 hours of paying. Book the present, or decide what it'll be, and the page is how they find out.</p></div>
+      <div><h3>You've left it late</h3><p>Fill in the form tonight and the page is ready within 24 hours of paying<span class="exp">, or within 3 hours with Express</span>. Book the present, or decide what it'll be, and the page is how they find out.</p></div>
       <div><h3>They've already got everything</h3><p>Give them a day out, a trip, tickets or a meal you'll cook. The page is built from your photos and in-jokes, so there's still something to open on the day.</p></div>
       <div><h3>The present is only an email</h3><p>Print the card with the QR code and put it under the tree with the booking. If they're far away, send them the link and it opens on their phone.</p></div>
     </div>
@@ -268,8 +279,8 @@
       <h2>How it works</h2>
       <ol class="steps">
         <li><div><h3>Fill in the form</h3><p>About 10 minutes. Have 5 to 10 photos ready. Phone photos are fine.</p></div></li>
-        <li><div><h3>Pay</h3><p>I email you a pay link for £20 within a few hours, by Monzo, or Wise or bank transfer if you'd rather. I start once it's paid.</p></div></li>
-        <li><div><h3>Get the first draft</h3><p>By email, within 24 hours of paying. Open it on your phone before they do.</p></div></li>
+        <li><div><h3>Pay</h3><p>I email you a pay link<span class="exp"> for Standard or Express, whichever you picked on the form</span>. Monzo, or Wise or bank transfer if you'd rather. I start once it's paid.</p></div></li>
+        <li><div><h3>Get the first draft</h3><p>By email, within 24 hours of paying<span class="exp"> (3 hours for Express)</span>. Open it on your phone before they do.</p></div></li>
         <li><div><h3>Ask for changes</h3><p>Words, photos, order. One round, usually back the same day.</p></div></li>
         <li><div><h3>Give it to them</h3><p>Send them the link, or print the card and wrap it.</p></div></li>
       </ol>
@@ -280,12 +291,25 @@
 <section class="band paper" id="order">
   <div class="wrap">
     <div class="pricebox">
-      <p class="eyebrow" style="color:var(--gold)">Launch price until noon on 23 December</p>
-      <!-- "usually £35": Rich confirmed 2026-12-18 that £35 is the price after Christmas. Change both if that changes. -->
-      <div class="price"><s class="was" aria-label="usually £35">£35</s> £20</div>
-      <p>One page, made by hand. Ready within 24 hours of paying.</p>
-      <a class="btn btn-pay" href="https://tally.so/r/q5Bga5">Order yours</a>
-      <p class="after">You fill in the order form first: the photos, the stories and what the present is. I email you a pay link (Monzo, or Wise or bank transfer if you'd rather), and I start once it's paid.</p>
+      <p class="eyebrow launch" style="color:var(--gold)">Launch price until noon on 23 December</p>
+      <!-- Prices: PRICING.md, Rich 2026-12-18. "usually £35" (T-881) sits on Standard only and hides itself (.launch)
+           once PRICE is £35 at noon on 23 December. Express hides with EXPRESS="off" in config.env. -->
+      <div class="tiers">
+        <div class="tier">
+          <h3>Standard</h3>
+          <div class="price"><s class="was launch" aria-label="usually £35">£35</s> £20</div>
+          <p>Ready within 24 hours of paying.</p>
+          <a class="btn btn-pay" href="https://tally.so/r/q5Bga5">Order Standard</a>
+        </div>
+        <div class="tier exp">
+          <h3>Express</h3>
+          <div class="price">£35</div>
+          <p>Ready within 3 hours of paying. Express orders go first.</p>
+          <a class="btn btn-pay" href="https://tally.so/r/q5Bga5">Order Express</a>
+        </div>
+      </div>
+      <p class="after" style="margin-top:20px">Orders close at midnight on 24 December.<span class="exp"> Ordering on the 24th and need it by Christmas morning? Pick Express.</span></p>
+      <p class="after" style="margin-top:10px">You fill in the order form first: the photos, the stories and what the present is<span class="exp">, and whether you want Standard or Express</span>. I email you a pay link (Monzo, or Wise or bank transfer if you'd rather), and I start once it's paid.</p>
     </div>
   </div>
 </section>
@@ -299,7 +323,8 @@
     <details><summary>What happens to my photos?</summary><p>They're used for your page and nothing else. I don't post them or reuse them. Email me and I'll delete them and the page.</p></details>
     <details><summary>What should the present be?</summary><p>Whatever you've already got them, or are about to book. It works best for something they don't see coming: tickets, a trip, a night out, a puppy (please check first). There are <a href="#ideas">ideas by budget</a> further up.</p></details>
     <details><summary>Can I see it before they do?</summary><p>Yes. The first draft comes to you. Nothing goes to them until you send it.</p></details>
-    <details><summary>What if I need it faster?</summary><p>Fill in the form and email me straight after. If I can do it sooner, I will.</p></details>
+    <details class="exp"><summary>What if I need it faster?</summary><p>Pick Express on the form. It's £35 and ready within 3 hours of paying, because Express orders go first.</p></details>
+    <details class="noexp"><summary>What if I need it faster?</summary><p>Fill in the form and email me straight after. If I can do it sooner, I will.</p></details>
   </div>
 </section>
 
@@ -311,7 +336,7 @@
 </footer>
 
 <div class="paybar" id="paybar">
-  <div class="t"><b>£20 until noon on 23 December</b>Ready within 24 hours of paying</div>
+  <div class="t"><b>£20 in 24 hours<span class="exp">, £35 in 3 hours</span></b>Orders close midnight on 24 December</div>
   <a class="btn btn-pay" href="https://tally.so/r/q5Bga5">Order</a>
 </div>
 
