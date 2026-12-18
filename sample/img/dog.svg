@@ -17,7 +17,14 @@
 </g>
 <circle cx="330" cy="755" r="7" fill="#f3c98b"/>
 <circle cx="262" cy="800" r="11" fill="#1c1410"/>
-<path d="M336 858 Q381 866 410 828" stroke="#e33b4a" stroke-width="12" fill="none" stroke-linecap="round"/>
-<circle cx="377" cy="861" r="4" fill="none" stroke="#f2c14e" stroke-width="3"/>
-<path d="M377 887 l-14 -14 a9 9 0 0 1 14 -10 a9 9 0 0 1 14 10 Z" fill="#f2c14e"/>
+<mask id="neck" maskUnits="userSpaceOnUse" x="0" y="0" width="900" height="1200">
+<g fill="#fff" stroke="#fff">
+<circle cx="345" cy="770" r="72" stroke="none"/>
+<path d="M330 880 Q300 820 330 780" stroke-width="26" fill="none" stroke-linecap="round"/>
+<path d="M345 800 L380 890" stroke-width="70" fill="none" stroke-linecap="round"/>
+</g>
+</mask>
+<path d="M286 870 Q350 862 418 814" stroke="#e33b4a" stroke-width="14" fill="none" mask="url(#neck)"/>
+<circle cx="318" cy="876" r="5" fill="none" stroke="#f2c14e" stroke-width="3"/>
+<path d="M318 905 l-14 -14 a9 9 0 0 1 14 -10 a9 9 0 0 1 14 10 Z" fill="#f2c14e"/>
 </svg>
