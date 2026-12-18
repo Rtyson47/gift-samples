@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#120a10"/><stop offset="1" stop-color="#2a1520"/></linearGradient>
+<radialGradient id="c1" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient></defs>
+<rect width="900" height="1200" fill="url(#w)"/>
+<circle cx="370" cy="470" r="260" fill="url(#c1)"/><circle cx="530" cy="470" r="260" fill="url(#c1)"/>
+<path d="M0 700 L900 700 L900 1200 L0 1200 Z" fill="#4a1a26"/>
+<path d="M0 700 L900 700 L900 720 L0 720 Z" fill="#5e2431"/>
+<g fill="#3e1520"><rect x="0" y="900" width="900" height="4"/><rect x="0" y="1060" width="900" height="4"/></g>
+<rect x="356" y="500" width="28" height="200" rx="4" fill="#f6efe2"/><rect x="516" y="470" width="28" height="230" rx="4" fill="#f6efe2"/>
+<path d="M370 452 q16 22 0 44 q-16 -22 0 -44 Z" fill="#ffcf5a"/><path d="M530 422 q16 22 0 44 q-16 -22 0 -44 Z" fill="#ffcf5a"/>
+<rect x="340" y="690" width="60" height="14" rx="4" fill="#d4af5a"/><rect x="500" y="690" width="60" height="14" rx="4" fill="#d4af5a"/>
+<ellipse cx="200" cy="860" rx="150" ry="52" fill="#ffffff"/><ellipse cx="200" cy="858" rx="104" ry="34" fill="#f1ece4" stroke="#d4af5a" stroke-width="3"/>
+<ellipse cx="700" cy="860" rx="150" ry="52" fill="#ffffff"/><ellipse cx="700" cy="858" rx="104" ry="34" fill="#f1ece4" stroke="#d4af5a" stroke-width="3"/>
+<g fill="#b9bfc6"><rect x="30" y="830" width="8" height="70" rx="3"/><rect x="362" y="830" width="8" height="70" rx="3"/><rect x="530" y="830" width="8" height="70" rx="3"/><rect x="862" y="830" width="8" height="70" rx="3"/></g>
+<g><path d="M300 620 Q300 700 330 708 L330 790 L300 800 L370 800 L340 790 L340 708 Q370 700 370 620 Z" fill="#f3ecdf" opacity=".35"/><path d="M304 660 Q304 702 335 706 Q366 702 366 660 Z" fill="#7a1f33"/></g>
+<g><path d="M530 620 Q530 700 560 708 L560 790 L530 800 L600 800 L570 790 L570 708 Q600 700 600 620 Z" fill="#f3ecdf" opacity=".35"/><path d="M534 660 Q534 702 565 706 Q596 702 596 660 Z" fill="#7a1f33"/></g>
+<path d="M430 790 q20 -30 40 0" stroke="#5c8a4a" stroke-width="6" fill="none"/><circle cx="450" cy="770" r="12" fill="#c94c3c"/>
+</svg>

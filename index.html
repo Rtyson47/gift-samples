@@ -1,15 +1,26 @@
 <!DOCTYPE html>
 <html lang="en-GB">
-<head><meta name="robots" content="noindex">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Scroll to Open: a personalised gift page, ready within 24 hours</title>
-<meta name="description" content="Send photos and a few stories. Within 24 hours you get a private web page about them that ends by revealing their present. £35.">
-<meta property="og:title" content="Scroll to Open: a web page about them, with their present at the end">
-<meta property="og:description" content="Last-minute Christmas present. Order by noon on 23 December, delivered within 24 hours.">
+<title>Drumroll: a personalised gift page, ready within 24 hours</title>
+<meta name="description" content="Haven't got them anything yet, or they've got everything? Send photos and a few stories and I'll make a private web page about them that ends by revealing their present. £20 until noon on 23 December, ready within 24 hours of paying.">
+<meta property="og:title" content="Drumroll: a web page about them, with their present at the end">
+<meta property="og:description" content="A last-minute Christmas present. £20 until noon on 23 December, ready within 24 hours of paying.">
+<!-- Share preview for WhatsApp, Messenger and Facebook (audit note 2). og:url and og:image are the GitHub Pages
+     address the page is published at today (PUBLISH.md); change both if it moves to Cloudflare Pages.
+     og.png is site/og.png, 1200 x 630: it must sit next to index.html wherever the page is published. -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rtyson47.github.io/gift-samples/">
+<meta property="og:image" content="https://rtyson47.github.io/gift-samples/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Haven't got them anything yet? A gift page shown on a phone, £20 until noon on 23 December.">
+<meta name="twitter:card" content="summary_large_image">
 <!--
   SALES + ORDER PAGE. Placeholders are filled by ../deploy.sh from ../config.env:
-  Scroll to Open £35 #order noon on 23 December 
+  Drumroll £20 https://tally.so/r/q5Bga5 noon on 23 December drumrollgifts@gmail.com
+  Ordering is form-first (2026-12-18): Order buttons go to the Tally form, Rich emails a pay link, builds once paid.
   Never edit the filled copy in dist/; edit this file.
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,7 +56,8 @@
   /* hero */
   .hero{padding:44px 0 56px}
   .hero .grid{display:grid;gap:40px;align-items:center}
-  .hero h1{margin:14px 0 16px}
+  .hero h1{margin:14px 0 6px}
+  .hero .h1-sub{font-family:'Fraunces',serif;font-style:italic;font-weight:500;font-size:clamp(22px,4vw,30px);line-height:1.2;margin-bottom:16px}
   .hero .lede{font-size:clamp(17px,2.4vw,20px);color:var(--ink-2);max-width:34em}
   .ctas{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 14px}
   .when{font-size:15px;color:var(--ink-2)}
@@ -92,6 +104,7 @@
   .pricebox{background:var(--ink);color:var(--cream);border-radius:22px;padding:34px 24px;text-align:center}
   .pricebox .price{font-family:'Fraunces',serif;font-size:clamp(44px,10vw,64px);font-weight:700;line-height:1;margin:10px 0 8px;color:var(--gold)}
   .pricebox p{color:#c9cede}
+  .pricebox .was{font-size:.5em;color:#8f96ad;font-weight:500;margin-right:.15em;vertical-align:.35em}
   .pricebox .btn-pay{background:var(--gold);color:var(--ink);box-shadow:none;margin:22px 0 14px;width:min(100%,360px)}
   .pricebox .btn-pay:hover{background:#e8bd5c}
   .pricebox .after{font-size:15px;max-width:30em;margin:0 auto}
@@ -103,6 +116,23 @@
   summary::after{content:"+";font-family:'Fraunces',serif;font-size:24px;line-height:1;color:var(--green)}
   details[open] summary::after{content:"−"}
   details p{color:var(--ink-2);margin-top:10px}
+
+  /* gift idea tiles (from ideas/tiles-snippet.html, restyled to the page) */
+  #gift-ideas h2{margin:10px 0 6px}
+  #gift-ideas .gi-filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 10px}
+  #gift-ideas .gi-chip{min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font:600 15px/1 'Archivo',sans-serif;cursor:pointer}
+  #gift-ideas .gi-chip[aria-pressed=true]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+  #gift-ideas .gi-count{margin:0 0 12px;color:var(--ink-2);font-size:15px}
+  #gift-ideas .gi-grid{display:grid;grid-template-columns:1fr;gap:12px}
+  #gift-ideas .gi-tile{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--paper);display:flex;flex-direction:column;gap:6px;overflow-wrap:anywhere}
+  #gift-ideas .gi-tile h3{margin:0;font-size:19px}
+  #gift-ideas .gi-tile p{margin:0;font-size:16px;color:var(--ink-2)}
+  #gift-ideas .gi-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px;font-size:13px;font-weight:600}
+  #gift-ideas .gi-more{margin-top:16px}
+  #gift-ideas .gi-tag{padding:3px 9px;border-radius:999px;background:var(--cream);border:1px solid var(--line)}
+  #gift-ideas .gi-tag.ok{background:#e3efe8;border-color:#c5ddd0;color:var(--green-2)}
+  @media(min-width:600px){#gift-ideas .gi-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:900px){#gift-ideas .gi-grid{grid-template-columns:repeat(3,1fr)}}
 
   footer{padding:40px 0 60px;font-size:14px;color:var(--ink-2);border-top:1px solid var(--line)}
   footer p+p{margin-top:8px}
@@ -127,26 +157,28 @@
 </head>
 <body>
 
-<div class="strip">Order by <b>noon on 23 December</b> and it's ready within 24 hours</div>
+<div class="strip"><b>£20</b> launch price until noon on 23 December (usually £35). Ready within 24 hours of paying.</div>
 
 <header class="hero">
   <div class="wrap grid">
     <div>
       <p class="eyebrow">A last-minute Christmas present</p>
-      <h1>A web page about them, with their present at the end.</h1>
-      <p class="lede">You send me some photos and a few stories. I turn them into a private page they scroll through on their phone. It walks through your best moments, then opens an envelope to show what you've got them.</p>
+      <h1>Haven't got them anything yet?</h1>
+      <p class="h1-sub">Or have they already got everything?</p>
+      <p class="lede">Book them a day out, a trip or a meal, and I'll make the part they open. It's a private web page of your photos and stories that they scroll through on their phone, and it ends by showing the present.</p>
       <div class="ctas">
-        <span class="btn btn-pay" style="opacity:.6;cursor:default">Ordering opens soon</span>
+        <a class="btn btn-pay" href="https://tally.so/r/q5Bga5">Order yours, £20</a>
         <a id="sampleBtn" class="btn btn-ghost" href="sample/" target="_blank" rel="noopener">See a full sample</a>
       </div>
-      <p class="when"><b>Ready within 24 hours</b> of your order form. You see it first.</p>
+      <p class="when"><b>Ready within 24 hours of paying.</b> You see it before they do.</p>
       <p class="anything">It can be built around anything: your own photos, drawings, or a theme they love, like Henry VIII and his six wives.</p>
     </div>
     <div>
       <div class="switch" role="tablist" aria-label="Choose a sample">
         <button type="button" role="tab" aria-selected="true" data-src="sample/" data-name="drawn sample">Drawn</button>
-        <button type="button" role="tab" aria-selected="false" data-src="sample-photos/" data-name="photo sample">Your photos</button>
+        <button type="button" role="tab" aria-selected="false" data-src="sample-photos/" data-name="photo sample">Photos</button>
         <button type="button" role="tab" aria-selected="false" data-src="sample-tudor/" data-name="Henry VIII sample">A theme</button>
+        <button type="button" role="tab" aria-selected="false" data-src="sample-menu/" data-name="dinner sample">A dinner</button>
       </div>
       <div class="phone"><div class="notch"></div><iframe id="sampleFrame" src="sample/" title="Sample gift page" loading="lazy"></iframe></div>
       <p class="phone-cap">That's the <span id="sampleName">drawn sample</span>. Scroll inside the phone, or <a id="sampleFull" href="sample/" target="_blank" rel="noopener">open it full screen</a>.</p>
@@ -156,14 +188,68 @@
 
 <section class="band paper">
   <div class="wrap">
-    <h2>Why it works when you're short on time</h2>
+    <h2>Who it's for</h2>
     <div class="why">
-      <div><h3>The present can be anything</h3><p>Tickets, a trip, a voucher, a day out, "I'm cooking". The page is how they find out.</p></div>
-      <div><h3>It still lands on the day</h3><p>If the real present won't arrive before Christmas, this is what they open instead. Print the card, put it under the tree.</p></div>
-      <div><h3>It's about the two of you</h3><p>Your photos, your in-jokes, a question only they can answer, then a note from you. Nobody else has one like it.</p></div>
+      <div><h3>You've left it late</h3><p>Fill in the form tonight and the page is ready within 24 hours of paying. Book the present, or decide what it'll be, and the page is how they find out.</p></div>
+      <div><h3>They've already got everything</h3><p>Give them a day out, a trip, tickets or a meal you'll cook. The page is built from your photos and in-jokes, so there's still something to open on the day.</p></div>
+      <div><h3>The present is only an email</h3><p>Print the card with the QR code and put it under the tree with the booking. If they're far away, send them the link and it opens on their phone.</p></div>
     </div>
   </div>
 </section>
+
+<section class="band" id="ideas">
+  <div class="wrap">
+  <!-- Ideas tiles: section and script from ideas/tiles-snippet.html; data inlined from ideas/ideas.json
+       (deploy.sh only ships index.html, so the snippet's fetch('ideas.json') would 404). Re-inline if ideas.json changes. -->
+  <section id="gift-ideas" aria-labelledby="gi-h">
+  <p class="eyebrow">Ideas for the present</p>
+  <h2 id="gi-h">Not sure what the present is? Steal one.</h2>
+  <div class="gi-filters" role="group" aria-label="Filter by budget">
+    <button type="button" class="gi-chip" data-b="" aria-pressed="true">All</button>
+    <button type="button" class="gi-chip" data-b="under £25" aria-pressed="false">Under £25</button>
+    <button type="button" class="gi-chip" data-b="£25-75" aria-pressed="false">£25-75</button>
+    <button type="button" class="gi-chip" data-b="£75-200" aria-pressed="false">£75-200</button>
+    <button type="button" class="gi-chip" data-b="£200+" aria-pressed="false">£200+</button>
+  </div>
+  <p class="gi-count" id="gi-count" aria-live="polite"></p>
+  <div class="gi-grid" id="gi-grid"></div>
+  <button type="button" class="btn btn-ghost gi-more" id="gi-more" hidden></button>
+</section>
+  </div>
+</section>
+<script>window.GIFT_IDEAS = [{"id": "a-day-with-me", "title": "A day with me, planned start to finish", "hook": "No receipt needed. I've planned a whole day for you and I'm not telling you what's in it.", "budget": "under £25", "suits": ["panicker", "has-everything", "couple", "parent", "friend"], "online_by_24_dec": false, "delivery_note": "Costs nothing but your time; print or write a plan card.", "reveal": "envelope"}, {"id": "cooked-dinner", "title": "I'm cooking you dinner", "hook": "Three courses, my kitchen, your feet up. I do the washing up too.", "budget": "under £25", "suits": ["panicker", "has-everything", "couple", "parent", "friend"], "online_by_24_dec": false, "delivery_note": "Shop for ingredients; the menu is the page.", "reveal": "menu"}, {"id": "breakfast-in-bed", "title": "Breakfast in bed, every Sunday in January", "hook": "Four Sundays. Tea, toast and the good jam.", "budget": "under £25", "suits": ["panicker", "couple", "parent"], "online_by_24_dec": false, "delivery_note": "Free apart from groceries.", "reveal": "ticket"}, {"id": "coupon-book", "title": "Twelve favours, one a month", "hook": "Lift to the airport. A massage. Me doing the bins. Cash in whenever.", "budget": "under £25", "suits": ["panicker", "has-everything", "couple", "friend"], "online_by_24_dec": false, "delivery_note": "Free; list the favours on the page.", "reveal": "scratch-off"}, {"id": "night-off", "title": "A night off the kids", "hook": "I've got them. Go out, come home late, don't text me.", "budget": "under £25", "suits": ["parent", "couple", "panicker"], "online_by_24_dec": false, "delivery_note": "Free; book the babysitter or do it yourself.", "reveal": "ticket"}, {"id": "fix-it-day", "title": "A day of me fixing everything on your list", "hook": "The shelf, the squeaky door, the leaking tap. All of it.", "budget": "under £25", "suits": ["parent", "has-everything", "panicker"], "online_by_24_dec": false, "delivery_note": "Free labour; materials extra.", "reveal": "scratch-off"}, {"id": "cinema-night", "title": "Cinema night, my treat", "hook": "Tickets, popcorn, the lot. You pick the film.", "budget": "under £25", "suits": ["panicker", "couple", "friend"], "online_by_24_dec": true, "delivery_note": "Cinema e-tickets or a gift card can be bought online and emailed same day.", "reveal": "ticket"}, {"id": "book-and-voucher", "title": "A book you've been talking about, plus a reading afternoon", "hook": "Bookshop voucher, a blanket and a plan to do nothing else.", "budget": "under £25", "suits": ["panicker", "friend", "parent"], "online_by_24_dec": true, "delivery_note": "Bookshop e-gift cards are instant by email.", "reveal": "envelope"}, {"id": "photo-book", "title": "Our year in a photo book", "hook": "Every trip, every bad haircut, in print.", "budget": "£25-75", "suits": ["has-everything", "parent", "couple"], "online_by_24_dec": false, "delivery_note": "Print-on-demand is unlikely to arrive by 24 Dec now; give the page now and the book in January.", "reveal": "envelope"}, {"id": "afternoon-tea", "title": "Afternoon tea for two", "hook": "Tiny sandwiches, big scones. I'll even wear a shirt.", "budget": "£25-75", "suits": ["panicker", "parent", "friend", "couple"], "online_by_24_dec": true, "delivery_note": "Voucher or e-gift from a hotel or experience seller, delivered by email.", "reveal": "menu"}, {"id": "gig-tickets", "title": "Tickets to see them live", "hook": "You've been going on about this band for a year. Row F.", "budget": "£25-75", "suits": ["panicker", "friend", "couple"], "online_by_24_dec": true, "delivery_note": "Only if the event exists and has tickets left; e-tickets arrive by email within minutes.", "reveal": "ticket"}, {"id": "comedy-night", "title": "A night of stand-up", "hook": "Two tickets, a drink each, and a laugh at somebody else for once.", "budget": "£25-75", "suits": ["panicker", "couple", "friend"], "online_by_24_dec": true, "delivery_note": "Comedy club e-tickets; check dates after Christmas.", "reveal": "ticket"}, {"id": "panto-tickets", "title": "Panto tickets for the family", "hook": "Oh yes it is. Seats booked.", "budget": "£25-75", "suits": ["parent", "friend", "panicker"], "online_by_24_dec": true, "delivery_note": "Many shows run to early January; e-tickets or collect-on-the-night.", "reveal": "ticket"}, {"id": "cooking-class", "title": "A cooking class together", "hook": "We make fresh pasta, you do the hand-rolling and I do the eating.", "budget": "£25-75", "suits": ["couple", "friend", "has-everything"], "online_by_24_dec": true, "delivery_note": "Online voucher, emailed, usually valid 6-12 months.", "reveal": "scratch-off"}, {"id": "escape-room", "title": "Escape room, loser buys the drinks", "hook": "Sixty minutes, no phones. I'm betting on you to crack it.", "budget": "£25-75", "suits": ["friend", "couple", "panicker"], "online_by_24_dec": true, "delivery_note": "Many venues sell instant e-gift vouchers.", "reveal": "ticket"}, {"id": "museum-and-lunch", "title": "A museum day and a proper lunch", "hook": "Exhibition tickets, then lunch somewhere with tablecloths.", "budget": "£25-75", "suits": ["parent", "couple", "has-everything"], "online_by_24_dec": true, "delivery_note": "Timed e-tickets for exhibitions; lunch is a plan, not a purchase.", "reveal": "envelope"}, {"id": "spa-hour", "title": "A spa afternoon", "hook": "Do absolutely nothing. That's the whole gift.", "budget": "£25-75", "suits": ["panicker", "parent", "couple", "friend"], "online_by_24_dec": true, "delivery_note": "Spa voucher by email.", "reveal": "scratch-off"}, {"id": "wine-tasting", "title": "A wine or whisky tasting", "hook": "Six pours and a man in a waistcoat explaining them.", "budget": "£25-75", "suits": ["has-everything", "couple", "friend"], "online_by_24_dec": true, "delivery_note": "Tasting vouchers by email.", "reveal": "menu"}, {"id": "pottery", "title": "A pottery or craft workshop", "hook": "We make something wobbly and keep it forever.", "budget": "£25-75", "suits": ["has-everything", "couple", "friend"], "online_by_24_dec": true, "delivery_note": "Workshop vouchers, instant.", "reveal": "scratch-off"}, {"id": "night-in-city", "title": "A night in a hotel in a city you pick", "hook": "Train there, tapas, a room with a bath. One night is enough.", "budget": "£75-200", "suits": ["couple", "panicker"], "online_by_24_dec": true, "delivery_note": "Hotel gift voucher by email, or book a refundable room now.", "reveal": "ticket"}, {"id": "tasting-menu", "title": "A tasting menu at a proper restaurant", "hook": "Seven small plates and no decisions to make.", "budget": "£75-200", "suits": ["couple", "has-everything", "parent"], "online_by_24_dec": true, "delivery_note": "Restaurant e-voucher, or book a table for January now.", "reveal": "menu"}, {"id": "driving-experience", "title": "A supercar driving experience", "hook": "Three laps. Helmet provided, nerves not.", "budget": "£75-200", "suits": ["has-everything", "friend", "panicker"], "online_by_24_dec": true, "delivery_note": "Experience e-voucher, emailed instantly.", "reveal": "scratch-off"}, {"id": "balloon-or-flight", "title": "A hot air balloon or helicopter flight", "hook": "I've booked it. You're going up.", "budget": "£75-200", "suits": ["has-everything", "couple", "panicker"], "online_by_24_dec": true, "delivery_note": "Experience e-voucher; flights are weather-dependent and booked later.", "reveal": "envelope"}, {"id": "theatre-london", "title": "West End show and a dinner before", "hook": "Stalls seats and a table booked for 5.30.", "budget": "£75-200", "suits": ["couple", "parent", "panicker"], "online_by_24_dec": true, "delivery_note": "Show e-tickets are usually instant; dates fill up fast, check first.", "reveal": "ticket"}, {"id": "sports-tickets", "title": "Tickets to a match", "hook": "You and me, a pie and a terrible view.", "budget": "£75-200", "suits": ["friend", "parent", "panicker"], "online_by_24_dec": true, "delivery_note": "Official resale or club e-tickets; check availability and ticket-transfer rules.", "reveal": "ticket"}, {"id": "weekend-away", "title": "A weekend away, destination secret", "hook": "Pack for two nights, that's all you get.", "budget": "£200+", "suits": ["couple", "has-everything"], "online_by_24_dec": true, "delivery_note": "Book refundable travel now; reveal the place on the page.", "reveal": "ticket"}, {"id": "train-trip", "title": "A train trip somewhere you've never been", "hook": "Flexible rail tickets, you choose the day.", "budget": "£75-200", "suits": ["couple", "parent", "has-everything"], "online_by_24_dec": true, "delivery_note": "E-tickets can be bought up to the day of travel.", "reveal": "ticket"}, {"id": "flights-surprise", "title": "Flights to see the family abroad", "hook": "Booked. Go and hug them.", "budget": "£200+", "suits": ["parent", "has-everything", "couple"], "online_by_24_dec": true, "delivery_note": "Book refundable fares; confirmation by email.", "reveal": "ticket"}, {"id": "city-break-abroad", "title": "A city break, tickets in your hands", "hook": "Two flights, three nights. Passport please.", "budget": "£200+", "suits": ["couple", "has-everything"], "online_by_24_dec": true, "delivery_note": "Flights and hotel by email; check passport validity first.", "reveal": "ticket"}, {"id": "holiday-deposit", "title": "The deposit for next summer's holiday", "hook": "It's paid. Now pick where.", "budget": "£200+", "suits": ["couple", "parent", "has-everything"], "online_by_24_dec": true, "delivery_note": "Pay a refundable deposit; confirmation by email.", "reveal": "envelope"}, {"id": "concert-vip", "title": "Front-row seats and a night in a hotel", "hook": "I do not do things by halves. You're going.", "budget": "£200+", "suits": ["couple", "has-everything"], "online_by_24_dec": true, "delivery_note": "Check availability first; many events sell out.", "reveal": "ticket"}, {"id": "donation-in-name", "title": "A donation in their name to something they love", "hook": "The dog rescue says thanks, and so do I.", "budget": "under £25", "suits": ["has-everything", "parent", "friend", "panicker"], "online_by_24_dec": true, "delivery_note": "Charity gift pages give an instant certificate by email.", "reveal": "envelope"}, {"id": "star-or-tree", "title": "A tree planted or a star named in their honour", "hook": "Slightly daft, completely sincere.", "budget": "under £25", "suits": ["has-everything", "panicker", "friend"], "online_by_24_dec": true, "delivery_note": "Instant e-certificate; check the provider's claims first.", "reveal": "envelope"}, {"id": "magazine-subscription", "title": "A year of a magazine they secretly love", "hook": "Twelve little Christmases.", "budget": "under £25", "suits": ["has-everything", "parent", "friend"], "online_by_24_dec": true, "delivery_note": "Digital subscription starts immediately; a gift email is sent.", "reveal": "envelope"}, {"id": "streaming-or-class-pass", "title": "A year of an online class or streaming service", "hook": "So you can finally learn the guitar.", "budget": "£25-75", "suits": ["has-everything", "friend", "panicker"], "online_by_24_dec": true, "delivery_note": "Gift codes by email.", "reveal": "scratch-off"}, {"id": "song-or-playlist", "title": "A playlist of every song that means us", "hook": "Forty tracks, each one with a story. Press play.", "budget": "under £25", "suits": ["couple", "friend", "parent", "panicker"], "online_by_24_dec": false, "delivery_note": "Free; link the playlist on the page.", "reveal": "envelope"}, {"id": "walk-and-picnic", "title": "A long walk and a proper picnic, somewhere I picked", "hook": "Flask, flapjacks, a blanket, a view.", "budget": "under £25", "suits": ["couple", "friend", "parent", "has-everything"], "online_by_24_dec": false, "delivery_note": "Groceries only.", "reveal": "envelope"}];</script>
+<script>
+(function(){
+  // page edits: first 6 tiles, then a "Show all" button (37 tiles in one column buried the price box on phones);
+  // reveal tag left off until the order form offers every reveal type in ideas.json
+  var grid=document.getElementById('gi-grid'),count=document.getElementById('gi-count'),more=document.getElementById('gi-more'),data=[],cur='',all=false,FIRST=6;
+  more.addEventListener('click',function(){all=true;render()});
+  function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
+  function render(){
+    var list=data.filter(function(i){return !cur||i.budget===cur});
+    count.textContent=list.length+' idea'+(list.length===1?'':'s');
+    var shown=all?list:list.slice(0,FIRST);
+    more.hidden=shown.length>=list.length;
+    more.textContent='Show all '+list.length+' ideas';
+    grid.innerHTML=shown.map(function(i){
+      return '<article class="gi-tile"><h3>'+esc(i.title)+'</h3><p>'+esc(i.hook)+'</p><div class="gi-meta">'+
+        '<span class="gi-tag">'+esc(i.budget)+'</span>'+
+        (i.online_by_24_dec?'<span class="gi-tag ok">Can be bought online today</span>':'<span class="gi-tag">Free or homemade</span>')+
+        '</div></article>';
+    }).join('');
+  }
+  document.querySelectorAll('#gift-ideas .gi-chip').forEach(function(b){
+    b.addEventListener('click',function(){
+      cur=b.getAttribute('data-b'); all=false;
+      document.querySelectorAll('#gift-ideas .gi-chip').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+      render();
+    });
+  });
+  function go(d){data=d;render()}
+  if(window.GIFT_IDEAS)go(window.GIFT_IDEAS);
+  else fetch('ideas.json').then(function(r){return r.json()}).then(go).catch(function(){count.textContent='Ideas could not load.'});
+})();
+</script>
 
 <section class="band">
   <div class="wrap two">
@@ -172,7 +258,7 @@
       <ul class="gets">
         <li><b>Their own private page</b><span>At a random link only you can share. It isn't on Google.</span></li>
         <li><b>Your story in five moments</b><span>Your photos, one line each, in the order they happened.</span></li>
-        <li><b>The envelope</b><span>It opens as they scroll and shows the present.</span></li>
+        <li><b>The reveal</b><span>An envelope that opens as they scroll, or a ticket they scratch with a finger.</span></li>
         <li><b>A lock only they can open</b><span>A question about the two of you. The right answer opens your note.</span></li>
         <li><b>A printable card</b><span>A6, their name and a QR code that opens the page.</span></li>
         <li><b>One round of changes</b><span>Tell me what to change in the first draft and I'll fix it.</span></li>
@@ -181,9 +267,9 @@
     <div>
       <h2>How it works</h2>
       <ol class="steps">
-        <li><div><h3>Pay</h3><p>£35, by card, Apple Pay or Google Pay.</p></div></li>
-        <li><div><h3>Fill in the form</h3><p>About 10 minutes. You'll go straight to it after paying. Have 5 to 10 photos ready.</p></div></li>
-        <li><div><h3>Get the first draft</h3><p>By email, within 24 hours of your form. Open it on your phone before they do.</p></div></li>
+        <li><div><h3>Fill in the form</h3><p>About 10 minutes. Have 5 to 10 photos ready. Phone photos are fine.</p></div></li>
+        <li><div><h3>Pay</h3><p>I email you a pay link for £20 within a few hours, by Monzo, or Wise or bank transfer if you'd rather. I start once it's paid.</p></div></li>
+        <li><div><h3>Get the first draft</h3><p>By email, within 24 hours of paying. Open it on your phone before they do.</p></div></li>
         <li><div><h3>Ask for changes</h3><p>Words, photos, order. One round, usually back the same day.</p></div></li>
         <li><div><h3>Give it to them</h3><p>Send them the link, or print the card and wrap it.</p></div></li>
       </ol>
@@ -194,11 +280,12 @@
 <section class="band paper" id="order">
   <div class="wrap">
     <div class="pricebox">
-      <p class="eyebrow" style="color:var(--gold)">One page, made by hand</p>
-      <div class="price">£35</div>
-      <p>Order by noon on 23 December. Ready within 24 hours.</p>
-      <span class="btn btn-pay" style="opacity:.6;cursor:default">Ordering opens soon</span>
-      <p class="after">After paying you land on the order form. That's where you upload the photos and tell me the stories.</p>
+      <p class="eyebrow" style="color:var(--gold)">Launch price until noon on 23 December</p>
+      <!-- "usually £35": Rich confirmed 2026-12-18 that £35 is the price after Christmas. Change both if that changes. -->
+      <div class="price"><s class="was" aria-label="usually £35">£35</s> £20</div>
+      <p>One page, made by hand. Ready within 24 hours of paying.</p>
+      <a class="btn btn-pay" href="https://tally.so/r/q5Bga5">Order yours</a>
+      <p class="after">You fill in the order form first: the photos, the stories and what the present is. I email you a pay link (Monzo, or Wise or bank transfer if you'd rather), and I start once it's paid.</p>
     </div>
   </div>
 </section>
@@ -210,22 +297,22 @@
     <details><summary>Do they need an app?</summary><p>No. It's a web page. It opens on any phone, tablet or laptop.</p></details>
     <details><summary>Who can see it?</summary><p>Anyone you give the link to, and nobody else. The address is long and random, the page tells search engines not to list it, and nothing links to it. Ask and I'll take it down.</p></details>
     <details><summary>What happens to my photos?</summary><p>They're used for your page and nothing else. I don't post them or reuse them. Email me and I'll delete them and the page.</p></details>
-    <details><summary>What should the present be?</summary><p>Whatever you've already got them, or are about to book. It works best for something they don't see coming: tickets, a trip, a night out, a puppy (please check first).</p></details>
+    <details><summary>What should the present be?</summary><p>Whatever you've already got them, or are about to book. It works best for something they don't see coming: tickets, a trip, a night out, a puppy (please check first). There are <a href="#ideas">ideas by budget</a> further up.</p></details>
     <details><summary>Can I see it before they do?</summary><p>Yes. The first draft comes to you. Nothing goes to them until you send it.</p></details>
-    <details><summary>What if I need it faster?</summary><p>Order and email me straight after. If I can do it sooner, I will.</p></details>
+    <details><summary>What if I need it faster?</summary><p>Fill in the form and email me straight after. If I can do it sooner, I will.</p></details>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <p><b>Scroll to Open</b>. Made by Rich Tyson in the UK.</p>
+    <p><b>Drumroll</b>. Made by Rich Tyson in the UK. Questions: <a href="mailto:drumrollgifts@gmail.com">drumrollgifts@gmail.com</a></p>
     <p>Each page is made to order from your photos and words, so it can't be returned once it's delivered. If the first draft isn't right, tell me and I'll fix it.</p>
   </div>
 </footer>
 
 <div class="paybar" id="paybar">
-  <div class="t"><b>£35, ready in 24 hours</b>Order by noon on 23 December</div>
-  <span class="btn btn-pay" style="opacity:.6;cursor:default">Opens soon</span>
+  <div class="t"><b>£20 until noon on 23 December</b>Ready within 24 hours of paying</div>
+  <a class="btn btn-pay" href="https://tally.so/r/q5Bga5">Order</a>
 </div>
 
 <script>
