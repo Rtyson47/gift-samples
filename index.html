@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Drumroll: a personalised gift page, ready within 24 hours</title>
-<meta name="description" content="Haven't got them anything yet, or they've got everything? Send photos and a few stories and I'll make a private web page about them that ends by revealing their present. £20 within 24 hours of paying, or £35 within 3 hours. Orders close at midnight on 24 December.">
+<meta name="description" content="Haven't got them anything yet, or they've got everything? Send photos and a few stories and I'll make a private web page about them that ends by revealing their present. £20 within 24 hours of paying, or £35 within 3 hours. Last Christmas orders: midnight on 24 December.">
 <meta property="og:title" content="Drumroll: a web page about them, with their present at the end">
-<meta property="og:description" content="A last-minute Christmas present. £20 within 24 hours of paying, or £35 within 3 hours. Orders close at midnight on 24 December.">
+<meta property="og:description" content="A last-minute Christmas present. £20 within 24 hours of paying, or £35 within 3 hours. Last Christmas orders: midnight on 24 December.">
 <!-- Share preview for WhatsApp, Messenger and Facebook (audit note 2). og:url and og:image are the GitHub Pages
      address the page is published at today (PUBLISH.md); change both if it moves to Cloudflare Pages.
      og.png is site/og.png, 1200 x 630: it must sit next to index.html wherever the page is published. -->
@@ -15,11 +15,11 @@
 <meta property="og:image" content="https://rtyson47.github.io/gift-samples/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Haven't got them anything yet? A gift page shown on a phone, £20 until noon on 23 December.">
+<meta property="og:image:alt" content="Haven't got them anything yet? A gift page shown on a phone, £20 until Christmas.">
 <meta name="twitter:card" content="summary_large_image">
 <!--
   SALES + ORDER PAGE. Placeholders are filled by ../deploy.sh from ../config.env:
-  Drumroll £20 https://tally.so/r/q5Bga5 noon on 23 December drumrollgifts@gmail.com
+  Drumroll £20 https://tally.so/r/q5Bga5 Christmas drumrollgifts@gmail.com
   Ordering is form-first (2026-12-18): Order buttons go to the Tally form, Rich emails a pay link, builds once paid.
   Never edit the filled copy in dist/; edit this file.
 -->
@@ -67,6 +67,7 @@
   .phone{justify-self:center;width:min(300px,82vw);aspect-ratio:9/18.5;border-radius:42px;background:#0b0f1d;padding:38px 12px 12px;
     box-shadow:0 30px 70px rgba(20,25,43,.35), inset 0 0 0 2px #2a3047;position:relative}
   .phone iframe{width:100%;height:100%;border:0;border-radius:32px;background:#0a1022;display:block}
+  .phone{margin-left:auto;margin-right:auto}
   .phone .notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:84px;height:22px;border-radius:12px;background:#0b0f1d;z-index:2}
   .phone-cap{text-align:center;font-size:14px;color:var(--ink-2);margin-top:14px}
   /* sample switcher above the phone */
@@ -168,7 +169,7 @@
 </head>
 <body>
 
-<div class="strip"><b>£20</b> within 24 hours of paying<span class="exp">, or <b>£35</b> within 3 hours</span>.<span class="launch"> Launch price until noon on 23 December (usually £35).</span></div>
+<div class="strip"><b>£20</b> within 24 hours of paying<span class="exp">, or <b>£35</b> within 3 hours</span>.<span class="launch"> Launch price until Christmas (usually £35).</span></div>
 
 <header class="hero">
   <div class="wrap grid">
@@ -291,9 +292,9 @@
 <section class="band paper" id="order">
   <div class="wrap">
     <div class="pricebox">
-      <p class="eyebrow launch" style="color:var(--gold)">Launch price until noon on 23 December</p>
+      <p class="eyebrow launch" style="color:var(--gold)">Launch price until Christmas</p>
       <!-- Prices: PRICING.md, Rich 2026-12-18. "usually £35" (T-881) sits on Standard only and hides itself (.launch)
-           once PRICE is £35 at noon on 23 December. Express hides with EXPRESS="off" in config.env. -->
+           once PRICE is £35 on 27 December. Express hides with EXPRESS="off" in config.env. -->
       <div class="tiers">
         <div class="tier">
           <h3>Standard</h3>
@@ -308,7 +309,7 @@
           <a class="btn btn-pay" href="https://tally.so/r/q5Bga5">Order Express</a>
         </div>
       </div>
-      <p class="after" style="margin-top:20px">Orders close at midnight on 24 December.<span class="exp"> Ordering on the 24th and need it by Christmas morning? Pick Express.</span></p>
+      <p class="after" style="margin-top:20px">Last Christmas orders: midnight on 24 December.<span class="exp"> Ordering on the 24th and need it by Christmas morning? Pick Express.</span></p>
       <p class="after" style="margin-top:10px">You fill in the order form first: the photos, the stories and what the present is<span class="exp">, and whether you want Standard or Express</span>. I email you a pay link (Monzo, or Wise or bank transfer if you'd rather), and I start once it's paid.</p>
     </div>
   </div>
@@ -336,7 +337,7 @@
 </footer>
 
 <div class="paybar" id="paybar">
-  <div class="t"><b>£20 in 24 hours<span class="exp">, £35 in 3 hours</span></b>Orders close midnight on 24 December</div>
+  <div class="t"><b>£20 in 24 hours<span class="exp">, £35 in 3 hours</span></b>Last Christmas orders: midnight on 24 December</div>
   <a class="btn btn-pay" href="https://tally.so/r/q5Bga5">Order</a>
 </div>
 
