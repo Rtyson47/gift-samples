@@ -169,7 +169,7 @@
 </head>
 <body>
 
-<div class="strip"><b>£20</b> within 24 hours of paying<span class="exp">, or <b>£35</b> within 3 hours</span>.<span class="launch"> Launch price until Christmas (usually £35).</span></div>
+<div class="strip"><b>£20</b> within 24 hours of paying<span class="exp">, or <b>£35</b> within 3 hours</span>.<span class="launch"> Founding price until Christmas, then £35.</span></div>
 
 <header class="hero">
   <div class="wrap grid">
@@ -279,8 +279,7 @@
     <div>
       <h2>How it works</h2>
       <ol class="steps">
-        <li><div><h3>Fill in the form</h3><p>About 10 minutes. Have 5 to 10 photos ready. Phone photos are fine.</p></div></li>
-        <li><div><h3>Pay</h3><p>I email you a pay link<span class="exp"> for Standard or Express, whichever you picked on the form</span>. Monzo, or Wise or bank transfer if you'd rather. I start once it's paid.</p></div></li>
+        <li><div><h3>Tell me about them</h3><p>Fill in the form: about 10 minutes. Have 5 to 10 photos ready. Phone photos are fine. I email back to confirm, with a link to pay.</p></div></li>
         <li><div><h3>Get the first draft</h3><p>By email, within 24 hours of paying<span class="exp"> (3 hours for Express)</span>. Open it on your phone before they do.</p></div></li>
         <li><div><h3>Ask for changes</h3><p>Words, photos, order. One round, usually back the same day.</p></div></li>
         <li><div><h3>Give it to them</h3><p>Send them the link, or print the card and wrap it.</p></div></li>
@@ -292,14 +291,14 @@
 <section class="band paper" id="order">
   <div class="wrap">
     <div class="pricebox">
-      <p class="eyebrow launch" style="color:var(--gold)">Launch price until Christmas</p>
-      <!-- Prices: PRICING.md, Rich 2026-12-18. "usually £35" (T-881) sits on Standard only and hides itself (.launch)
-           once PRICE is £35 on 27 December. Express hides with EXPRESS="off" in config.env. -->
+      <p class="eyebrow launch" style="color:var(--gold)">Founding price until Christmas</p>
+      <!-- Prices: PRICING.md, Rich 2026-12-18. "then £35 after Christmas" (T-881) sits on Standard only and hides itself (.launch)
+           once PRICE is £35 on 27 December. No struck-through "was" price: nobody has paid £35 yet (2026-12-19). Express hides with EXPRESS="off" in config.env. -->
       <div class="tiers">
         <div class="tier">
           <h3>Standard</h3>
-          <div class="price"><s class="was launch" aria-label="usually £35">£35</s> £20</div>
-          <p>Ready within 24 hours of paying.</p>
+          <div class="price">£20</div>
+          <p>Ready within 24 hours of paying.<span class="launch"> £35 after Christmas.</span></p>
           <a class="btn btn-pay" href="https://tally.so/r/q5Bga5">Order Standard</a>
         </div>
         <div class="tier exp">
