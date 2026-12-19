@@ -119,6 +119,8 @@
   .pricebox .was{font-size:.5em;color:#8f96ad;font-weight:500;margin-right:.15em;vertical-align:.35em}
   .pricebox .btn-pay{background:var(--gold);color:var(--ink);box-shadow:none;margin:22px 0 14px;width:min(100%,360px)}
   .pricebox .btn-pay:hover{background:#e8bd5c}
+  .tier .save{white-space:nowrap;display:inline-block;background:var(--gold);color:var(--ink);font-size:13px;font-weight:700;letter-spacing:.04em;border-radius:999px;padding:5px 12px;margin-top:10px}
+  .tier .later{font-size:14px;color:#8f96ad;margin:0 0 10px}
   .pricebox .after{font-size:15px;max-width:30em;margin:0 auto}
 
   /* faq */
@@ -169,7 +171,7 @@
 </head>
 <body>
 
-<div class="strip"><b>£20</b> within 24 hours of paying<span class="exp">, or <b>£35</b> within 3 hours</span>.<span class="launch"> Founding price until Christmas, then £35.</span></div>
+<div class="strip"><b>£20</b> within 24 hours of paying<span class="exp">, or <b>£35</b> within 3 hours</span>.<span class="launch"> Founding price: <b>save £15</b> until Christmas.</span></div>
 
 <header class="hero">
   <div class="wrap grid">
@@ -293,17 +295,21 @@
     <div class="pricebox">
       <p class="eyebrow launch" style="color:var(--gold)">Founding price until Christmas</p>
       <!-- Prices: PRICING.md, Rich 2026-12-18. "then £35 after Christmas" (T-881) sits on Standard only and hides itself (.launch)
-           once PRICE is £35 on 27 December. No struck-through "was" price: nobody has paid £35 yet (2026-12-19). Express hides with EXPRESS="off" in config.env. -->
+           once PRICE is £35 on 27 December. No struck-through "was" price: nobody has paid £35 yet. The saving is shown against the real price from 27 Dec (Standard £35, Express £50), so those prices must actually start then (2026-12-19). Express hides with EXPRESS="off" in config.env. -->
       <div class="tiers">
         <div class="tier">
           <h3>Standard</h3>
+          <span class="save launch">43% off</span>
           <div class="price">£20</div>
-          <p>Ready within 24 hours of paying.<span class="launch"> £35 after Christmas.</span></p>
+          <p class="later launch">Save £15. £35 from 27 Dec.</p>
+          <p>Ready within 24 hours of paying.</p>
           <a class="btn btn-pay" href="https://tally.so/r/q5Bga5">Order Standard</a>
         </div>
         <div class="tier exp">
           <h3>Express</h3>
+          <span class="save launch">30% off</span>
           <div class="price">£35</div>
+          <p class="later launch">Save £15. £50 from 27 Dec.</p>
           <p>Ready within 3 hours of paying. Express orders go first.</p>
           <a class="btn btn-pay" href="https://tally.so/r/q5Bga5">Order Express</a>
         </div>
