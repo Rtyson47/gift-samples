@@ -9,7 +9,7 @@
 <meta property="og:description" content="A last-minute Christmas present. £20 within 24 hours of paying, or £35 within 3 hours. Last Christmas orders: midnight on 24 December.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rtyson47.github.io/gift-samples/">
-<meta property="og:image" content="https://rtyson47.github.io/gift-samples/og.png">
+<meta property="og:image" content="https://rtyson47.github.io/gift-samples/og.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Haven't got them anything yet? A gift page shown on a phone, £20 until Christmas.">
@@ -50,7 +50,10 @@
     padding:0 calc(32*var(--u));color:var(--cream);transition:background .3s ease, box-shadow .3s ease}
   #nav.solid{background:rgba(20,25,43,.96);box-shadow:0 1px 0 rgba(255,255,255,.06)}
   #nav .mark{font-family:'Fraunces',serif;font-weight:700;font-size:calc(27*var(--u));letter-spacing:-.01em;color:var(--cream);text-decoration:none;display:flex;align-items:center;gap:calc(10*var(--u))}
-  #nav .mark svg{width:calc(26*var(--u));height:calc(26*var(--u))}
+  #nav .mark svg{width:calc(32*var(--u));height:calc(32*var(--u))}
+  /* logo chosen 2026-12-19: option C mark + the rolling o, see logo/README.md. opsz 144 draws the word like the
+     logo artwork; at the nav's size Fraunces would otherwise switch to its small-size shapes and the r-o gap reads as a space */
+  #nav .mark .wm{white-space:nowrap;font-variation-settings:'opsz' 144;letter-spacing:-.015em} #nav .mark .ow{display:inline-block;margin-right:.012em} #nav .mark .o{display:inline-block;transform:rotate(20deg);transform-origin:50% 74%}
   #nav .links{margin-left:auto;display:flex;gap:calc(34*var(--u))}
   #nav .links a{font:600 calc(13.5*var(--u))/1 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--cream);text-decoration:none;opacity:.9}
   #nav .links a:hover{opacity:1;color:var(--gold)}
@@ -220,7 +223,7 @@
   @media (max-width:820px){
     #nav{height:60px;padding:0 18px}
     #nav .mark{font-size:22px}
-    #nav .mark svg{width:22px;height:22px}
+    #nav .mark svg{width:27px;height:27px}
     #nav .links{display:none}
     #nav .pill{margin-left:auto;height:34px;padding:0 13px;font-size:11px;letter-spacing:.1em}
     .eb{font-size:11px;letter-spacing:.18em}
@@ -263,7 +266,7 @@
 <body>
 
 <nav id="nav" aria-label="Main">
-  <a class="mark" href="#top" id="top-link"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="8" width="22" height="15" rx="2" fill="none" stroke="#d9a943" stroke-width="2"/><path d="M2 12.5h22M13 8v15" stroke="#d9a943" stroke-width="2"/><path d="M13 8c-2-5-8-5-6-1.2C8 8.6 11 8 13 8zm0 0c2-5 8-5 6-1.2C18 8.6 15 8 13 8z" fill="none" stroke="#d9a943" stroke-width="1.8" stroke-linejoin="round"/></svg>Drumroll</a>
+  <a class="mark" href="#top" id="top-link" aria-label="Drumroll"><svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="200" fill="#1f5a44"/><text x="178" y="300" text-anchor="middle" font-family="Fraunces,serif" font-weight="800" font-size="290" fill="#f7f1e6">D</text><polygon points="322.6,81.3 253.5,164 262.5,172 337.4,94.7" fill="#d9a943"/><circle cx="330" cy="88" r="10" fill="#d9a943"/><ellipse cx="252.5" cy="174.1" rx="15" ry="12" transform="rotate(132 252.5 174.1)" fill="#d9a943"/><g stroke="#d9a943" stroke-width="9" stroke-linecap="round"><line x1="282" y1="205" x2="318" y2="222"/><line x1="292" y1="232" x2="330" y2="262"/><line x1="268" y1="236" x2="284" y2="274"/></g></svg><span class="wm" aria-hidden="true">Drumr<span class="ow"><span class="o">o</span></span>ll</span></a>
   <div class="links">
     <a href="#samples" data-go=".9">Samples</a>
     <a href="#how">How it works</a>
