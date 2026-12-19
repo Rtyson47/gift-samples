@@ -137,7 +137,7 @@
   #s3t{width:calc(520*var(--u))}
   #s3t .h{margin-top:calc(22*var(--u))}
   #s3t .it{font:italic 500 calc(28*var(--u))/1.25 'Fraunces',serif;color:rgba(247,241,230,.86);margin-top:calc(10*var(--u))}
-  #s3t .switch{margin:calc(26*var(--u)) 0 0;display:flex;gap:6px;padding:4px;width:max-content;max-width:100%;border:1px solid rgba(247,241,230,.18);border-radius:999px}
+  #s3t .switch{margin:calc(26*var(--u)) 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:4px;width:max-content;max-width:100%;border:1px solid rgba(247,241,230,.18);border-radius:24px}
   #s3t .switch button{font:600 calc(14.5*var(--u))/1 'Archivo',sans-serif;color:rgba(247,241,230,.8);background:none;border:0;border-radius:999px;padding:0 calc(16*var(--u));height:calc(40*var(--u));min-height:36px;cursor:pointer;white-space:nowrap}
   #s3t .switch button[aria-selected="true"]{background:var(--cream);color:var(--ink)}
   #s3t .row{display:flex;flex-wrap:wrap;align-items:center;gap:calc(22*var(--u));margin-top:calc(30*var(--u))}
@@ -336,14 +336,16 @@
         <h2 class="h">Wrapped up,<br>on their phone.</h2>
         <p class="it">Scroll the sample to see it.</p>
         <div class="switch" role="tablist" aria-label="Choose a sample">
-          <button type="button" role="tab" aria-selected="true" data-src="../sample-photos/">Photos</button>
-          <button type="button" role="tab" aria-selected="false" data-src="../sample/">Drawn</button>
+                    <button type="button" role="tab" aria-selected="true" data-src="../sample-dad/">For Dad</button>
+          <button type="button" role="tab" aria-selected="false" data-src="../sample-nan/">For Nan</button>
           <button type="button" role="tab" aria-selected="false" data-src="../sample-tudor/">A theme</button>
           <button type="button" role="tab" aria-selected="false" data-src="../sample-menu/">A dinner</button>
+          <button type="button" role="tab" aria-selected="false" data-src="../sample/">Drawn</button>
+          <button type="button" role="tab" aria-selected="false" data-src="../sample-photos/">Photos</button>
         </div>
         <div class="row">
           <a class="sbtn fill" href="https://tally.so/r/q5Bga5">Order yours, from £20<svg viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
-          <a class="full" id="sampleFull" href="../sample-photos/" target="_blank" rel="noopener">Open it full screen</a>
+          <a class="full" id="sampleFull" href="../sample-dad/" target="_blank" rel="noopener">Open it full screen</a>
         </div>
       </div>
     </div>
@@ -640,7 +642,7 @@
     show(phone,ss(seg(s,.765,.845)));
     frame.style.opacity=ss(seg(s,.83,.87));
     phone.style.pointerEvents=s>.86?'auto':'none';
-    if(!frameSrcSet&&s>.45){frame.src='../sample-photos/';frameSrcSet=true}
+    if(!frameSrcSet&&s>.45){frame.src='../sample-dad/';frameSrcSet=true}
 
     // section 1 copy
     var o1=1-ss(seg(s,.02,.085)), dy=-seg(s,0,.1)*60*u;
