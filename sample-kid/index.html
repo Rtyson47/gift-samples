@@ -7,11 +7,12 @@
 <meta name="referrer" content="no-referrer">
 <title>For Ellie (sample gift page)</title>
 <!-- ============================================================
-  SAMPLE gift-reveal page: "For Ellie", a family trip for a seven-year-old. Led by the present
-  (Muse note 2026-12-19: kids remember trips, not things). Ellie, Mr Biscuit and the height marks are made up;
-  the door is drawn (img/door-*.jpg, made by a script, no photo). Disneyland is named in plain text only:
-  no logos, characters, fonts or park photos. Photos: CC0 (credits in CREDITS.md and at the foot).
-  Built from ../sample-dad/index.html by the same engine. ../sample/ stays the order template.
+  SAMPLE gift-reveal page: "For Ellie", a Disneyland trip for a seven-year-old. Led by the present.
+  v2, 2026-12-19 (Rich: "this one could be wayyy more disney"). Real photos of Disneyland Paris, free licences
+  with credit (CREDITS.md and at the foot). No Disney logo, typeface, film still or character picture: names in
+  plain text only. Ellie, Mr Biscuit and the height marks are made up; the door is drawn.
+  The castle is held back until the build-up, so nothing before it gives the present away.
+  Built by tools/make-sample.py from ../sample-dad/index.html. ../sample/ stays the order template.
   Lock answer here: Mr Biscuit (set up by the "went through the wash" moment).
 ============================================================= -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,8 +27,8 @@
     --ivory-dim:#d3cab9;
     --gold:#d4af5a;
     --gold-soft:#a98a45;
-    --tudor:#2b5fd9;
-    --tudor-deep:#0f2463;
+    --tudor:#d9779c;
+    --tudor-deep:#6d2450;
     --steam:#a9b2c3;
     --ink:#1e1a16;
   }
@@ -108,7 +109,8 @@
   #rhyme span.on.red{color:#5ef0a4}
 
   /* ---------- 4 · the dream ---------- */
-  #dream{height:340vh}
+  #dream{height:760vh}
+  #dream .scene{position:absolute;inset:0}
   #dream .layer img.pic{transform-origin:50% 25%}
   #dream .fadeout{position:absolute;inset:0;background:var(--night);opacity:0;pointer-events:none;z-index:6}
 
@@ -138,11 +140,11 @@
   .ticket .t-sub{text-align:center;font-size:clamp(9px,2.1vw,11.5px);letter-spacing:.14em;
     text-transform:uppercase;font-weight:700;color:#4a3c22;padding:0 14px}
   .env-pocket{inset:0;z-index:3;
-    background:linear-gradient(170deg,#3a6fe8 0%,var(--tudor) 45%,var(--tudor-deep) 100%);
+    background:linear-gradient(170deg,#e58bab 0%,var(--tudor) 45%,var(--tudor-deep) 100%);
     clip-path:polygon(0 0, 50% 46%, 100% 0, 100% 100%, 0 100%);
     box-shadow:inset 0 0 0 1px rgba(243,236,223,.06)}
   .env-flap{left:0;right:0;top:0;height:52%;z-index:4;transform-origin:top center;
-    background:linear-gradient(180deg,#3a6fe8 0%, var(--tudor-deep) 100%);
+    background:linear-gradient(180deg,#e58bab 0%, var(--tudor-deep) 100%);
     clip-path:polygon(0 0, 100% 0, 50% 100%);backface-visibility:hidden}
   .stage.open .env-flap{z-index:1}
   .seal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;
@@ -161,7 +163,7 @@
     padding:14vh 24px;transition:min-height .8s ease}
   .gatebox{text-align:center;max-width:520px;display:flex;flex-direction:column;align-items:center;gap:22px}
   .gateseal{width:74px;aspect-ratio:1;border-radius:50%;
-    background:radial-gradient(circle at 35% 30%, #3a6fe8, var(--tudor) 55%, var(--tudor-deep) 100%);
+    background:radial-gradient(circle at 35% 30%, #e58bab, var(--tudor) 55%, var(--tudor-deep) 100%);
     display:flex;align-items:center;justify-content:center;
     font-family:'Fraunces',serif;font-style:italic;font-weight:600;font-size:30px;color:#e8cf8e;
     box-shadow:0 10px 30px rgba(0,0,0,.5), inset 0 0 0 3px rgba(212,175,90,.3);
@@ -197,7 +199,7 @@
   .notecard p.body{font-family:'Fraunces',serif;font-size:clamp(16.5px,3.7vw,19.5px);line-height:1.75;margin:0 0 1em}
   .notecard .sign{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(19px,4.2vw,23px);text-align:right;margin-top:26px}
   .notecard .nseal{width:54px;aspect-ratio:1;border-radius:50%;margin:26px auto 0;
-    background:radial-gradient(circle at 35% 30%, #3a6fe8, var(--tudor) 55%, var(--tudor-deep) 100%);
+    background:radial-gradient(circle at 35% 30%, #e58bab, var(--tudor) 55%, var(--tudor-deep) 100%);
     display:flex;align-items:center;justify-content:center;
     font-family:'Fraunces',serif;font-style:italic;font-weight:600;font-size:22px;color:#e8cf8e;
     box-shadow:inset 0 0 0 2px rgba(212,175,90,.3)}
@@ -224,7 +226,8 @@
   #reveal .sc-btn{margin-top:-6px}
   #start .layer img.pic{object-position:40% 40%}
   #start .shade{height:60%}
-  #dream .vignette{background:radial-gradient(ellipse at center, transparent 30%, rgba(10,16,34,.85) 100%), linear-gradient(transparent 55%, rgba(10,16,34,.75))}
+  #dream .vignette{background:linear-gradient(transparent 52%, rgba(10,16,34,.88))}
+  .ticket .t-main{letter-spacing:.07em;text-indent:.07em}
 </style>
 </head>
 <body>
@@ -269,12 +272,16 @@
 <section id="dream">
   <div class="sticky">
     <div class="layer" id="henryLayer">
-      <img class="fill" src="img/coaster.jpg" alt="">
-      <img class="pic" src="img/coaster.jpg" alt="A roller coaster track against the sky">
+      <div class="scene" data-from="0"><img class="fill" src="img/castle.jpg" alt=""><img class="pic" src="img/castle.jpg" alt="Sleeping Beauty Castle at Disneyland Paris" style="object-position:50% 30%"></div>
+      <div class="scene" data-from="0.42"><img class="fill" src="img/thunder.jpg" alt=""><img class="pic" src="img/thunder.jpg" alt="Big Thunder Mountain at Disneyland Paris" style="object-position:50% 50%"></div>
+      <div class="scene" data-from="0.73"><img class="fill" src="img/castle-night.jpg" alt=""><img class="pic" src="img/castle-night.jpg" alt="Fireworks either side of the castle at night" style="object-position:50% 50%"></div>
     </div>
     <div class="vignette"></div>
-    <p class="callout" data-at="0.30">The big rides have a line you have to be taller than.</p>
-    <p class="callout" data-at="0.62">You are now.</p>
+    <p class="callout" data-at="0.17" data-w="0.07">You know the castle at the start of your films?</p>
+    <p class="callout" data-at="0.32" data-w="0.07">There's a real one. It's pink.</p>
+    <p class="callout" data-at="0.51" data-w="0.07">It's got a runaway train.</p>
+    <p class="callout" data-at="0.65" data-w="0.07">You have to be 102 centimetres. You're 121.</p>
+    <p class="callout" data-at="0.82" data-w="0.07">And fireworks. So you'll have to stay&nbsp;up.</p>
     <div class="fadeout" id="henryFade"></div>
   </div>
 </section>
@@ -287,15 +294,15 @@
       <div class="env-back"></div>
       <div class="ticket" id="ticket">
         <div class="t-top"><span>Train under the sea</span><span>Three nights</span></div>
-        <div class="t-main">PARIS</div>
-        <div class="t-sub">Disneyland Paris &middot; Monday 31 May 2027</div>
+        <div class="t-main">DISNEYLAND</div>
+        <div class="t-sub">Paris &middot; Monday 31 May 2027</div>
       </div>
       <div class="env-pocket"></div>
       <div class="env-flap" id="flap"></div>
       <div class="seal">x</div>
     </div>
     <p id="ticketMeta">
-      First the train under the sea. Then three days of the big rides.
+      First the train under the sea. Then the castle, the runaway train and the fireworks.
       <span class="small">May half-term<br>Mum, Dad, Ellie and Mr Biscuit</span>
     </p>
   </div>
@@ -320,9 +327,9 @@
   <div class="notecard">
     <p class="n-eyebrow">For Ellie</p>
     <p class="body">Ellie,</p>
-    <p class="body">You've been asking if you're big enough since you were four. You are.</p>
-    <p class="body">In May half-term we're getting the train that goes under the sea, all the way to Paris. Then it's three whole days of the big rides.</p>
-    <p class="body">Fish can't see the train, by the way. The tunnel's under the seabed. Dad looked it up.</p>
+    <p class="body">You'll have guessed Ariel. It's a train. It goes under the sea, all the way to France.</p>
+    <p class="body">And then we're going to Disneyland. The real one, with the castle. Three nights.</p>
+    <p class="body">There's a space ride in the dark where you have to be 120 centimetres. You're 121. Dad checked twice.</p>
     <p class="body">Mr Biscuit's coming too. He isn't tall enough, so he's holding the bags.</p>
     <p class="body">Merry Christmas.</p>
     <p class="sign">Love, Mum and Dad xx</p>
@@ -334,11 +341,11 @@
 <section id="outro">
   <canvas id="confetti"></canvas>
   <div class="inner">
-    <p class="eyebrow">Eaten &middot; washed &middot; asked &middot; stayed up &middot; tall enough</p>
+    <p class="eyebrow">Watched &middot; eaten &middot; washed &middot; stayed&nbsp;up &middot; tall&nbsp;enough</p>
     <h2>Pack Mr Biscuit.</h2>
     <p class="sub">Merry Christmas from Mum and Dad xx</p>
   </div>
-  <p id="credits">This is a sample page. Ellie, Mr Biscuit and the height marks are made up, and the door is drawn. Disneyland is Disney's trademark, named here as the trip only; this page isn't connected with Disney. The photos are CC0 stock by Tim Marshall, Ornella Binni, Luis Tosta, Caleb Jones, Vernon Raineil Cenzon and Priscilla Du Preez. Your page uses your own photos and your own stories. <a href="../" target="_top">Get one made &rarr;</a></p>
+  <p id="credits">This is a sample page. Ellie, Mr Biscuit and the height marks are made up, and the door is drawn. Not connected with or endorsed by Disney. Castle photos: &ldquo;<a href="https://www.flickr.com/photos/86485152@N00/11581975635" target="_blank" rel="noopener">Le Château de la Belle au Bois Dormant</a>&rdquo; by foqus and &ldquo;<a href="https://www.flickr.com/photos/44206268@N07/7149474803" target="_blank" rel="noopener">Sleeping Beauty Castle Disney resort Paris</a>&rdquo; by Rene Mensen (cropped), both <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>. Big Thunder Mountain by Buzzz1981, CC0. The other photos are CC0 stock by Tim Marshall, Ornella Binni, Luis Tosta, Vernon Raineil Cenzon and Alex Munsell. Your page uses your own photos and your own stories. <a href="../" target="_top">Get one made &rarr;</a></p>
 </section>
 
 <script src="../addons/scratch.js"></script>
@@ -347,11 +354,11 @@
    THE MOMENTS (EDIT per order: 4-6 of them)
 ============================================================ */
 const MOMENTS = [
-  {"num": "Pancake Day", "name": "Seven pancakes", "yrs": "A family record. Dad managed four.", "fate": "Eaten", "img": "img/pancakes.jpg"},
+  {"num": "Every Sunday", "name": "Frozen. Again.", "yrs": "Dad knows all the words now.", "fate": "Watched", "img": "img/popcorn.jpg"},
+  {"num": "Pancake Day", "name": "Dad's mouse-ear pancakes", "yrs": "The ears fell off.", "fate": "Eaten", "img": "img/pancakes.jpg"},
   {"num": "April", "name": "Mr Biscuit went through the wash", "yrs": "He was fine. You weren't.", "fate": "Washed", "img": "img/teddy.jpg"},
-  {"num": "Year 2, the seaside topic", "name": "“Can fish see the trains?”", "yrs": "Miss Patel said she'd find out.", "fate": "Asked", "img": "img/sea.jpg"},
   {"num": "Bonfire Night", "name": "You stayed up for the very end", "yrs": "Then fell asleep in the car.", "fate": "Stayed up", "img": "img/fireworks.jpg"},
-  {"num": "Last Sunday", "name": "104 centimetres", "yrs": "You stood very straight.", "fate": "Tall enough", "img": "img/door-now.jpg"},
+  {"num": "Last Sunday", "name": "121 centimetres", "yrs": "You stood very straight.", "fate": "Tall enough", "img": "img/door-now.jpg"},
 ];
 const GOLD_FATES = ["Tall enough"];  // stamps drawn in gold instead of red
 
@@ -431,7 +438,7 @@ function updateQueens(p){
 function updateCallouts(section, p){
   section.querySelectorAll('.callout').forEach(el=>{
     const d = Math.abs(p - parseFloat(el.dataset.at));
-    const o = clamp(1 - d/0.12, 0, 1);
+    const o = clamp(1 - d/(parseFloat(el.dataset.w) || 0.12), 0, 1);
     el.style.opacity = o;
     el.style.transform = `translateX(-50%) translateY(${(1-o)*12}px)`;
   });
@@ -493,6 +500,7 @@ const queensSec = document.getElementById('moments');
 const henrySec = document.getElementById('dream');
 const henryLayer = document.getElementById('henryLayer');
 const henryPic = henryLayer.querySelector('.pic');
+const henryScenes = [...henryLayer.querySelectorAll('.scene')];
 const henryFade = document.getElementById('henryFade');
 const revealSec = document.getElementById('reveal');
 
@@ -502,6 +510,7 @@ function tick(){
   const hp = prog(henrySec);
   henryLayer.style.opacity = ease(phase(hp, .02, .2));
   henryPic.style.transform = `scale(${1.12 - .12*ease(phase(hp, 0, .8))})`;
+  henryScenes.forEach((el,i)=>{ const f = parseFloat(el.dataset.from); el.style.opacity = i ? ease(phase(hp, f-.03, f+.03)) : 1; });
   updateCallouts(henrySec, hp);
   henryFade.style.opacity = ease(phase(hp, .84, 1));
   const rp = prog(revealSec);
