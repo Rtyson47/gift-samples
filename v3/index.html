@@ -24,7 +24,7 @@
     --green:#1f5a44; --green-2:#174634; --gold:#d9a943; --line:#e6dccb;
     --u:1px; --bar:40px;
   }
-  html[data-price="£35"]{--bar:0px}
+  html[data-price="£35"][lang]{--bar:0px !important}
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{background:var(--cream);color:var(--ink);font-family:'Archivo',sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
@@ -48,10 +48,21 @@
     background:radial-gradient(ellipse 70% 60% at 50% 62%, #1f2747 0%, #161c33 55%, #0f1426 100%)}
 
   /* launch offer bar (2026-12-19): stays at the top of every screen; goes with the rest of .launch once PRICE is £35 */
-  #offer{position:fixed;left:0;right:0;top:0;z-index:31;height:var(--bar);display:flex;align-items:center;justify-content:center;gap:12px;
+  #offer{position:fixed;left:0;right:0;top:0;z-index:31;height:var(--bar);display:flex;align-items:center;justify-content:center;
     background:var(--gold);color:var(--ink);text-decoration:none;font-size:16px;line-height:1;white-space:nowrap}
   #offer b{font-weight:700}
-  #offer .tag{background:var(--ink);color:var(--cream);font-weight:700;font-size:14px;border-radius:999px;padding:6px 12px}
+  /* Christmas-morning countdown, in the price boxes only; the banner is one line with the last order date (Rich, 2026-12-19). Deadlines are the data-by values (UK time = UTC in December):
+     Standard = 24 hours before Christmas Day starts, Express = ORDER_CUTOFF. Three states set on <html> by the script at the bottom:
+     none = both counting; xmas-late = Standard is still sold but not guaranteed, so a warning shows; xmas-over = all of it hidden. */
+  #offer .cd{margin-left:14px;padding-left:14px;border-left:1.5px solid rgba(20,25,43,.45)}
+  .left{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .xlate,.xmas-late .xearly,.xmas-over .xearly,.xmas-over .xlate,.xmas-over #offer .cd{display:none}
+  .xmas-late .xlate{display:revert}
+  .pricebox .xwarn{max-width:692px;margin:16px auto 0;padding:14px 18px;border:1.5px solid var(--gold);border-radius:14px;font-size:15.5px;line-height:1.5;color:var(--cream)}
+  .pricebox .xwarn a{color:var(--gold)}
+  .tier .xmas{flex:none;width:100%;margin:12px 0 0;padding-top:12px;border-top:1px solid #2e3550;font-size:14px}
+  .xmas-over .tier .xmas{display:none}
+  .tier .left{display:block;font-size:19px;line-height:1.5;color:var(--gold)}
   .deal{display:flex;align-items:center;gap:calc(14*var(--u));margin-top:calc(26*var(--u));color:rgba(247,241,230,.86);font-size:calc(16.5*var(--u));line-height:1.35}
   .deal .now{font:700 calc(50*var(--u))/1 'Fraunces',serif;color:var(--gold)}
   .deal b{display:block;color:var(--cream)}
@@ -232,9 +243,10 @@
 
   /* ================= PHONES AND NARROW PORTRAIT ================= */
   @media (max-width:820px){
-    :root{--bar:34px}
-    #offer{font-size:13px;gap:8px}
-    #offer .tag{font-size:12px;padding:5px 9px}
+    :root{--bar:36px}
+    #offer{font-size:14px}
+    #offer .cd{margin-left:10px;padding-left:10px}
+    .tier .left{font-size:16px}
     #s1a .deal{display:none}
     #s1b .deal{display:flex;gap:12px;margin-top:12px;font-size:14px}
     .deal .now{font-size:38px}
@@ -277,13 +289,14 @@
   @media (max-width:820px) and (max-height:700px){
     #s1b .when,#s1b .deal{display:none}
     #s3t{top:calc(62px + var(--bar))}
-    #s3t .switch{margin-top:6px}
+    #s3t .switch{margin-top:6px;grid-template-columns:repeat(4,auto)}
   }
+  @media (max-width:350px){#offer{font-size:12.5px}}
 </style>
 </head>
 <body>
 
-<a id="offer" class="launch" href="#order"><span class="tag">Launch offer: 43% off</span><span><b>£20</b> until Christmas, then £35</span></a>
+<a id="offer" class="launch" href="#order"><b>Launch offer: 43% off</b><span class="cd">Order by midnight, 24 Dec</span></a>
 
 <nav id="nav" aria-label="Main">
   <a class="mark" href="#top" id="top-link" aria-label="Drumroll"><span class="wm" aria-hidden="true">Drumr<span class="ow"><span class="o">o</span></span>ll</span></a>
@@ -470,13 +483,15 @@
     <div class="pricebox">
       <p class="eyebrow launch" style="color:var(--gold)">Launch offer</p>
       <h2 class="launch">Save £15 until Christmas</h2>
-            <div class="tiers">
+            <p class="xlate xwarn"><b>Christmas Day is now less than 24 hours away</b>, so Standard isn't guaranteed to be ready in time.<span class="exp"> If you need it before then, choose Express.</span> Want to check how long pages are taking right now? <a href="https://ig.me/m/drumrollgifts" target="_blank" rel="noopener">DM me on Instagram</a>.</p>
+      <div class="tiers">
         <div class="tier">
           <h3>Standard</h3>
           <span class="save launch">43% off</span>
           <div class="price">£20</div>
           <p class="later launch">£35 from 27 Dec</p>
           <p>Ready within 24 hours of paying. 5 to 10 photos.</p>
+          <p class="xmas"><span class="xearly">Order for Christmas morning<b class="left" data-by="2026-12-24T00:00:00Z">by 23 Dec</b>Midnight, Wed&nbsp;23&nbsp;Dec</span><span class="xlate">Not guaranteed for Christmas morning</span></p>
           <a class="btn btn-pay" href="https://tally.so/r/q5Bga5">Order Standard</a>
         </div>
         <div class="tier exp">
@@ -485,10 +500,11 @@
           <div class="price">£35</div>
           <p class="later launch">£50 from 27 Dec</p>
           <p>Ready within 3 hours of paying, ahead of Standard orders. 5 to 10 photos.</p>
+          <p class="xmas">Order for Christmas morning<b class="left" data-by="2026-12-25T00:00:00Z">by 24 Dec</b>Midnight, Thu&nbsp;24&nbsp;Dec</p>
           <a class="btn btn-pay" href="https://tally.so/r/q5Bga5">Order Express</a>
         </div>
       </div>
-      <p class="after" style="margin-top:20px">Last Christmas orders: midnight on 24 December.<span class="exp"> Ordering on the 24th and need it by Christmas morning? Pick Express.</span></p>
+      <p class="after" style="margin-top:20px">Last Christmas orders: midnight on 24 December.<span class="xearly"> The 24 hours start when you pay, so for Standard by 8am on Christmas Day, pay by 8am on the 24th.</span><span class="exp xearly"> Ordering on the 24th and need it by Christmas morning? Pick Express.</span></p>
       <p class="after" style="margin-top:10px">You fill in the order form first: the photos, the stories and what the present is<span class="exp">, and whether you want Standard or Express</span>. I email you a pay link (Monzo, or Wise or bank transfer if you'd rather), and I start once it's paid.</p>
     </div>
   </div>
@@ -743,6 +759,26 @@
   var setBar=function(){bar.classList.toggle('show',sTarget>.1&&!priceOn)};
   new IntersectionObserver(function(e){priceOn=e[0].isIntersecting;setBar()}).observe(price);
   addEventListener('scroll',setBar,{passive:true});
+})();
+</script>
+<script>
+/* Christmas-morning countdown. Add ?now=2026-12-24T09:00:00Z to the address to see another moment. */
+(function(){
+  var els=[].slice.call(document.querySelectorAll('.left[data-by]')), root=document.documentElement, state='';
+  var ST=Date.parse('2026-12-24T00:00:00Z'), EX=Date.parse('2026-12-25T00:00:00Z');
+  var q=Date.parse(new URLSearchParams(location.search).get('now')||''), off=isNaN(q)?0:q-Date.now();
+  function two(n){return (n<10?'0':'')+n}
+  function left(ms){
+    var s=Math.max(0,Math.floor(ms/1000)), d=Math.floor(s/86400);
+    return (d?d+'d ':'')+two(Math.floor(s/3600)%24)+':'+two(Math.floor(s/60)%60)+':'+two(s%60);
+  }
+  function tick(){
+    var now=Date.now()+off, st=now<ST?'':now<EX?'xmas-late':'xmas-over';
+    els.forEach(function(e){e.textContent=left(Date.parse(e.dataset.by)-now)});
+    if(st!==state){ if(state) root.classList.remove(state); if(st) root.classList.add(st); state=st; dispatchEvent(new Event('resize')); }
+    if(st!=='xmas-over') setTimeout(tick,1000-now%1000);
+  }
+  tick();
 })();
 </script>
 </body>
