@@ -4,9 +4,11 @@ Steve, Laura and the Tomato are made up. This is a sample page.
 
 Written by `tools/write-credits.py` from `photo-metadata.json`, which holds each file's Commons record as the
 Wikimedia Commons API returned it on 2026-12-19 (licence, author, credit, source). Nothing below was typed by hand.
-Licences used: CC BY 2.0, CC0, Public domain. Public domain and CC0 need no credit; they're credited anyway.
+Licences used: CC BY 2.0, CC0. Public domain and CC0 need no credit; they're credited anyway.
 
 **CC BY 2.0 needs the author credited** (Riley from Christchurch, New Zealand). That credit is in the page's closing line, with a link to the licence.
+
+**CC BY 2.0 needs the author credited** (Mike McBey). That credit is in the page's closing line, with a link to the licence.
 
 No face can be recognised in any photo. Edits are listed per file.
 
@@ -19,4 +21,4 @@ No face can be recognised in any photo. Edits are listed per file.
 | `img/christmas-2.jpg` | Moment 3 | Joanna Kosinska | CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en) | https://unsplash.com/photos/c9-QwPLiPBc | https://commons.wikimedia.org/wiki/File:Christmas_(Unsplash).jpg | Resized to fit 1,400 px and recompressed. |
 | `img/passenger.jpg` | Moment 4 | Sean DuBois | CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en) | https://unsplash.com/photos/ZqzueD4rfuk | https://commons.wikimedia.org/wiki/File:Vintage_car_interior_(Unsplash).jpg | Resized to fit 1,400 px and recompressed. |
 | `img/christmas-3.jpg` | Moment 5 | Catherine Zaidova | CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en) | https://unsplash.com/photos/fPfvv3u5PHY | https://commons.wikimedia.org/wiki/File:Christmas_tree_(Unsplash).jpg | Resized to fit 1,400 px and recompressed. |
-| `img/croft.jpg` | Build-up before the reveal | mattbuck | Public domain | - | https://commons.wikimedia.org/wiki/File:Croft_Circuit_MMB_37.jpg | Resized to fit 1,400 px and recompressed. |
+| `img/silverstone.jpg` | Build-up before the reveal | Mike McBey | CC BY 2.0 (https://creativecommons.org/licenses/by/2.0) | https://www.flickr.com/photos/158652122@N02/38713135300/ | https://commons.wikimedia.org/wiki/File:Silverstone,_England,_on_Grand_Prix_day_(38713135300).jpg | Resized to fit 1,400 px and recompressed. |

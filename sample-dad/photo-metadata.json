@@ -146,25 +146,25 @@
   "jpeg_quality": 70,
   "edits": "Resized to fit 1,400 px and recompressed."
  },
- "croft": {
-  "title": "File:Croft Circuit MMB 37.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Croft_Circuit_MMB_37.jpg",
-  "license": "Public domain",
-  "license_url": "",
-  "artist": "<a href=\"//commons.wikimedia.org/wiki/User:Mattbuck\" title=\"User:Mattbuck\"><i>mattbuck</i></a> <small>(<a href=\"//commons.wikimedia.org/wiki/Category:Images_taken_by_mattbuck\" title=\"Category:Images taken by mattbuck\">category</a>)</small>",
-  "credit": "<span class=\"int-own-work\" lang=\"en\">Own work</span> by <a href=\"//commons.wikimedia.org/wiki/User:Mattbuck\" title=\"User:Mattbuck\"><i>mattbuck</i></a>.",
-  "date": "2005-06-26 15:37:19",
-  "usage_terms": "Public domain",
-  "attribution_required": "false",
-  "thumb": "https://upload.wikimedia.org/wikipedia/commons/8/87/Croft_Circuit_MMB_37.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+ "silverstone": {
+  "title": "File:Silverstone, England, on Grand Prix day (38713135300).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Silverstone,_England,_on_Grand_Prix_day_(38713135300).jpg",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "artist": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/158652122@N02\">Mike McBey</a>",
+  "credit": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/photos/158652122@N02/38713135300/\">Silverstone, England, on Grand Prix day</a>",
+  "date": "2010-07-11 15:43",
+  "usage_terms": "Creative Commons Attribution 2.0",
+  "attribution_required": "true",
+  "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Silverstone%2C_England%2C_on_Grand_Prix_day_%2838713135300%29.jpg/1920px-Silverstone%2C_England%2C_on_Grand_Prix_day_%2838713135300%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
   "fetched": "2026-12-19",
-  "file": "img/croft.jpg",
+  "file": "img/silverstone.jpg",
   "saved_size": [
    1400,
-   1050
+   930
   ],
-  "saved_bytes": 170998,
-  "jpeg_quality": 82,
+  "saved_bytes": 242108,
+  "jpeg_quality": 58,
   "edits": "Resized to fit 1,400 px and recompressed."
  }
 }
