@@ -7,11 +7,12 @@
   if (window.top !== window.self) return;
   var SAMPLES = [
     { dir: 'sample-dad',    name: 'For Dad' },
+    { dir: 'sample-mum',    name: 'For Mum' },
+    { dir: 'sample-kid',    name: 'For Ellie' },
     { dir: 'sample-nan',    name: 'For Nan' },
     { dir: 'sample-tudor',  name: 'A theme' },
     { dir: 'sample-menu',   name: 'A dinner' },
-    { dir: 'sample',        name: 'Drawn' },
-    { dir: 'sample-photos', name: 'Photos' }
+    { dir: 'sample',        name: 'Drawn' }
   ];
   var parts = location.pathname.split('/').filter(Boolean);
   if (parts[parts.length - 1] === 'index.html') parts.pop();

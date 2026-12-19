@@ -121,13 +121,13 @@
   #s1a .what b,#s1b .what b{color:var(--cream);font-weight:600}
   #s1b .what{display:none}
   #s1a .sub{display:none}
-  #s1a .sbtn{margin-top:calc(28*var(--u))}
+  #s1a .btnrow{display:flex;flex-wrap:wrap;gap:calc(12*var(--u));margin-top:calc(28*var(--u))}
   #s1b{width:calc(390*var(--u))}
   #s1b .h{font-size:calc(40*var(--u));font-style:italic;font-weight:500}
   #s1b .p{margin-top:calc(18*var(--u))}
   #s1b .when{margin-top:calc(16*var(--u));font-size:calc(15.5*var(--u));line-height:1.45;color:rgba(247,241,230,.72)}
   #s1b .when b{color:var(--gold)}
-  #s1b .sbtn{display:none}
+  #s1b .btnrow{display:none}
   #s2t{left:0;right:0;text-align:center}
   #s2t .h{margin-top:calc(22*var(--u));font-size:calc(50*var(--u))}
   #s2t .p{margin-top:calc(10*var(--u));font-size:calc(18*var(--u))}
@@ -234,7 +234,7 @@
     #s1a{width:auto}
     #s1a h1{margin-top:12px;font-size:clamp(29px,7.4vw,46px)}
     #s1a .sub{display:block;font:italic 500 clamp(19px,4.6vw,26px)/1.2 'Fraunces',serif;color:rgba(247,241,230,.9);margin-top:6px}
-    #s1a .sbtn{display:none}
+    #s1a .btnrow{display:none}
     #s1a .what{display:none}
     #s1b .gift{display:none}
     #s1b .what{display:block}
@@ -242,7 +242,7 @@
     #s1b .h{display:none}
     #s1b .p{margin-top:0}
     #s1b .when{font-size:13.5px;margin-top:8px}
-    #s1b .sbtn{display:inline-flex;margin-top:14px}
+    #s1b .btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
     #s2t{top:78px;padding:0 18px}
     #s2t .h{font-size:clamp(25px,6.4vw,42px);margin-top:10px}
     #s2t .p{font-size:14px;margin-top:6px}
@@ -272,7 +272,7 @@
     <a href="#ideas">Ideas</a>
     <a href="#order">Price</a>
   </div>
-  <a class="pill" href="https://tally.so/r/q5Bga5">Order from £20</a>
+  <a class="pill" href="https://tally.so/r/q5Bga5">Order yours</a>
 </nav>
 
 <section id="story" aria-label="What a gift page is">
@@ -302,18 +302,17 @@
 
     <div class="ui" id="u1">
       <div id="s1a">
-        <p class="eb reveal">No idea what to get them?</p>
-        <h1 class="h reveal">Too late to get<br>anything delivered?</h1>
-        <p class="sub reveal">Or have they already got everything?</p>
-        <p class="p what reveal">Send me <b>5 to 10 photos and a few stories</b>. I'll turn them into a private web page they scroll through on their phone, and at the end it reveals their present. <b>Ready within 24 hours.</b></p>
-        <a class="sbtn reveal" href="https://tally.so/r/q5Bga5">Order yours, from £20<svg viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        <p class="eb reveal">A last-minute Christmas present</p>
+        <h1 class="h reveal">A personalised web page that reveals their present</h1>
+        <p class="sub reveal">Made from your photos and stories</p>
+        <p class="p what reveal">Send me <b>5 to 10 photos and a few stories</b>. I'll turn them into a page they scroll through on their phone, full of your memories, and the last thing they see is what you got them. <b>Ready within 24 hours.</b></p>
+        <div class="btnrow reveal"><a class="sbtn fill" href="#samples" data-go=".9">See a sample<svg viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><a class="sbtn" href="https://tally.so/r/q5Bga5">Order yours</a></div>
       </div>
       <div id="s1b">
-        <h2 class="h reveal">Or have they already got everything?</h2>
-        <p class="p gift reveal">Get them something you'll do together: a trip, a day out, a meal you cook. That kind of present usually gets handed over as a line in a card. This turns it into something they open, made from your photos and in-jokes.</p>
-        <p class="p what reveal">Send me <b>5 to 10 photos and a few stories</b>. I'll turn them into a private web page they scroll through on their phone, and at the end it reveals their present.</p>
-        <p class="when reveal"><b>£20</b>, ready within 24 hours of paying<span class="exp">, or <b>£35</b> within 3 hours</span>.<span class="launch"> Founding price: <b>save £15</b> until Christmas.</span></p>
-        <a class="sbtn reveal" href="https://tally.so/r/q5Bga5">Order yours, from £20<svg viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        <h2 class="h reveal">Already got everything?</h2>
+        <p class="p gift reveal">Then get them something you'll do together: a trip, a day out, a meal you cook. That kind of present usually gets handed over as a line in a card. This turns it into something they open, made from your photos and in-jokes.</p>
+        <p class="p what reveal">Send me <b>5 to 10 photos and a few stories</b>. I'll turn them into a page they scroll through on their phone, full of your memories, and the last thing they see is what you got them. <b>Ready within 24 hours.</b></p>
+        <div class="btnrow reveal"><a class="sbtn fill" href="#samples" data-go=".9">See a sample<svg viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><a class="sbtn" href="https://tally.so/r/q5Bga5">Order yours</a></div>
       </div>
     </div>
 
@@ -337,11 +336,12 @@
         <p class="it">Scroll the sample to see it.</p>
         <div class="switch" role="tablist" aria-label="Choose a sample">
                     <button type="button" role="tab" aria-selected="true" data-src="../sample-dad/">For Dad</button>
+          <button type="button" role="tab" aria-selected="false" data-src="../sample-mum/">For Mum</button>
+          <button type="button" role="tab" aria-selected="false" data-src="../sample-kid/">For a kid</button>
           <button type="button" role="tab" aria-selected="false" data-src="../sample-nan/">For Nan</button>
           <button type="button" role="tab" aria-selected="false" data-src="../sample-tudor/">A theme</button>
           <button type="button" role="tab" aria-selected="false" data-src="../sample-menu/">A dinner</button>
           <button type="button" role="tab" aria-selected="false" data-src="../sample/">Drawn</button>
-          <button type="button" role="tab" aria-selected="false" data-src="../sample-photos/">Photos</button>
         </div>
         <div class="row">
           <a class="sbtn fill" href="https://tally.so/r/q5Bga5">Order yours, from £20<svg viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
