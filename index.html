@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Drumroll: a gift page that reveals their present, ready within 24 hours</title>
-<meta name="description" content="Too late to get anything delivered, or they've already got everything? Send photos and a few stories and I'll make a private web page about them that ends by revealing their present. £20 within 24 hours of paying, or £35 within 3 hours. Last Christmas orders: midnight on 24 December.">
+<meta name="description" content="Too late to get anything delivered, or they've already got everything? Send photos and a few stories and I'll make a private web page about them that ends by revealing their present. Launch offer, 43% off: £20 until Christmas, then £35. Ready within 24 hours of paying, or £35 within 3 hours. Last Christmas orders: midnight on 24 December.">
 <meta property="og:title" content="Drumroll: a web page about them, with their present at the end">
-<meta property="og:description" content="A last-minute Christmas present. £20 within 24 hours of paying, or £35 within 3 hours. Last Christmas orders: midnight on 24 December.">
+<meta property="og:description" content="Launch offer, 43% off: £20 until Christmas, then £35. A last-minute Christmas present, ready within 24 hours of paying, or £35 within 3 hours. Last Christmas orders: midnight on 24 December.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rtyson47.github.io/gift-samples/">
-<meta property="og:image" content="https://rtyson47.github.io/gift-samples/og.png?v=2">
+<meta property="og:image" content="https://rtyson47.github.io/gift-samples/og.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Haven't got them anything yet? A gift page shown on a phone, £20 until Christmas.">
+<meta property="og:image:alt" content="Haven't got them anything yet? A gift page shown on a phone. Launch offer, 43% off: £20 until Christmas, then £35.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,8 +21,9 @@
   :root{
     --cream:#f7f1e6; --paper:#fffaf1; --ink:#14192b; --ink-2:#4a4f61;
     --green:#1f5a44; --green-2:#174634; --gold:#d9a943; --line:#e6dccb;
-    --u:1px;
+    --u:1px; --bar:40px;
   }
+  html[data-price="£35"]{--bar:0px}
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{background:var(--cream);color:var(--ink);font-family:'Archivo',sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
@@ -45,8 +46,17 @@
   #stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:var(--cream);
     background:radial-gradient(ellipse 70% 60% at 50% 62%, #1f2747 0%, #161c33 55%, #0f1426 100%)}
 
+  /* launch offer bar (2026-12-19): stays at the top of every screen; goes with the rest of .launch once PRICE is £35 */
+  #offer{position:fixed;left:0;right:0;top:0;z-index:31;height:var(--bar);display:flex;align-items:center;justify-content:center;gap:12px;
+    background:var(--gold);color:var(--ink);text-decoration:none;font-size:16px;line-height:1;white-space:nowrap}
+  #offer b{font-weight:700}
+  #offer .tag{background:var(--ink);color:var(--cream);font-weight:700;font-size:14px;border-radius:999px;padding:6px 12px}
+  .deal{display:flex;align-items:center;gap:calc(14*var(--u));margin-top:calc(26*var(--u));color:rgba(247,241,230,.86);font-size:calc(16.5*var(--u));line-height:1.35}
+  .deal .now{font:700 calc(50*var(--u))/1 'Fraunces',serif;color:var(--gold)}
+  .deal b{display:block;color:var(--cream)}
+
   /* fixed nav: transparent over the story, solid once the story has scrolled away */
-  #nav{position:fixed;left:0;right:0;top:0;z-index:30;height:calc(64*var(--u));display:flex;align-items:center;
+  #nav{position:fixed;left:0;right:0;top:var(--bar);z-index:30;height:calc(64*var(--u));display:flex;align-items:center;
     padding:0 calc(32*var(--u));color:var(--cream);transition:background .3s ease, box-shadow .3s ease}
   #nav.solid{background:rgba(20,25,43,.96);box-shadow:0 1px 0 rgba(255,255,255,.06)}
   #nav .mark{font-family:'Fraunces',serif;font-weight:700;font-size:calc(27*var(--u));letter-spacing:-.01em;color:var(--cream);text-decoration:none;display:flex;align-items:center;gap:calc(10*var(--u))}
@@ -118,7 +128,7 @@
   #s1a h1{margin-top:calc(22*var(--u));font-size:calc(50*var(--u))}
   #s1a .what{margin-top:calc(20*var(--u));max-width:calc(440*var(--u))}
   #s1a .what b,#s1b .what b{color:var(--cream);font-weight:600}
-  #s1b .what{display:none}
+  #s1b .what,#s1b .deal{display:none}
   #s1a .sub{display:none}
   #s1a .btnrow{display:flex;flex-wrap:wrap;gap:calc(12*var(--u));margin-top:calc(28*var(--u))}
   #s1b{width:calc(390*var(--u))}
@@ -164,6 +174,7 @@
   .steps p{color:var(--ink-2)}
   .pricebox{background:var(--ink);color:var(--cream);border-radius:22px;padding:34px 24px;text-align:center}
   .pricebox .price{font-family:'Fraunces',serif;font-size:clamp(40px,9vw,60px);font-weight:700;line-height:1;margin:8px 0 8px;color:var(--gold)}
+  .pricebox h2{color:var(--cream);margin:10px 0 4px}
   .tiers{display:flex;gap:12px;justify-content:center;margin-top:16px}
   .tier{flex:1 1 0;max-width:340px;border:1px solid #2e3550;border-radius:16px;padding:18px 12px 16px;display:flex;flex-direction:column;align-items:center}
   .tier h3{font-family:'Archivo',sans-serif;font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--cream);margin:0}
@@ -201,7 +212,7 @@
   #gift-ideas .gi-tag.ok{background:#e3efe8;border-color:#c5ddd0;color:var(--green-2)}
   @media(min-width:600px){#gift-ideas .gi-grid{grid-template-columns:repeat(2,1fr)}}
   @media(min-width:900px){#gift-ideas .gi-grid{grid-template-columns:repeat(3,1fr)}}
-  section.band,#ideas,#how,#order{scroll-margin-top:64px}
+  section.band,#ideas,#how,#order{scroll-margin-top:calc(64px + var(--bar))}
   footer{padding:40px 0 60px;font-size:14px;color:var(--ink-2);border-top:1px solid var(--line)}
   footer p+p{margin-top:8px}
   .paybar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(247,241,230,.96);backdrop-filter:blur(8px);
@@ -220,6 +231,12 @@
 
   /* ================= PHONES AND NARROW PORTRAIT ================= */
   @media (max-width:820px){
+    :root{--bar:34px}
+    #offer{font-size:13px;gap:8px}
+    #offer .tag{font-size:12px;padding:5px 9px}
+    #s1a .deal{display:none}
+    #s1b .deal{display:flex;gap:12px;margin-top:12px;font-size:14px}
+    .deal .now{font-size:38px}
     #nav{height:60px;padding:0 18px}
     #nav .mark{font-size:22px}
     #nav .links{display:none}
@@ -229,7 +246,7 @@
     .p{font-size:clamp(15px,2.3vw,18px);line-height:1.42}
     .sbtn{height:44px;padding:0 18px;font-size:12.5px;gap:10px}
     .sbtn svg{width:18px;height:10px}
-    #s1a{left:22px;right:22px;top:80px}
+    #s1a{left:22px;right:22px;top:calc(80px + var(--bar))}
     #s1a{width:auto}
     #s1a h1{margin-top:12px;font-size:clamp(29px,7.4vw,46px)}
     #s1a .sub{display:block;font:italic 500 clamp(19px,4.6vw,26px)/1.2 'Fraunces',serif;color:rgba(247,241,230,.9);margin-top:6px}
@@ -242,12 +259,12 @@
     #s1b .p{margin-top:0}
     #s1b .when{font-size:13.5px;margin-top:8px}
     #s1b .btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-    #s2t{top:78px;padding:0 18px}
+    #s2t{top:calc(78px + var(--bar));padding:0 18px}
     #s2t .h{font-size:clamp(25px,6.4vw,42px);margin-top:10px}
     #s2t .p{font-size:14px;margin-top:6px}
     .lab{gap:7px}
     .lab span{font-size:10.5px;letter-spacing:.12em}
-    #s3t{left:22px;right:22px;top:78px;width:auto}
+    #s3t{left:22px;right:22px;top:calc(78px + var(--bar));width:auto}
     #s3t .h{margin-top:10px}
     #s3t .it{font-size:18px;margin-top:4px}
     #s3t .switch{margin-top:14px}
@@ -257,11 +274,15 @@
     #dash i{width:26px}
   }
   @media (max-width:820px) and (max-height:700px){
-    #s1b .when{display:none}
+    #s1b .when,#s1b .deal{display:none}
+    #s3t{top:calc(62px + var(--bar))}
+    #s3t .switch{margin-top:6px}
   }
 </style>
 </head>
 <body>
+
+<a id="offer" class="launch" href="#order"><span class="tag">Launch offer: 43% off</span><span><b>£20</b> until Christmas, then £35</span></a>
 
 <nav id="nav" aria-label="Main">
   <a class="mark" href="#top" id="top-link" aria-label="Drumroll"><span class="wm" aria-hidden="true">Drumr<span class="ow"><span class="o">o</span></span>ll</span></a>
@@ -306,11 +327,13 @@
         <p class="sub reveal">Made from your photos and stories</p>
         <p class="p what reveal">Send me <b>5 to 10 photos and a few stories</b>. I'll turn them into a page they scroll through on their phone, full of your memories, and the last thing they see is what you got them. <b>Ready within 24 hours.</b></p>
         <div class="btnrow reveal"><a class="sbtn fill" href="#samples" data-go=".9">See a sample<svg viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><a class="sbtn" href="https://tally.so/r/q5Bga5">Order yours</a></div>
+        <div class="deal launch reveal"><span class="now">£20</span><span><b>Launch offer: save £15</b>Until Christmas. £35 from 27 December.</span></div>
       </div>
       <div id="s1b">
         <h2 class="h reveal">Already got everything?</h2>
         <p class="p gift reveal">Then get them something you'll do together: a trip, a day out, a meal you cook. That kind of present usually gets handed over as a line in a card. This turns it into something they open, made from your photos and in-jokes.</p>
         <p class="p what reveal">Send me <b>5 to 10 photos and a few stories</b>. I'll turn them into a page they scroll through on their phone, full of your memories, and the last thing they see is what you got them. <b>Ready within 24 hours.</b></p>
+        <div class="deal launch reveal"><span class="now">£20</span><span><b>Launch offer: save £15</b>Until Christmas. £35 from 27 December.</span></div>
         <div class="btnrow reveal"><a class="sbtn fill" href="#samples" data-go=".9">See a sample<svg viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><a class="sbtn" href="https://tally.so/r/q5Bga5">Order yours</a></div>
       </div>
     </div>
@@ -444,13 +467,14 @@
 <section class="band paper" id="order">
   <div class="wrap">
     <div class="pricebox">
-      <p class="eyebrow launch" style="color:var(--gold)">Founding price until Christmas</p>
+      <p class="eyebrow launch" style="color:var(--gold)">Launch offer</p>
+      <h2 class="launch">Save £15 until Christmas</h2>
             <div class="tiers">
         <div class="tier">
           <h3>Standard</h3>
           <span class="save launch">43% off</span>
           <div class="price">£20</div>
-          <p class="later launch">Save £15. £35 from 27 Dec.</p>
+          <p class="later launch">£35 from 27 Dec</p>
           <p>Ready within 24 hours of paying. 5 to 10 photos.</p>
           <a class="btn btn-pay" href="https://tally.so/r/q5Bga5">Order Standard</a>
         </div>
@@ -458,7 +482,7 @@
           <h3>Express</h3>
           <span class="save launch">30% off</span>
           <div class="price">£35</div>
-          <p class="later launch">Save £15. £50 from 27 Dec.</p>
+          <p class="later launch">£50 from 27 Dec</p>
           <p>Ready within 3 hours of paying, ahead of Standard orders. 5 to 10 photos.</p>
           <a class="btn btn-pay" href="https://tally.so/r/q5Bga5">Order Express</a>
         </div>
@@ -519,12 +543,13 @@
   // a messy pile: small fixed offsets and turns per print (the present at the bottom sits square)
   var JX=[10,-14,7,-9,13,-6,9,-11,0], JY=[-7,8,-10,5,-4,10,-8,6,0], JR=[-6,5,-3,7,-5,3,-8,4,0];
 
-  var W,H,mob,u,sc,storyLen,A,ph={};
+  var W,H,BAR=0,mob,u,sc,storyLen,A,ph={};
   var FLOAT_GAP=50, EX_GAP=56;   // FLOAT_GAP is set per screen in layout()
-  function D(x,y){return [W/2+(x-720)*u, H/2+(y-405)*u]}
+  function D(x,y){return [W/2+(x-720)*u, (H+BAR)/2+(y-405)*u]}
   function layout(){
     W=innerWidth; H=stage.clientHeight; mob=W<=820;
-    u=mob?1:Math.min(W/1440,H/810);
+    BAR=$('#offer').offsetHeight;
+    u=mob?1:Math.min(W/1440,(H-BAR)/810);
     document.documentElement.style.setProperty('--u',u+'px');
     sc=mob?Math.min(W/600,H/1080):u;
     storyLen=(mob?5:5.5)*H;
@@ -542,7 +567,7 @@
     }
     // the phone at the end
     var phH,phW,phX,phY;
-    if(!mob){ phH=Math.min(650*u,H-110); phW=phH*9/18.5; var c=D(1030,432); phX=c[0]-phW/2; phY=c[1]-phH/2; }
+    if(!mob){ phH=Math.min(650*u,H-BAR-110); phW=phH*9/18.5; var c=D(1030,432); phX=c[0]-phW/2; phY=c[1]-phH/2; }
     else {
       var r=s3t.getBoundingClientRect(), top=r.bottom+22, bot=H-96;
       phH=Math.max(200,bot-top); phW=Math.min(phH*9/18.5,W*.62); phH=phW*18.5/9; phX=(W-phW)/2; phY=top+(bot-top-phH)/2;
