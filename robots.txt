@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /$
+Allow: /interactive/$
 Allow: /og.png
 Disallow: /
