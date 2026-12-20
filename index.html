@@ -1,784 +1,661 @@
 <!DOCTYPE html>
-<html lang="en-GB" data-express="on" data-price="£20">
+<html lang="en-GB" class="locked">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Drumroll: a gift page that reveals their present, ready within 24 hours</title>
-<meta name="description" content="Too late to get anything delivered, or they've already got everything? Send photos and a few stories and I'll make a private web page about them that ends by revealing their present. Launch offer, 43% off: £20 until Christmas, then £35. Ready within 24 hours of paying, or £35 within 3 hours. Last Christmas orders: midnight on 24 December.">
-<meta property="og:title" content="Drumroll: a web page about them, with their present at the end">
-<meta property="og:description" content="Launch offer, 43% off: £20 until Christmas, then £35. A last-minute Christmas present, ready within 24 hours of paying, or £35 within 3 hours. Last Christmas orders: midnight on 24 December.">
+<title>Drumroll: got someone a present you can't wrap?</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Got someone a present you can't wrap? Tap through this page to see what a Drumroll gift page does: a private web page of your photos and stories that ends by revealing their present. £20 until Christmas, ready within 24 hours of paying.">
+<meta property="og:title" content="Got someone a present you can't wrap? Tap through this.">
+<meta property="og:description" content="A private web page of your photos and stories that ends by revealing their present. £20 until Christmas, then £35. Ready within 24 hours of paying, or within 3 hours with Express.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rtyson47.github.io/gift-samples/">
 <meta property="og:image" content="https://rtyson47.github.io/gift-samples/og.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Haven't got them anything yet? A gift page shown on a phone. Launch offer, 43% off: £20 until Christmas, then £35.">
+<meta property="og:image:alt" content="Haven't got them anything yet? A gift page shown on a phone. Launch offer: £20 until Christmas, then £35.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,400;1,9..144,500&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,400;1,9..144,500&family=Archivo:wght@400;500;600;700&family=Reenie+Beanie&family=Anton&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --cream:#f7f1e6; --paper:#fffaf1; --ink:#14192b; --ink-2:#4a4f61;
-    --green:#1f5a44; --green-2:#174634; --gold:#d9a943; --line:#e6dccb;
-    --u:1px; --bar:40px;
-  }
-  html[data-price="£35"][lang]{--bar:0px !important}
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{background:var(--cream);color:var(--ink);font-family:'Archivo',sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
-  a{color:var(--green)}
-  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-  h1,h2,h3{font-family:'Fraunces',serif;font-weight:700;line-height:1.12;letter-spacing:-.01em}
-  h2{font-size:clamp(26px,5vw,38px);margin-bottom:18px}
-  h3{font-size:20px;margin-bottom:6px}
-  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--green)}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;
-    font-weight:700;font-size:17px;text-decoration:none;transition:transform .15s ease, background .15s ease}
-  .btn:active{transform:scale(.98)}
-  .btn-pay{background:var(--green);color:#fff;box-shadow:0 8px 24px rgba(31,90,68,.28)}
-  .btn-pay:hover{background:var(--green-2)}
-  .btn-ghost{color:var(--ink);border:1.5px solid var(--ink)}
-  .btn-ghost:hover{background:var(--ink);color:var(--cream)}
+:root{--ink:#14192b;--deep:#0d1222;--cream:#f7f1e6;--paper:#fffaf1;--gold:#d9a943;--gold-l:#f0d48a;--gold-d:#8a6d2c;--green:#1f5a44;--green-d:#123b2d;--red:#a5332c;--mut:#c3c5cf;
+  --serif:'Fraunces',Georgia,serif;--sans:'Archivo',system-ui,sans-serif;--hand:'Reenie Beanie','Segoe Print',cursive;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html.locked,html.locked body{overflow:hidden;height:100%}
+body{background:var(--deep);color:var(--cream);font:17px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.06;letter-spacing:-.012em;text-wrap:balance}
+p{text-wrap:pretty}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid var(--gold-l);outline-offset:3px}
+a{color:var(--gold-l)}
+img{max-width:100%;display:block}
+.big{font-size:clamp(34px,6.2vw,68px)}
+.mid{font-size:clamp(28px,4.4vw,48px)}
+.it{font:italic 500 clamp(21px,2.8vw,30px)/1.3 var(--serif)}
+.mut{color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;background:var(--gold);color:var(--ink);font-weight:700;text-decoration:none;transition:transform .15s,background .15s}
+.btn:hover{background:var(--gold-l)}.btn:active{transform:scale(.97)}
+.btn.line{background:none;border:1.5px solid currentColor;color:inherit}
+html[data-path=yes] .no,html[data-path=no] .yes,html:not([data-path]) .no{display:none!important}
 
-  /* ================= THE SCROLL STORY ================= */
-  #story{position:relative;background:var(--ink)}
-  #stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:var(--cream);
-    background:radial-gradient(ellipse 70% 60% at 50% 62%, #1f2747 0%, #161c33 55%, #0f1426 100%)}
+/* ribbon that fills along the top as you scroll, and the small nav */
+#rib{position:fixed;left:0;top:0;height:5px;width:100%;z-index:40;transform:scaleX(0);transform-origin:0 0;background:linear-gradient(90deg,var(--gold-d),var(--gold) 60%,var(--gold-l))}
+#nav{position:fixed;left:0;right:0;top:5px;z-index:39;display:flex;justify-content:space-between;align-items:center;padding:12px clamp(16px,3vw,34px);pointer-events:none;transition:color .4s}
+#nav.dark{color:var(--ink)}
+#nav>*{pointer-events:auto}
+#nav a{color:inherit;text-decoration:none}
+.wm{font:700 27px/1 var(--serif);font-variation-settings:'opsz' 144;letter-spacing:-.015em;white-space:nowrap}
+.wm i{display:inline-block;font-style:normal;transform:rotate(20deg);transform-origin:50% 74%}
+#nav{transition:color .4s,opacity .25s}#nav.hush{opacity:0}#nav.hush>*{pointer-events:none}
+#nav .skip{font-size:15px;font-weight:600;padding:10px 0;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 
-  /* launch offer bar (2026-12-19): stays at the top of every screen; goes with the rest of .launch once PRICE is £35 */
-  #offer{position:fixed;left:0;right:0;top:0;z-index:31;height:var(--bar);display:flex;align-items:center;justify-content:center;
-    background:var(--gold);color:var(--ink);text-decoration:none;font-size:16px;line-height:1;white-space:nowrap}
-  #offer b{font-weight:700}
-  /* Christmas-morning countdown, in the price boxes only; the banner is one line with the last order date (Rich, 2026-12-19). Deadlines are the data-by values (UK time = UTC in December):
-     Standard = 24 hours before Christmas Day starts, Express = ORDER_CUTOFF. Three states set on <html> by the script at the bottom:
-     none = both counting; xmas-late = Standard is still sold but not guaranteed, so a warning shows; xmas-over = all of it hidden. */
-  #offer .cd{margin-left:14px;padding-left:14px;border-left:1.5px solid rgba(20,25,43,.45)}
-  .left{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
-  .xlate,.xmas-late .xearly,.xmas-over .xearly,.xmas-over .xlate,.xmas-over #offer .cd{display:none}
-  .xmas-late .xlate{display:revert}
-  .pricebox .xwarn{max-width:692px;margin:16px auto 0;padding:14px 18px;border:1.5px solid var(--gold);border-radius:14px;font-size:15.5px;line-height:1.5;color:var(--cream)}
-  .pricebox .xwarn a{color:var(--gold)}
-  .tier .xmas{flex:none;width:100%;margin:12px 0 0;padding-top:12px;border-top:1px solid #2e3550;font-size:14px}
-  .xmas-over .tier .xmas{display:none}
-  .tier .left{display:block;font-size:19px;line-height:1.5;color:var(--gold)}
-  .deal{display:flex;align-items:center;gap:calc(14*var(--u));margin-top:calc(26*var(--u));color:rgba(247,241,230,.86);font-size:calc(16.5*var(--u));line-height:1.35}
-  .deal .now{font:700 calc(50*var(--u))/1 'Fraunces',serif;color:var(--gold)}
-  .deal b{display:block;color:var(--cream)}
+#keep{position:fixed;left:50%;bottom:max(8px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:29;padding:7px 14px;border-radius:99px;background:rgba(13,18,34,.88);color:var(--cream);font-size:14px;font-weight:600;line-height:1.2;white-space:nowrap;opacity:0;transition:opacity .3s;pointer-events:none}
+#keep.on{opacity:1}
 
-  /* fixed nav: transparent over the story, solid once the story has scrolled away */
-  #nav{position:fixed;left:0;right:0;top:var(--bar);z-index:30;height:calc(64*var(--u));display:flex;align-items:center;
-    padding:0 calc(32*var(--u));color:var(--cream);transition:background .3s ease, box-shadow .3s ease}
-  #nav.solid{background:rgba(20,25,43,.96);box-shadow:0 1px 0 rgba(255,255,255,.06)}
-  #nav .mark{font-family:'Fraunces',serif;font-weight:700;font-size:calc(27*var(--u));letter-spacing:-.01em;color:var(--cream);text-decoration:none;display:flex;align-items:center;gap:calc(10*var(--u))}
-  /* logo 2026-12-19: the site uses the wordmark with the rolling o only (the D mark is for profile pictures), see logo/README.md. opsz 144 draws the word like the
-     logo artwork; at the nav's size Fraunces would otherwise switch to its small-size shapes and the r-o gap reads as a space */
-  #nav .mark .wm{white-space:nowrap;font-variation-settings:'opsz' 144;letter-spacing:-.015em} #nav .mark .ow{display:inline-block;margin-right:.012em} #nav .mark .o{display:inline-block;transform:rotate(20deg);transform-origin:50% 74%}
-  #nav .links{margin-left:auto;display:flex;gap:calc(34*var(--u))}
-  #nav .links a{font:600 calc(13.5*var(--u))/1 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--cream);text-decoration:none;opacity:.9}
-  #nav .links a:hover{opacity:1;color:var(--gold)}
-  #nav .pill{margin-left:calc(30*var(--u));height:calc(40*var(--u));padding:0 calc(20*var(--u));display:inline-flex;align-items:center;
-    border:1.5px solid var(--gold);border-radius:999px;color:var(--gold);text-decoration:none;
-    font:600 calc(13*var(--u))/1 'Archivo',sans-serif;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
-  #nav .pill:hover{background:var(--gold);color:var(--ink)}
+/* ========== the questions ========== */
+#gate{position:fixed;inset:0;z-index:30;overflow:hidden auto;background:radial-gradient(ellipse 60% 46% at 50% 88%,#33406f 0,#1b2344 48%,var(--deep) 100%);transition:opacity .8s,visibility .8s}
+#gate.gone{opacity:0;visibility:hidden}
+#beam{position:absolute;left:50%;top:-10%;width:min(900px,150vw);height:110%;transform:translateX(-50%);background:linear-gradient(180deg,rgba(240,212,138,.20),rgba(240,212,138,.03) 90%);clip-path:polygon(44% 0,56% 0,92% 100%,8% 100%);pointer-events:none}
+.gwrap{position:relative;min-height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;align-items:center;justify-items:center;padding:76px 20px 0;gap:8px}
+.step{grid-area:1/1;position:relative;z-index:2;width:min(760px,100%);text-align:center;transition:opacity .45s,transform .45s}
+.step[hidden]{display:none}
+.step.out{opacity:0;transform:translateY(-16px)}
+.step p.sub{margin:16px auto 0;max-width:30em;color:var(--mut)}
+#box{grid-area:2/1;width:min(380px,66vw,38svh);height:auto;overflow:visible;margin-top:8px;pointer-events:none}
+#lid{transform-origin:20% 100%;transform-box:fill-box;transition:transform .8s cubic-bezier(.3,1.5,.5,1)}
+#box.open #lid{transform:translate(-34px,-58px) rotate(-24deg)}
+#glow,#moth{opacity:0;transition:opacity .5s .2s}
+#box.yes #glow{opacity:1}
+#box.nope #moth{opacity:1}
+#box.nope #moth g{animation:flit 5s ease-in-out infinite}
+#moth path{animation:flap .16s linear infinite alternate;transform-origin:50% 50%;transform-box:fill-box}
+@keyframes flap{to{transform:scaleX(.35)}}
+@keyframes flit{0%{transform:translate(0,0)}25%{transform:translate(46px,-50px) rotate(20deg)}50%{transform:translate(-30px,-84px) rotate(-16deg)}75%{transform:translate(40px,-110px) rotate(12deg)}100%{transform:translate(0,0)}}
+.tags{display:flex;justify-content:center;gap:clamp(14px,4vw,34px);margin-top:26px}
+.tag{position:relative;width:min(190px,41vw);height:76px;padding-left:24px;font:700 30px/1 var(--serif);color:var(--ink);background:radial-gradient(circle at 25px 50%,var(--deep) 0 7px,transparent 7.5px),linear-gradient(160deg,var(--gold-l),var(--gold));clip-path:polygon(22px 0,100% 0,100% 100%,22px 100%,0 68%,0 32%);transition:transform .2s}
+.tag.n{background:radial-gradient(circle at 25px 50%,var(--deep) 0 7px,transparent 7.5px),linear-gradient(160deg,#fffaf1,#e6dccb)}
+.tag:hover{transform:rotate(-2deg) scale(1.04)}.tag.n:hover{transform:rotate(2deg) scale(1.04)}
+.tag:focus-visible{outline:0;text-decoration:underline}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:24px}
+.chip{min-height:48px;padding:0 20px;border:1.5px solid rgba(247,241,230,.4);border-radius:999px;font-weight:600}
+.chip:hover{border-color:var(--gold-l)}
+.chip[aria-pressed=true]{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.fld{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:20px;flex-wrap:wrap}
+.fld[hidden]{display:none}
+.fld label{font:italic 500 21px/1 var(--serif)}
+.fld input{width:220px;height:52px;padding:0 16px;text-align:center;font:700 22px/1 var(--serif);background:rgba(247,241,230,.08);border:0;border-bottom:2px solid var(--gold);border-radius:8px 8px 0 0}
+.fld input::placeholder{color:rgba(247,241,230,.45);font-weight:500}
 
-  /* the 3D stack */
-  #scene{position:absolute;left:0;top:0;width:0;height:0;perspective:1500px;z-index:2;will-change:transform,opacity}
-  #stack{position:absolute;left:0;top:0;transform-style:preserve-3d}
-  .pr,.shadow{position:absolute;left:0;top:0;width:330px;height:220px;margin:-110px 0 0 -165px;will-change:transform}
-  .pr{background:#fbf7ef;padding:9px;box-shadow:0 1px 0 rgba(0,0,0,.1), 0 12px 26px rgba(0,0,0,.38);border-radius:2px;opacity:0}
-  .pr img{display:block;width:100%;height:100%;object-fit:cover}
-  .shadow{background:radial-gradient(closest-side, rgba(0,0,0,.6), rgba(0,0,0,0));transform:translateZ(-16px) scale(1.25)}
-  /* layer 7: the lock card */
-  .pr.lock{background:linear-gradient(160deg,#25694f 0%,var(--green) 50%,var(--green-2) 100%);padding:22px 26px;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;color:var(--cream)}
-  .lock .q{font-family:'Fraunces',serif;font-style:italic;font-size:19px;line-height:1.25}
-  .lock .seal{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e8cf8e,var(--gold) 55%,#8a6d2c);
-    color:var(--green-2);font:italic 600 22px/46px 'Fraunces',serif}
-  .lock .in{width:70%;height:30px;border:1.5px solid rgba(247,241,230,.5);border-radius:999px}
-  /* layer 8: the present (same ticket as the photo sample) */
-  .pr.ticket{padding:14px 20px;color:#1e1a16;display:flex;flex-direction:column;justify-content:space-between;
-    background:radial-gradient(120% 160% at 18% 0%,#f0d894 0%,transparent 55%),
-      linear-gradient(150deg,#e2c272 0%,var(--gold) 38%,#9c7d36 72%,#d4af5a 100%)}
-  .ticket::before,.ticket::after{content:"";position:absolute;top:7%;bottom:7%;border-left:2px dashed rgba(30,26,22,.4)}
-  .ticket::before{left:10px}.ticket::after{right:10px}
-  .ticket .t-top{display:flex;justify-content:space-between;font-size:10px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;padding:0 8px}
-  .ticket .t-main{font-family:'Fraunces',serif;font-weight:800;text-align:center;font-size:66px;line-height:.9;letter-spacing:.14em;text-indent:.14em}
-  .ticket .t-sub{text-align:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#4a3c22}
-  /* ribbon tied round the stack: two strips on the top print plus a bow */
-  .rib{position:absolute;background:linear-gradient(180deg,#9c7d36 0%,#f0d48a 38%,#d9a943 62%,#8a6d2c 100%);box-shadow:0 1px 3px rgba(0,0,0,.35)}
-  .rib.h{left:-3px;right:-3px;top:50%;height:28px;margin-top:-14px;transform:scaleX(0)}
-  .rib.v{top:-3px;bottom:-3px;left:50%;width:28px;margin-left:-14px;transform:scaleY(0);
-    background:linear-gradient(90deg,#9c7d36 0%,#f0d48a 38%,#d9a943 62%,#8a6d2c 100%)}
-  .bow{position:absolute;left:50%;top:50%;width:128px;height:84px;margin:-42px 0 0 -64px;transform:scale(0)}
-  .mk{position:absolute;left:50%;top:50%;width:1px;height:1px}
-  /* the ribbon dropping in from the top edge */
-  #pour{position:absolute;left:0;top:0;width:0;height:0;z-index:3;visibility:hidden;
-    background:linear-gradient(90deg,#9c7d36 0%,#f0d48a 38%,#d9a943 62%,#8a6d2c 100%);box-shadow:0 0 18px rgba(0,0,0,.35)}
+/* ========== scroll scenes ========== */
+#tale[hidden]{display:none}
+.sc{position:relative}
+.st{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.bt{position:absolute;left:0;right:0;margin:auto;width:min(860px,100% - 40px);text-align:center;opacity:0;will-change:opacity,transform}
+.c{top:50%}.c>div{transform:translateY(-50%)}
+.cue{position:absolute;left:0;right:0;bottom:26px;text-align:center;font-weight:600;font-size:16px;color:var(--gold-l)}
+.cue svg{display:block;margin:6px auto 0;animation:nod 1.5s ease-in-out infinite}
+@keyframes nod{50%{transform:translateY(7px)}}
 
-  /* the phone at the end: the live sample */
-  #phone{position:absolute;left:0;top:0;z-index:1;border-radius:13.5%/6.6%;background:#0b0f1d;opacity:0;visibility:hidden;
-    box-shadow:0 30px 70px rgba(0,0,0,.5), inset 0 0 0 2px #2a3047}
-  #phone .notch{position:absolute;top:1.9%;left:50%;transform:translateX(-50%);width:28%;height:3.6%;border-radius:999px;background:#0b0f1d;z-index:2}
-  #phone .scr{position:absolute;overflow:hidden;background:#0a1022;border-radius:10.5%/5%}
-  #phone iframe{position:absolute;left:0;top:0;width:375px;border:0;transform-origin:0 0;opacity:0;background:#0a1022}
+/* memory: guesses drift away, then a corridor of photos */
+#memory{height:620vh}
+.guess{position:absolute;left:0;top:0;font:italic 400 clamp(20px,3vw,36px)/1 var(--serif);color:#8f96ad;opacity:0;white-space:nowrap}
+#tun{position:absolute;left:50%;top:50%}
+#memory .bt{z-index:9999}
+#tun figure{position:absolute;width:clamp(170px,25vw,340px);aspect-ratio:3/2;margin:calc(clamp(170px,25vw,340px)/-3) 0 0 calc(clamp(170px,25vw,340px)/-2);padding:8px;background:#fbf7ef;box-shadow:0 14px 40px rgba(0,0,0,.5);opacity:0;will-change:transform,opacity}
+#tun img{width:100%;height:100%;object-fit:cover}
 
-  /* story UI layers */
-  .ui{position:absolute;inset:0;z-index:4;pointer-events:none}
-  .ui a,.ui button{pointer-events:auto}
-  .eb{font:600 calc(15*var(--u))/1 'Archivo',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
-  .h{font-family:'Fraunces',serif;font-weight:700;font-size:calc(56*var(--u));line-height:1.04;letter-spacing:-.012em;color:var(--cream)}
-  .p{font-size:calc(19.5*var(--u));line-height:1.45;color:rgba(247,241,230,.84)}
-  .sbtn{display:inline-flex;align-items:center;gap:calc(14*var(--u));height:calc(54*var(--u));padding:0 calc(26*var(--u));border-radius:999px;
-    border:1.5px solid var(--gold);color:var(--gold);text-decoration:none;font:600 calc(15*var(--u))/1 'Archivo',sans-serif;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
-  .sbtn svg{width:calc(22*var(--u));height:calc(12*var(--u))}
-  .sbtn:hover,.sbtn.fill{background:var(--gold);color:var(--ink)}
-  .sbtn.fill:hover{background:#e8bd5c}
-  #s1a,#s1b,#s2t,#s3t{position:absolute}
-  #s1a{width:calc(500*var(--u))}
-  #s1a h1{margin-top:calc(22*var(--u));font-size:calc(50*var(--u))}
-  #s1a .what{margin-top:calc(20*var(--u));max-width:calc(440*var(--u))}
-  #s1a .what b,#s1b .what b{color:var(--cream);font-weight:600}
-  #s1b .what,#s1b .deal{display:none}
-  #s1a .sub{display:none}
-  #s1a .btnrow{display:flex;flex-wrap:wrap;gap:calc(12*var(--u));margin-top:calc(28*var(--u))}
-  #s1b{width:calc(390*var(--u))}
-  #s1b .h{font-size:calc(40*var(--u));font-style:italic;font-weight:500}
-  #s1b .p{margin-top:calc(18*var(--u))}
-  #s1b .when{margin-top:calc(16*var(--u));font-size:calc(15.5*var(--u));line-height:1.45;color:rgba(247,241,230,.72)}
-  #s1b .when b{color:var(--gold)}
-  #s1b .btnrow{display:none}
-  #s2t{left:0;right:0;text-align:center}
-  #s2t .h{margin-top:calc(22*var(--u));font-size:calc(50*var(--u))}
-  #s2t .p{margin-top:calc(10*var(--u));font-size:calc(18*var(--u))}
-  .lab{position:absolute;left:0;top:0;display:flex;align-items:center;gap:calc(12*var(--u));height:0;white-space:nowrap}
-  .lab i{display:block;height:1.5px;background:var(--cream);transform-origin:0 50%}
-  .lab span{font:600 calc(15.5*var(--u))/1 'Archivo',sans-serif;letter-spacing:.15em;text-transform:uppercase}
-  #s3t{width:calc(520*var(--u))}
-  #s3t .h{margin-top:calc(22*var(--u))}
-  #s3t .it{font:italic 500 calc(28*var(--u))/1.25 'Fraunces',serif;color:rgba(247,241,230,.86);margin-top:calc(10*var(--u))}
-  #s3t .switch{margin:calc(26*var(--u)) 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:4px;width:max-content;max-width:100%;border:1px solid rgba(247,241,230,.18);border-radius:24px}
-  #s3t .switch button{font:600 calc(14.5*var(--u))/1 'Archivo',sans-serif;color:rgba(247,241,230,.8);background:none;border:0;border-radius:999px;padding:0 calc(16*var(--u));height:calc(40*var(--u));min-height:36px;cursor:pointer;white-space:nowrap}
-  #s3t .switch button[aria-selected="true"]{background:var(--cream);color:var(--ink)}
-  #s3t .row{display:flex;flex-wrap:wrap;align-items:center;gap:calc(22*var(--u));margin-top:calc(30*var(--u))}
-  #s3t .full{color:var(--cream);font-size:calc(16*var(--u));text-underline-offset:3px}
-  #dash{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:calc(14*var(--u));z-index:4}
-  #dash i{width:calc(40*var(--u));height:2.5px;background:rgba(247,241,230,.5);transition:background .4s ease}
-  #dash i.on{background:var(--gold)}
+/* 365 dots */
+#days{height:420vh}
+#grid{position:absolute;left:50%;top:50%;transform:translate(-50%,-44%);display:grid;grid-template-columns:repeat(var(--cols,31),1fr);gap:clamp(4px,.55vw,8px);width:min(820px,100% - 44px)}
+#grid i{aspect-ratio:1;border-radius:50%;background:#2b3458;transition:background .25s}
+#grid i.on{background:var(--cream)}
+#extra{position:absolute;left:0;top:0;width:100px;height:100px;margin:-50px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3cf,var(--gold) 60%);box-shadow:0 0 60px 12px rgba(217,169,67,.45);transform:scale(0)}
+#days .top{top:clamp(66px,11svh,110px)}
+#days .bot{bottom:clamp(30px,7svh,70px)}
+#rng{-webkit-appearance:none;appearance:none;width:min(440px,100%);height:44px;background:none;cursor:pointer;touch-action:pan-y}
+#rng::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:#4a5688}
+#rng::-moz-range-track{height:6px;border-radius:9px;background:#4a5688}
+#rng::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-14px;border-radius:50%;background:var(--gold);border:4px solid var(--cream)}
+#rng::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--gold);border:4px solid var(--cream)}
 
-  /* ================= THE REST OF THE PAGE (as v1) ================= */
-  .two>div+div{margin-top:56px}
-  section.band{padding:56px 0;border-top:1px solid var(--line)}
-  .paper{background:var(--paper)}
-  .why{display:grid;gap:22px}
-  .why p{color:var(--ink-2)}
-  .gets{list-style:none;display:grid;gap:14px}
-  .gets li{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px 16px 52px;position:relative}
-  .gets li::before{content:"";position:absolute;left:18px;top:20px;width:20px;height:20px;border-radius:50%;
-    background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 6.5' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
-  .gets b{display:block}
-  .gets span{color:var(--ink-2);font-size:16px}
-  .steps{list-style:none;counter-reset:s;display:grid;gap:18px}
-  .steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
-  .steps li::before{content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--cream);
-    display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:700;font-size:20px}
-  .steps p{color:var(--ink-2)}
-  .pricebox{background:var(--ink);color:var(--cream);border-radius:22px;padding:34px 24px;text-align:center}
-  .pricebox .price{font-family:'Fraunces',serif;font-size:clamp(40px,9vw,60px);font-weight:700;line-height:1;margin:8px 0 8px;color:var(--gold)}
-  .pricebox h2{color:var(--cream);margin:10px 0 4px}
-  .tiers{display:flex;gap:12px;justify-content:center;margin-top:16px}
-  .tier{flex:1 1 0;max-width:340px;border:1px solid #2e3550;border-radius:16px;padding:18px 12px 16px;display:flex;flex-direction:column;align-items:center}
-  .tier h3{font-family:'Archivo',sans-serif;font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--cream);margin:0}
-  .tier p{font-size:15px;line-height:1.4;flex:1}
-  .tier .save{white-space:nowrap;display:inline-block;background:var(--gold);color:var(--ink);font-size:13px;font-weight:700;letter-spacing:.04em;border-radius:999px;padding:5px 12px;margin-top:10px}
-  .tier .later{font-size:14px;color:#8f96ad;margin:0 0 10px}
-  .tier .btn-pay{margin:16px 0 0;width:100%;min-height:48px;padding:0 12px;font-size:16px}
-  .tier.exp .btn-pay{background:transparent;color:var(--gold);border:1.5px solid var(--gold)}
-  .tier.exp .btn-pay:hover{background:var(--gold);color:var(--ink)}
-  [data-express="off"] .exp{display:none !important}
-  [data-express="on"] .noexp{display:none !important}
-  [data-price="£35"] .launch{display:none !important}
-  .pricebox p{color:#c9cede}
-  .pricebox .btn-pay{background:var(--gold);color:var(--ink);box-shadow:none;margin:22px 0 14px;width:min(100%,360px)}
-  .pricebox .btn-pay:hover{background:#e8bd5c}
-  .pricebox .after{font-size:15px;max-width:30em;margin:0 auto}
-  details{border-bottom:1px solid var(--line);padding:16px 0}
-  summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}
-  summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";font-family:'Fraunces',serif;font-size:24px;line-height:1;color:var(--green)}
-  details[open] summary::after{content:"−"}
-  details p{color:var(--ink-2);margin-top:10px}
-  #gift-ideas h2{margin:10px 0 6px}
-  #gift-ideas .gi-filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 10px}
-  #gift-ideas .gi-chip{min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font:600 15px/1 'Archivo',sans-serif;cursor:pointer}
-  #gift-ideas .gi-chip[aria-pressed=true]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
-  #gift-ideas .gi-count{margin:0 0 12px;color:var(--ink-2);font-size:15px}
-  #gift-ideas .gi-grid{display:grid;grid-template-columns:1fr;gap:12px}
-  #gift-ideas .gi-tile{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--paper);display:flex;flex-direction:column;gap:6px;overflow-wrap:anywhere}
-  #gift-ideas .gi-tile h3{margin:0;font-size:19px}
-  #gift-ideas .gi-tile p{margin:0;font-size:16px;color:var(--ink-2)}
-  #gift-ideas .gi-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px;font-size:13px;font-weight:600}
-  #gift-ideas .gi-more{margin-top:16px}
-  #gift-ideas .gi-tag{padding:3px 9px;border-radius:999px;background:var(--cream);border:1px solid var(--line)}
-  #gift-ideas .gi-tag.ok{background:#e3efe8;border-color:#c5ddd0;color:var(--green-2)}
-  @media(min-width:600px){#gift-ideas .gi-grid{grid-template-columns:repeat(2,1fr)}}
-  @media(min-width:900px){#gift-ideas .gi-grid{grid-template-columns:repeat(3,1fr)}}
-  section.band,#ideas,#how,#order{scroll-margin-top:calc(64px + var(--bar))}
-  footer{padding:40px 0 60px;font-size:14px;color:var(--ink-2);border-top:1px solid var(--line)}
-  footer p+p{margin-top:8px}
-  .paybar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(247,241,230,.96);backdrop-filter:blur(8px);
-    border-top:1px solid var(--line);padding:10px 16px max(10px, env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;
-    transform:translateY(110%);transition:transform .3s ease}
-  .paybar.show{transform:none}
-  .paybar .t{font-size:14px;line-height:1.3;flex:1}
-  .paybar .t b{display:block;font-size:16px}
-  .paybar .btn{min-height:46px;padding:0 20px;font-size:16px}
-  @media (min-width:860px){
-    .why{grid-template-columns:repeat(3,1fr)}
-    .paybar{display:none}
-    .two{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
-    .two>div+div{margin-top:0}
-  }
+/* pick one */
+#pick{padding:14vh 20px 16vh;background:var(--deep)}
+#pick .w{max-width:1160px;margin:auto}
+.picks{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+.pk{position:relative;aspect-ratio:3/4.1;overflow:hidden;border-radius:10px;text-align:left;color:#fff;isolation:isolate}
+.pk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s}
+.pk:hover img{transform:scale(1.06)}
+.pk::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 30%,rgba(8,11,24,.9))}
+.pk span{position:absolute;left:18px;right:18px;bottom:18px}
+.pk b{display:block;font:700 24px/1.1 var(--serif)}
+.pk small{display:block;font-size:15px;line-height:1.35;margin-top:6px;color:#e6e6ea}
+.pk[aria-pressed=true]{outline:4px solid var(--gold);outline-offset:4px}
 
-  /* ================= PHONES AND NARROW PORTRAIT ================= */
-  @media (max-width:820px){
-    :root{--bar:36px}
-    #offer{font-size:14px}
-    #offer .cd{margin-left:10px;padding-left:10px}
-    .tier .left{font-size:16px}
-    #s1a .deal{display:none}
-    #s1b .deal{display:flex;gap:12px;margin-top:12px;font-size:14px}
-    .deal .now{font-size:38px}
-    #nav{height:60px;padding:0 18px}
-    #nav .mark{font-size:22px}
-    #nav .links{display:none}
-    #nav .pill{margin-left:auto;height:34px;padding:0 13px;font-size:11px;letter-spacing:.1em}
-    .eb{font-size:11px;letter-spacing:.18em}
-    .h{font-size:clamp(29px,7.4vw,46px);line-height:1.06}
-    .p{font-size:clamp(15px,2.3vw,18px);line-height:1.42}
-    .sbtn{height:44px;padding:0 18px;font-size:12.5px;gap:10px}
-    .sbtn svg{width:18px;height:10px}
-    #s1a{left:22px;right:22px;top:calc(80px + var(--bar))}
-    #s1a{width:auto}
-    #s1a h1{margin-top:12px;font-size:clamp(29px,7.4vw,46px)}
-    #s1a .sub{display:block;font:italic 500 clamp(19px,4.6vw,26px)/1.2 'Fraunces',serif;color:rgba(247,241,230,.9);margin-top:6px}
-    #s1a .btnrow{display:none}
-    #s1a .what{display:none}
-    #s1b .gift{display:none}
-    #s1b .what{display:block}
-    #s1b{left:22px;right:22px;width:auto;bottom:22px;max-width:460px}
-    #s1b .h{display:none}
-    #s1b .p{margin-top:0}
-    #s1b .when{font-size:13.5px;margin-top:8px}
-    #s1b .btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-    #s2t{top:calc(78px + var(--bar));padding:0 18px}
-    #s2t .h{font-size:clamp(25px,6.4vw,42px);margin-top:10px}
-    #s2t .p{font-size:14px;margin-top:6px}
-    .lab{gap:7px}
-    .lab span{font-size:10.5px;letter-spacing:.12em}
-    #s3t{left:22px;right:22px;top:calc(78px + var(--bar));width:auto}
-    #s3t .h{margin-top:10px}
-    #s3t .it{font-size:18px;margin-top:4px}
-    #s3t .switch{margin-top:14px}
-    #s3t .switch button{font-size:13px;padding:0 11px;height:36px}
-    #s3t .row{display:none}
-    #dash{gap:10px}
-    #dash i{width:26px}
-  }
-  @media (max-width:820px) and (max-height:700px){
-    #s1b .when,#s1b .deal{display:none}
-    #s3t{top:calc(62px + var(--bar))}
-    #s3t .switch{margin-top:6px;grid-template-columns:repeat(4,auto)}
-  }
-  @media (max-width:350px){#offer{font-size:12.5px}}
+/* attempts: flat light, beige carpet */
+#attempts{height:760vh;z-index:3}
+html[data-path=no] #attempts{height:688vh}
+#attempts .open{z-index:6;color:var(--cream)}
+#attempts .st{color:#2b2721}
+#wall{position:absolute;inset:0;background:linear-gradient(180deg,#d9d0c0 0 66%,#b9ab94 66% 66.6%,#c5b8a2 66.6%)}
+#dim{position:absolute;inset:0;background:var(--deep);z-index:5;pointer-events:none}
+#attempts .top{top:clamp(64px,10svh,104px)}
+.prop{position:absolute;left:50%;top:54%;opacity:0}
+.card{width:min(330px,80vw);height:min(230px,56vw)}
+.card>div{position:absolute;inset:0;border-radius:3px}
+.card .in{background:#fdfcf8;box-shadow:0 14px 26px rgba(60,48,30,.3);padding:18px 20px;text-align:center;color:#6b675e}
+.card .in em{font:italic 400 15px/1.2 var(--serif)}
+.hand{font-family:var(--hand);color:#1c3f94;font-size:clamp(30px,8.4vw,40px);line-height:.92;transform:rotate(-3deg);margin-top:14px}
+.hand small{display:block;font-size:.72em;text-align:left;margin-bottom:8px}
+.card .cov{transform-origin:50% 0;background:#a5332c;overflow:hidden}
+.card .bak{transform-origin:50% 0;background:#f3efe6}
+.a4{width:min(310px,78vw);--h:min(142px,18svh)}
+.a4 .f{position:absolute;left:0;right:0;height:var(--h);background:#fff;font:11.5px/1.5 Arial,Helvetica,sans-serif;color:#333;padding:10px 18px;text-align:left;box-shadow:0 10px 22px rgba(60,48,30,.22);overflow:hidden}
+.a4 .bk{color:transparent;background:#f1efea}
+.a4 b{font-size:15px;display:block}
+.a4 .f1{top:calc(var(--h)*-1.5);transform-origin:50% 100%}.a4 .f2{top:calc(var(--h)*-.5)}.a4 .f3{top:calc(var(--h)*.5);transform-origin:50% 0}
+.word{width:min(430px,86vw);height:min(210px,44vw);background:#fff;border:3px dashed #222;clip-path:polygon(1% 2%,52% 0,99% 3%,98% 55%,100% 97%,46% 99%,0 98%,2% 50%);padding:3% 4%;text-align:center}
+.word .wa{font:400 clamp(34px,11vw,62px)/1.1 'Anton',Impact,sans-serif;white-space:nowrap;background:linear-gradient(180deg,#ff2a2a,#ffa600 28%,#ffe600 45%,#17b53b 62%,#1a6cff 80%,#8a1fd1);-webkit-background-clip:text;background-clip:text;color:transparent;transform:perspective(300px) rotateY(-16deg) skewY(-3deg);margin-top:2%}
+.word .l{font:700 clamp(13px,3.4vw,17px)/1.3 'Comic Sans MS','Comic Neue',cursive;color:#1a1acc}
+.word svg{position:absolute;right:5%;bottom:7%;width:18%}
+.bub{position:absolute;left:50%;top:0;background:#fff;color:#2b2721;border-radius:20px;padding:11px 20px;font:600 19px/1.2 var(--sans);opacity:0;white-space:nowrap;box-shadow:0 6px 16px rgba(60,48,30,.2)}
+.bub::after{content:"";position:absolute;left:30px;bottom:-11px;border:12px solid transparent;border-top-color:#fff;border-bottom:0;border-left-width:2px}
+#watch{position:absolute;left:0;right:0;bottom:max(46px,5.5svh);text-align:center;font-weight:600;font-size:16px}
+#watch b{display:block;font:700 clamp(40px,7vw,64px)/1 var(--serif);font-variant-numeric:tabular-nums}
+
+/* the drum */
+#drum{height:230vh;margin-top:-100vh;z-index:2}
+#drum .st{background:var(--deep)}
+#spot{position:absolute;inset:0;background:radial-gradient(ellipse 46% 40% at 50% 62%,#3d4a80 0,#1b2344 50%,transparent 100%)}
+#drum .top{top:clamp(64px,11svh,116px);opacity:1}
+#hit{position:absolute;left:50%;top:58%;width:min(400px,84vw,56svh);transform:translate(-50%,-50%);touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;border-radius:40px}
+#hit svg{display:block;width:100%;overflow:visible;pointer-events:none}
+#hold{position:absolute;left:0;right:0;bottom:clamp(28px,7svh,70px);text-align:center;font-weight:700;font-size:18px}
+#hold i{display:block;width:min(260px,60vw);height:8px;margin:12px auto 0;border-radius:9px;background:#2b3458;overflow:hidden}
+#hold i::after{content:"";display:block;height:100%;width:100%;background:var(--gold);transform-origin:0 0;transform:scaleX(var(--v,0))}
+#hold small{display:block;margin-top:10px;font-weight:500;font-size:15px;color:var(--mut)}
+#tada{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;padding:0 20px;opacity:0;visibility:hidden;transform:scale(.6);transition:opacity .25s,transform .7s cubic-bezier(.2,1.7,.4,1)}
+#tada .wm{font-size:clamp(66px,15vw,190px);color:var(--gold)}
+#tada p{margin-top:18px}
+.crash #tada{opacity:1;visibility:visible;transform:none}
+.crash #hit,.crash #hold,.crash #drum .top{opacity:0;transition:opacity .2s;pointer-events:none}
+.crash #tada .wm i{animation:roll 1.5s .1s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes roll{from{transform:translateX(2.2em) rotate(740deg)}}
+#flash{position:fixed;inset:0;background:#fff6dc;opacity:0;pointer-events:none;z-index:45}
+#conf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:44}
+
+/* take two */
+#take2{height:900vh;margin-top:-100vh;z-index:1}
+.crash .nd,html:not(.crash) .yd{display:none}
+#take2 .st{background:var(--deep)}
+#scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+#shade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(13,18,34,.25),rgba(13,18,34,.82));opacity:0}
+#ph{position:absolute;left:50%;top:60%;height:min(660px,66svh);aspect-ratio:1/2.02;border-radius:calc(min(660px,66svh)*.066);background:#05070f;padding:calc(min(660px,66svh)*.014);box-shadow:0 40px 90px rgba(0,0,0,.6),inset 0 0 0 2px #39425f;will-change:transform}
+#scr{position:relative;width:100%;height:100%;overflow:hidden;border-radius:calc(min(660px,66svh)*.053);background:linear-gradient(180deg,#131a36,#2b3766);container-type:inline-size}
+#scr>div{position:absolute;inset:0;opacity:0}
+#scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#scr .cap{position:absolute;left:7%;right:7%;bottom:9%;font:700 8.6cqw/1.12 var(--serif);text-shadow:0 1px 12px rgba(0,0,0,.6)}
+#scr .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(6,9,20,.88))}
+#scr .ph .cap{z-index:1}
+.mid-c{display:grid;place-content:center;justify-items:center;text-align:center;padding:8%}
+.mid-c .nm{font:800 calc(var(--ns,19)*1cqw)/1 var(--serif);color:var(--gold-l);overflow-wrap:anywhere}
+.mid-c p{font:italic 500 7.4cqw/1.3 var(--serif);margin-top:10px}
+#ans{margin-top:14px;min-width:60cqw;height:15cqw;border:2px solid var(--gold);border-radius:99px;display:grid;place-content:center;font:700 7cqw/1 var(--sans)}
+#env{position:relative;width:74cqw;height:50cqw}
+#env svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#flap{transform-origin:50% 0}
+#tkt{position:absolute;left:50%;top:50%;width:min(800px,90vw);container-type:inline-size;opacity:0;will-change:transform}
+#tkt>div{position:relative;aspect-ratio:2/1;padding:5cqw 8cqw;display:flex;flex-direction:column;justify-content:space-between;text-align:center;color:#1e1a16;background:radial-gradient(120% 160% at 18% 0,#fbe9b6 0,transparent 55%),linear-gradient(150deg,#ecd08a 0,var(--gold) 40%,#a98840 74%,#dcb964 100%);-webkit-mask:radial-gradient(circle at 0 50%,transparent 4.6cqw,#000 4.8cqw) 0 0/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 4.6cqw,#000 4.8cqw) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle at 0 50%,transparent 4.6cqw,#000 4.8cqw) 0 0/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 4.6cqw,#000 4.8cqw) 100% 0/51% 100% no-repeat}
+#tkt .r{display:flex;justify-content:space-between;font-weight:700;font-size:max(12px,2.7cqw)}
+#tkt .m{font:800 calc(var(--fs,20)*1cqw)/.95 var(--serif);white-space:nowrap}
+#tkt .s{font-weight:600;font-size:max(13px,3cqw)}
+#take2 .cp{top:clamp(58px,9svh,96px)}
+#take2 .cp .wm{color:var(--gold);font-size:34px;margin-bottom:8px}
+#take2 .end{bottom:clamp(30px,8svh,84px)}
+
+/* offer */
+#offer{background:var(--cream);color:var(--ink);padding:clamp(72px,12vh,130px) 20px;color-scheme:light}
+#offer a:not(.btn):not(.smp){color:var(--green)}
+.w{max-width:1120px;margin:auto}
+.lead{font-size:clamp(18px,2vw,21px);max-width:36em;margin-top:20px;color:#3a3f52}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,52px);margin-top:54px;list-style:none}
+.how h3{font-size:24px;margin-bottom:8px}
+.how p{color:#3a3f52}
+.smps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+.smp{position:relative;aspect-ratio:4/5;border-radius:10px;overflow:hidden;color:#fff;font:700 24px/1.1 var(--serif);text-decoration:none}
+.smp img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.smp:hover img{transform:scale(1.05)}
+.smp span{position:absolute;inset:auto 0 0;padding:60px 16px 16px;background:linear-gradient(180deg,transparent,rgba(8,11,24,.85))}
+#price{display:grid;grid-template-columns:1.1fr 1fr 1fr;margin-top:72px;background:var(--ink);color:var(--cream);border-radius:18px;overflow:hidden}
+#price>div{padding:34px 30px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+#price>div+div{border-left:1px solid #323a59}
+#price strong{font:700 62px/1 var(--serif);color:var(--gold)}
+.pr{display:flex;align-items:center;gap:16px}.pr strong{flex:none}.pr span{font-weight:600;line-height:1.35;color:var(--gold-l)}
+#faq{max-width:760px;margin-top:72px}#faq details{border-top:1px solid #d8cdb8}#faq details:last-child{border-bottom:1px solid #d8cdb8}#faq h2{margin-bottom:22px}
+#faq summary{padding:16px 0;min-height:44px;cursor:pointer;font:700 20px/1.25 var(--serif)}#faq p{padding:0 0 18px;color:#3a3f52}
+#price p{flex:1;color:var(--mut)}
+#price .btn{margin-top:14px;width:100%}
+
+/* premium teaser */
+#big{background:var(--green-d);padding:clamp(72px,12vh,130px) 20px}
+#big .w{display:grid;grid-template-columns:1fr 1fr;gap:clamp(34px,6vw,90px);align-items:center}
+#lock{width:min(360px,100%);margin:auto}
+#shk{height:110px;width:58%;margin:0 auto -16px;border:24px solid #c9ced8;border-bottom:0;border-radius:110px 110px 0 0;transition:transform .5s cubic-bezier(.3,1.6,.5,1);transform-origin:100% 100%}
+#lock.ok #shk{transform:translateY(-26px) rotate(16deg)}
+#lb{position:relative;background:linear-gradient(160deg,var(--gold-l),var(--gold) 45%,var(--gold-d));border-radius:22px;padding:22px 20px}
+#whl{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.wh{display:grid;background:#131828;color:var(--cream);border-radius:10px;text-align:center;overflow:hidden}
+.wh button{height:44px;font-size:20px;color:var(--gold-l)}.wh button:hover{background:#283054}
+.wh output{font:700 44px/1.15 var(--serif);font-variant-numeric:tabular-nums}
+#lmsg{min-height:3em;margin-top:18px;text-align:center;font-weight:600}
+#big ul{list-style:none;margin-top:22px;border-top:1px solid #35715b}
+#big li{padding:14px 0;border-bottom:1px solid #35715b}
+#big li b{font:700 20px/1.2 var(--serif);display:block}
+footer{background:var(--deep);padding:34px 20px;color:var(--mut);font-size:15px}
+footer .w{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+footer button{min-height:44px;text-decoration:underline;text-underline-offset:4px;color:var(--gold-l)}
+
+@media(max-width:820px){
+  #take2 .cp .mid{font-size:25px}
+  .picks,.smps{grid-template-columns:1fr 1fr}.pk b{font-size:20px}.pk span{left:14px;right:12px;bottom:14px}.pk small{font-size:14px}
+  .how,#big .w{grid-template-columns:minmax(0,1fr)}
+  #price{grid-template-columns:minmax(0,1fr)}#price>div+div{border-left:0;border-top:1px solid #323a59}
+  .smp{font-size:21px}
+}
+@media(max-width:820px) and (max-height:700px){
+  #attempts .mid{font-size:23px}#attempts .top{top:62px}#attempts .it{font-size:17px}#watch{bottom:44px}#watch b{font-size:32px}
+  .card{height:25svh;width:min(290px,76vw)}.card .in{padding:10px 16px}.card .in em{font-size:13px}.hand{font-size:27px;margin-top:6px}.a4{--h:14.5svh}.a4 .f{font-size:10.5px;padding:6px 16px}.bub{font-size:16px;padding:8px 15px}
+}
+@media(min-width:900px){
+  #keep{left:auto;right:28px;bottom:24px;transform:none}
+  #watch{bottom:24px}#watch b{font-size:clamp(34px,6svh,60px)}
+  .card{width:min(420px,50svh);height:min(260px,30svh)}.card .in{padding:14px 24px}.card .in em{font-size:17px}.hand{font-size:min(50px,5.6svh);margin-top:8px}
+  .a4{width:min(420px,56svh);--h:min(170px,18.5svh)}.a4 .f{font-size:14px;padding:12px 26px}.a4 b{font-size:19px}
+  .word{width:min(600px,78svh);height:min(290px,38svh)}.word .wa{font-size:88px}.word .l{font-size:22px}
+  #ph{left:66%;top:52%;height:min(700px,80svh)}
+  #take2 .cp{left:8%;right:auto;width:38%;text-align:left;top:50%;margin:0}
+  #take2 .cp>div{transform:translateY(-50%)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div id="rib" aria-hidden="true"></div>
+<nav id="nav"><a class="wm" href="#offer" aria-label="Drumroll">Drumr<i>o</i>ll</a><a class="skip" href="#offer" id="skip">Skip to the price</a></nav>
+<div id="keep" aria-hidden="true">Keep scrolling &darr;</div>
+<canvas id="conf" aria-hidden="true"></canvas><div id="flash" aria-hidden="true"></div>
 
-<a id="offer" class="launch" href="#order"><b>Launch offer: 43% off</b><span class="cd">Order by midnight, 24 Dec</span></a>
-
-<nav id="nav" aria-label="Main">
-  <a class="mark" href="#top" id="top-link" aria-label="Drumroll"><span class="wm" aria-hidden="true">Drumr<span class="ow"><span class="o">o</span></span>ll</span></a>
-  <div class="links">
-    <a href="#samples" data-go=".9">Samples</a>
-    <a href="#how">How it works</a>
-    <a href="#ideas">Ideas</a>
-    <a href="#order">Price</a>
-  </div>
-  <a class="pill" href="https://tally.so/r/q5Bga5">Order yours</a>
-</nav>
-
-<section id="story" aria-label="What a gift page is">
-  <div id="stage">
-
-    <div id="phone" aria-hidden="true"><div class="notch"></div><div class="scr"><iframe id="frame" title="Sample gift page" tabindex="-1"></iframe></div></div>
-
-    <div id="scene" aria-hidden="true"><div id="stack">
-      <div class="shadow"></div>
-      <div class="pr"><img src="sample-photos/img/umbrella.jpg" alt=""><div class="rib v"></div><div class="rib h"></div>
-        <svg class="bow" viewBox="0 0 128 84"><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0d48a"/><stop offset=".55" stop-color="#d9a943"/><stop offset="1" stop-color="#8a6d2c"/></linearGradient></defs>
-          <path d="M64 42C46 14 14 6 8 22c-6 16 22 28 56 20zM64 42c18-28 50-36 56-20 6 16-22 28-56 20z" fill="url(#bg)" stroke="#7a5f24" stroke-width="2"/>
-          <path d="M60 46L40 80l12-3 6 7 6-28M68 46l20 34-12-3-6 7-6-28" fill="url(#bg)" stroke="#7a5f24" stroke-width="2" stroke-linejoin="round"/>
-          <circle cx="64" cy="43" r="11" fill="url(#bg)" stroke="#7a5f24" stroke-width="2"/></svg>
-        <div class="mk"></div></div>
-      <div class="pr"><img src="sample-photos/img/beach.jpg" alt=""></div>
-      <div class="pr"><img src="sample-photos/img/dog.jpg" alt=""></div>
-      <div class="pr"><img src="sample-photos/img/festival.jpg" alt=""></div>
-      <div class="pr"><img src="sample-photos/img/swim.jpg" alt=""></div>
-      <div class="pr"><img src="sample-photos/img/sunset.jpg" alt=""></div>
-      <div class="pr"><img src="sample-photos/img/lisbon.jpg" alt=""></div>
-      <div class="pr lock"><div class="seal">?</div><div class="q">What did Bramble chew on<br>his first night home?</div><div class="in"></div></div>
-      <div class="pr ticket"><div class="t-top"><span>Portugal</span><span>Four nights</span></div><div class="t-main">LISBOA</div><div class="t-sub">Friday 16 April 2027 &middot; admit two</div></div>
-    </div></div>
-
-    <div id="pour" aria-hidden="true"></div>
-
-    <div class="ui" id="u1">
-      <div id="s1a">
-        <p class="eb reveal">A last-minute Christmas present</p>
-        <h1 class="h reveal">A personalised web page that reveals their present</h1>
-        <p class="sub reveal">Made from your photos and stories</p>
-        <p class="p what reveal">Send me <b>5 to 10 photos and a few stories</b>. I'll turn them into a page they scroll through on their phone, full of your memories, and the last thing they see is what you got them. <b>Ready within 24 hours.</b></p>
-        <div class="btnrow reveal"><a class="sbtn fill" href="#samples" data-go=".9">See a sample<svg viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><a class="sbtn" href="https://tally.so/r/q5Bga5">Order yours</a></div>
-        <div class="deal launch reveal"><span class="now">£20</span><span><b>Launch offer: save £15</b>Until Christmas. £35 from 27 December.</span></div>
-      </div>
-      <div id="s1b">
-        <h2 class="h reveal">Already got everything?</h2>
-        <p class="p gift reveal">Then get them something you'll do together: a trip, a day out, a meal you cook. That kind of present usually gets handed over as a line in a card. This turns it into something they open, made from your photos and in-jokes.</p>
-        <p class="p what reveal">Send me <b>5 to 10 photos and a few stories</b>. I'll turn them into a page they scroll through on their phone, full of your memories, and the last thing they see is what you got them. <b>Ready within 24 hours.</b></p>
-        <div class="deal launch reveal"><span class="now">£20</span><span><b>Launch offer: save £15</b>Until Christmas. £35 from 27 December.</span></div>
-        <div class="btnrow reveal"><a class="sbtn fill" href="#samples" data-go=".9">See a sample<svg viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><a class="sbtn" href="https://tally.so/r/q5Bga5">Order yours</a></div>
-      </div>
+<main>
+<section id="gate" aria-label="Two quick questions">
+  <div id="beam"></div>
+  <div class="gwrap">
+    <div class="step" id="q1">
+      <h1 class="big">Have you got someone a present you can't wrap?</h1>
+      <p class="sub">A trip, tickets, a dinner, a day out. I turn your photos and stories into a web page they open like a card, and the last thing on it is the present.</p>
+      <div class="tags"><button class="tag" id="yes" type="button">Yes</button><button class="tag n" id="no" type="button">No</button></div>
     </div>
-
-    <div class="ui" id="u2">
-      <div id="s2t">
-        <p class="eb">What you're buying</p>
-        <h2 class="h">A page about them, one photo at a time.</h2>
-        <p class="p">You send 5 to 10 photos and a line about each. I put them in order and end it on the present.</p>
-      </div>
-      <div class="lab" data-layer="0"><i></i><span>Where it started</span></div>
-      <div class="lab" data-layer="3"><i></i><span>Your moments</span></div>
-      <div class="lab" data-layer="6"><i></i><span>The build-up</span></div>
-      <div class="lab" data-layer="7"><i></i><span>The lock</span></div>
-      <div class="lab" data-layer="8"><i></i><span>The present</span></div>
+    <div class="step" id="q2" hidden>
+      <h2 class="big">Lovely. What is it?</h2>
+      <div class="chips" id="kinds"></div>
+      <div class="fld" id="dfld"><label for="detail" id="dlab">Where to?</label><input id="detail" maxlength="22" value="Paris" autocomplete="off"></div>
+      <div class="fld"><button class="btn" id="to3" type="button">That's the one</button></div>
     </div>
-
-    <div class="ui" id="u3">
-      <div id="s3t">
-        <p class="eb" id="samples">See one</p>
-        <h2 class="h">Wrapped up,<br>on their phone.</h2>
-        <p class="it">Scroll the sample to see it.</p>
-        <div class="switch" role="tablist" aria-label="Choose a sample">
-                    <button type="button" role="tab" aria-selected="true" data-src="sample-dad/">For Dad</button>
-          <button type="button" role="tab" aria-selected="false" data-src="sample-mum/">For Mum</button>
-          <button type="button" role="tab" aria-selected="false" data-src="sample-kid/">For a kid</button>
-          <button type="button" role="tab" aria-selected="false" data-src="sample-nan/">For Nan</button>
-          <button type="button" role="tab" aria-selected="false" data-src="sample-tudor/">A theme</button>
-          <button type="button" role="tab" aria-selected="false" data-src="sample-menu/">A dinner</button>
-          <button type="button" role="tab" aria-selected="false" data-src="sample/">Drawn</button>
-        </div>
-        <div class="row">
-          <a class="sbtn fill" href="https://tally.so/r/q5Bga5">Order yours, from £20<svg viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
-          <a class="full" id="sampleFull" href="sample-dad/" target="_blank" rel="noopener">Open it full screen</a>
-        </div>
-      </div>
+    <div class="step" id="q3" hidden>
+      <h2 class="big" id="q3h">And who's it for?</h2>
+      <div class="chips" id="whos"></div>
+      <div class="fld"><label for="name">or</label><input id="name" maxlength="12" placeholder="their name" autocomplete="off"><button class="btn" id="go" type="button">Go</button></div>
     </div>
-
-    <div id="dash" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    <svg id="box" viewBox="0 0 400 270" aria-hidden="true">
+      <defs>
+        <linearGradient id="gb" x1="0" x2="1"><stop offset="0" stop-color="#2b7a5c"/><stop offset="1" stop-color="#164634"/></linearGradient>
+        <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#37906e"/><stop offset="1" stop-color="#1c5540"/></linearGradient>
+        <linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#f7dd97"/><stop offset=".5" stop-color="#d9a943"/><stop offset="1" stop-color="#9c7d36"/></linearGradient>
+        <linearGradient id="gr" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffe9ae" stop-opacity=".95"/><stop offset="1" stop-color="#ffe9ae" stop-opacity="0"/></linearGradient>
+      </defs>
+      <ellipse cx="205" cy="262" rx="190" ry="16" fill="#070a16" opacity=".55"/>
+      <g id="glow"><path d="M78 118L-60 -190H460L322 118Z" fill="url(#gr)" opacity=".55"/><path d="M130 118L90 -230H310L270 118Z" fill="url(#gr)" opacity=".7"/></g>
+      <path d="M70 110H330V262H70Z" fill="url(#gb)"/><path d="M70 110H330V128H70Z" fill="#0c2a1f" opacity=".55"/>
+      <path d="M178 110H222V262H178Z" fill="url(#gg)"/>
+      <g id="moth"><g><path d="M200 92C182 70 166 78 172 92S192 106 200 96C208 106 222 106 228 92S218 70 200 92Z" fill="#d8ccb4" stroke="#8b7d63" stroke-width="2"/></g></g>
+      <g id="lid"><path d="M56 72H344V116H56Z" fill="url(#gl)"/><path d="M56 106H344V116H56Z" fill="#0c2a1f" opacity=".3"/><path d="M178 72H222V116H178Z" fill="url(#gg)"/>
+        <path d="M200 70C170 18 112 8 108 38C106 62 158 74 200 70Z" fill="url(#gg)"/><path d="M200 70C230 18 288 8 292 38C294 62 242 74 200 70Z" fill="url(#gg)"/>
+        <path d="M196 66C176 40 140 28 132 42C130 56 168 66 196 66ZM204 66C224 40 260 28 268 42C270 56 232 66 204 66Z" fill="#8a6d2c" opacity=".55"/><ellipse cx="200" cy="64" rx="17" ry="14" fill="url(#gg)" stroke="#8a6d2c" stroke-width="1.5"/></g>
+    </svg>
   </div>
 </section>
 
-<section class="band paper">
-  <div class="wrap">
-    <h2>Who it's for</h2>
-    <div class="why">
-      <div><h3>You've left it too late</h3><p>Too late for the post and still no idea what to get? Fill in the form tonight and the page is ready within 24 hours of paying<span class="exp">, or 3 hours with Express</span>. Nothing has to be posted: send them the link, or print the card.</p></div>
-      <div><h3>They've already got everything</h3><p>So skip the thing they'll put in a drawer. Make the present a plan, like a dinner you cook, a day out or twelve favours, and a page about the two of you is what they unwrap. There are <a href="#ideas">ideas by budget</a> below.</p></div>
-      <div><h3>You've booked something to do together</h3><p>A trip, tickets or a day out usually gets handed over as a line in a card, or a booking printed out and folded inside. This makes finding out the best part, and it shows how much thought went in.</p></div>
-    </div>
-  </div>
-</section>
+<div id="tale" hidden>
+<section class="sc no" id="memory"><div class="st">
+  <div id="guesses" aria-hidden="true"></div>
+  <div id="tun" aria-hidden="true"></div>
+  <div class="bt c" data-r="-1,.085"><div><h2 class="big">You should, and it's not too late.</h2><p class="it mut" style="margin-top:18px">Quick memory test first.</p></div></div>
+  <div class="cue bt" data-r="-1,.06">Scroll to continue<svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 2l9 9 9-9"/></svg></div>
+  <div class="bt c" data-r=".08,.28"><div><h2 class="big">What did you unwrap for Christmas in 2019?</h2></div></div>
+  <div class="bt c" data-r=".268,.43"><div><p class="it">Take your time.</p></div></div>
+  <div class="bt c" data-r=".418,.568"><div><h2 class="big">Now think of the best day <span data-t="you and {n}" data-no="the two of you"></span> have ever had.</h2></div></div>
+  <div class="bt c" data-r=".82,1.2"><div><h2 class="big">That one came back quicker, didn't it?</h2><p class="it mut" style="margin-top:18px">That's what to get <span data-t="{n}" data-no="them"></span>.</p></div></div>
+</div></section>
 
-<section class="band" id="ideas">
-  <div class="wrap">
-    <section id="gift-ideas" aria-labelledby="gi-h">
-  <p class="eyebrow">Ideas for the present</p>
-  <h2 id="gi-h">Not sure what the present is? Steal one.</h2>
-  <div class="gi-filters" role="group" aria-label="Filter by budget">
-    <button type="button" class="gi-chip" data-b="" aria-pressed="true">All</button>
-    <button type="button" class="gi-chip" data-b="under £25" aria-pressed="false">Under £25</button>
-    <button type="button" class="gi-chip" data-b="£25-75" aria-pressed="false">£25-75</button>
-    <button type="button" class="gi-chip" data-b="£75-200" aria-pressed="false">£75-200</button>
-    <button type="button" class="gi-chip" data-b="£200+" aria-pressed="false">£200+</button>
-  </div>
-  <p class="gi-count" id="gi-count" aria-live="polite"></p>
-  <div class="gi-grid" id="gi-grid"></div>
-  <button type="button" class="btn btn-ghost gi-more" id="gi-more" hidden></button>
-</section>
-  </div>
-</section>
-<script>window.GIFT_IDEAS = [{"id": "a-day-with-me", "title": "A day with me, planned start to finish", "hook": "No receipt needed. I've planned a whole day for you and I'm not telling you what's in it.", "budget": "under £25", "suits": ["panicker", "has-everything", "couple", "parent", "friend"], "online_by_24_dec": false, "delivery_note": "Costs nothing but your time; print or write a plan card.", "reveal": "envelope"}, {"id": "cooked-dinner", "title": "I'm cooking you dinner", "hook": "Three courses, my kitchen, your feet up. I do the washing up too.", "budget": "under £25", "suits": ["panicker", "has-everything", "couple", "parent", "friend"], "online_by_24_dec": false, "delivery_note": "Shop for ingredients; the menu is the page.", "reveal": "menu"}, {"id": "breakfast-in-bed", "title": "Breakfast in bed, every Sunday in January", "hook": "Four Sundays. Tea, toast and the good jam.", "budget": "under £25", "suits": ["panicker", "couple", "parent"], "online_by_24_dec": false, "delivery_note": "Free apart from groceries.", "reveal": "ticket"}, {"id": "coupon-book", "title": "Twelve favours, one a month", "hook": "Lift to the airport. A massage. Me doing the bins. Cash in whenever.", "budget": "under £25", "suits": ["panicker", "has-everything", "couple", "friend"], "online_by_24_dec": false, "delivery_note": "Free; list the favours on the page.", "reveal": "scratch-off"}, {"id": "night-off", "title": "A night off the kids", "hook": "I've got them. Go out, come home late, don't text me.", "budget": "under £25", "suits": ["parent", "couple", "panicker"], "online_by_24_dec": false, "delivery_note": "Free; book the babysitter or do it yourself.", "reveal": "ticket"}, {"id": "fix-it-day", "title": "A day of me fixing everything on your list", "hook": "The shelf, the squeaky door, the leaking tap. All of it.", "budget": "under £25", "suits": ["parent", "has-everything", "panicker"], "online_by_24_dec": false, "delivery_note": "Free labour; materials extra.", "reveal": "scratch-off"}, {"id": "cinema-night", "title": "Cinema night, my treat", "hook": "Tickets, popcorn, the lot. You pick the film.", "budget": "under £25", "suits": ["panicker", "couple", "friend"], "online_by_24_dec": true, "delivery_note": "Cinema e-tickets or a gift card can be bought online and emailed same day.", "reveal": "ticket"}, {"id": "book-and-voucher", "title": "A book you've been talking about, plus a reading afternoon", "hook": "Bookshop voucher, a blanket and a plan to do nothing else.", "budget": "under £25", "suits": ["panicker", "friend", "parent"], "online_by_24_dec": true, "delivery_note": "Bookshop e-gift cards are instant by email.", "reveal": "envelope"}, {"id": "photo-book", "title": "Our year in a photo book", "hook": "Every trip, every bad haircut, in print.", "budget": "£25-75", "suits": ["has-everything", "parent", "couple"], "online_by_24_dec": false, "delivery_note": "Print-on-demand is unlikely to arrive by 24 Dec now; give the page now and the book in January.", "reveal": "envelope"}, {"id": "afternoon-tea", "title": "Afternoon tea for two", "hook": "Tiny sandwiches, big scones. I'll even wear a shirt.", "budget": "£25-75", "suits": ["panicker", "parent", "friend", "couple"], "online_by_24_dec": true, "delivery_note": "Voucher or e-gift from a hotel or experience seller, delivered by email.", "reveal": "menu"}, {"id": "gig-tickets", "title": "Tickets to see them live", "hook": "You've been going on about this band for a year. Row F.", "budget": "£25-75", "suits": ["panicker", "friend", "couple"], "online_by_24_dec": true, "delivery_note": "Only if the event exists and has tickets left; e-tickets arrive by email within minutes.", "reveal": "ticket"}, {"id": "comedy-night", "title": "A night of stand-up", "hook": "Two tickets, a drink each, and a laugh at somebody else for once.", "budget": "£25-75", "suits": ["panicker", "couple", "friend"], "online_by_24_dec": true, "delivery_note": "Comedy club e-tickets; check dates after Christmas.", "reveal": "ticket"}, {"id": "panto-tickets", "title": "Panto tickets for the family", "hook": "Oh yes it is. Seats booked.", "budget": "£25-75", "suits": ["parent", "friend", "panicker"], "online_by_24_dec": true, "delivery_note": "Many shows run to early January; e-tickets or collect-on-the-night.", "reveal": "ticket"}, {"id": "cooking-class", "title": "A cooking class together", "hook": "We make fresh pasta, you do the hand-rolling and I do the eating.", "budget": "£25-75", "suits": ["couple", "friend", "has-everything"], "online_by_24_dec": true, "delivery_note": "Online voucher, emailed, usually valid 6-12 months.", "reveal": "scratch-off"}, {"id": "escape-room", "title": "Escape room, loser buys the drinks", "hook": "Sixty minutes, no phones. I'm betting on you to crack it.", "budget": "£25-75", "suits": ["friend", "couple", "panicker"], "online_by_24_dec": true, "delivery_note": "Many venues sell instant e-gift vouchers.", "reveal": "ticket"}, {"id": "museum-and-lunch", "title": "A museum day and a proper lunch", "hook": "Exhibition tickets, then lunch somewhere with tablecloths.", "budget": "£25-75", "suits": ["parent", "couple", "has-everything"], "online_by_24_dec": true, "delivery_note": "Timed e-tickets for exhibitions; lunch is a plan, not a purchase.", "reveal": "envelope"}, {"id": "spa-hour", "title": "A spa afternoon", "hook": "Do absolutely nothing. That's the whole gift.", "budget": "£25-75", "suits": ["panicker", "parent", "couple", "friend"], "online_by_24_dec": true, "delivery_note": "Spa voucher by email.", "reveal": "scratch-off"}, {"id": "wine-tasting", "title": "A wine or whisky tasting", "hook": "Six pours and a man in a waistcoat explaining them.", "budget": "£25-75", "suits": ["has-everything", "couple", "friend"], "online_by_24_dec": true, "delivery_note": "Tasting vouchers by email.", "reveal": "menu"}, {"id": "pottery", "title": "A pottery or craft workshop", "hook": "We make something wobbly and keep it forever.", "budget": "£25-75", "suits": ["has-everything", "couple", "friend"], "online_by_24_dec": true, "delivery_note": "Workshop vouchers, instant.", "reveal": "scratch-off"}, {"id": "night-in-city", "title": "A night in a hotel in a city you pick", "hook": "Train there, tapas, a room with a bath. One night is enough.", "budget": "£75-200", "suits": ["couple", "panicker"], "online_by_24_dec": true, "delivery_note": "Hotel gift voucher by email, or book a refundable room now.", "reveal": "ticket"}, {"id": "tasting-menu", "title": "A tasting menu at a proper restaurant", "hook": "Seven small plates and no decisions to make.", "budget": "£75-200", "suits": ["couple", "has-everything", "parent"], "online_by_24_dec": true, "delivery_note": "Restaurant e-voucher, or book a table for January now.", "reveal": "menu"}, {"id": "driving-experience", "title": "A supercar driving experience", "hook": "Three laps. Helmet provided, nerves not.", "budget": "£75-200", "suits": ["has-everything", "friend", "panicker"], "online_by_24_dec": true, "delivery_note": "Experience e-voucher, emailed instantly.", "reveal": "scratch-off"}, {"id": "balloon-or-flight", "title": "A hot air balloon or helicopter flight", "hook": "I've booked it. You're going up.", "budget": "£75-200", "suits": ["has-everything", "couple", "panicker"], "online_by_24_dec": true, "delivery_note": "Experience e-voucher; flights are weather-dependent and booked later.", "reveal": "envelope"}, {"id": "theatre-london", "title": "West End show and a dinner before", "hook": "Stalls seats and a table booked for 5.30.", "budget": "£75-200", "suits": ["couple", "parent", "panicker"], "online_by_24_dec": true, "delivery_note": "Show e-tickets are usually instant; dates fill up fast, check first.", "reveal": "ticket"}, {"id": "sports-tickets", "title": "Tickets to a match", "hook": "You and me, a pie and a terrible view.", "budget": "£75-200", "suits": ["friend", "parent", "panicker"], "online_by_24_dec": true, "delivery_note": "Official resale or club e-tickets; check availability and ticket-transfer rules.", "reveal": "ticket"}, {"id": "weekend-away", "title": "A weekend away, destination secret", "hook": "Pack for two nights, that's all you get.", "budget": "£200+", "suits": ["couple", "has-everything"], "online_by_24_dec": true, "delivery_note": "Book refundable travel now; reveal the place on the page.", "reveal": "ticket"}, {"id": "train-trip", "title": "A train trip somewhere you've never been", "hook": "Flexible rail tickets, you choose the day.", "budget": "£75-200", "suits": ["couple", "parent", "has-everything"], "online_by_24_dec": true, "delivery_note": "E-tickets can be bought up to the day of travel.", "reveal": "ticket"}, {"id": "flights-surprise", "title": "Flights to see the family abroad", "hook": "Booked. Go and hug them.", "budget": "£200+", "suits": ["parent", "has-everything", "couple"], "online_by_24_dec": true, "delivery_note": "Book refundable fares; confirmation by email.", "reveal": "ticket"}, {"id": "city-break-abroad", "title": "A city break, tickets in your hands", "hook": "Two flights, three nights. Passport please.", "budget": "£200+", "suits": ["couple", "has-everything"], "online_by_24_dec": true, "delivery_note": "Flights and hotel by email; check passport validity first.", "reveal": "ticket"}, {"id": "holiday-deposit", "title": "The deposit for next summer's holiday", "hook": "It's paid. Now pick where.", "budget": "£200+", "suits": ["couple", "parent", "has-everything"], "online_by_24_dec": true, "delivery_note": "Pay a refundable deposit; confirmation by email.", "reveal": "envelope"}, {"id": "concert-vip", "title": "Front-row seats and a night in a hotel", "hook": "I do not do things by halves. You're going.", "budget": "£200+", "suits": ["couple", "has-everything"], "online_by_24_dec": true, "delivery_note": "Check availability first; many events sell out.", "reveal": "ticket"}, {"id": "donation-in-name", "title": "A donation in their name to something they love", "hook": "The dog rescue says thanks, and so do I.", "budget": "under £25", "suits": ["has-everything", "parent", "friend", "panicker"], "online_by_24_dec": true, "delivery_note": "Charity gift pages give an instant certificate by email.", "reveal": "envelope"}, {"id": "star-or-tree", "title": "A tree planted or a star named in their honour", "hook": "Slightly daft, completely sincere.", "budget": "under £25", "suits": ["has-everything", "panicker", "friend"], "online_by_24_dec": true, "delivery_note": "Instant e-certificate; check the provider's claims first.", "reveal": "envelope"}, {"id": "magazine-subscription", "title": "A year of a magazine they secretly love", "hook": "Twelve little Christmases.", "budget": "under £25", "suits": ["has-everything", "parent", "friend"], "online_by_24_dec": true, "delivery_note": "Digital subscription starts immediately; a gift email is sent.", "reveal": "envelope"}, {"id": "streaming-or-class-pass", "title": "A year of an online class or streaming service", "hook": "So you can finally learn the guitar.", "budget": "£25-75", "suits": ["has-everything", "friend", "panicker"], "online_by_24_dec": true, "delivery_note": "Gift codes by email.", "reveal": "scratch-off"}, {"id": "song-or-playlist", "title": "A playlist of every song that means us", "hook": "Forty tracks, each one with a story. Press play.", "budget": "under £25", "suits": ["couple", "friend", "parent", "panicker"], "online_by_24_dec": false, "delivery_note": "Free; link the playlist on the page.", "reveal": "envelope"}, {"id": "walk-and-picnic", "title": "A long walk and a proper picnic, somewhere I picked", "hook": "Flask, flapjacks, a blanket, a view.", "budget": "under £25", "suits": ["couple", "friend", "parent", "has-everything"], "online_by_24_dec": false, "delivery_note": "Groceries only.", "reveal": "envelope"}];</script>
-<script>
-(function(){
-  // page edits: first 6 tiles, then a "Show all" button (37 tiles in one column buried the price box on phones);
-  // reveal tag left off until the order form offers every reveal type in ideas.json
-  var grid=document.getElementById('gi-grid'),count=document.getElementById('gi-count'),more=document.getElementById('gi-more'),data=[],cur='',all=false,FIRST=6;
-  more.addEventListener('click',function(){all=true;render()});
-  function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
-  function render(){
-    var list=data.filter(function(i){return !cur||i.budget===cur});
-    count.textContent=list.length+' idea'+(list.length===1?'':'s');
-    var shown=all?list:list.slice(0,FIRST);
-    more.hidden=shown.length>=list.length;
-    more.textContent='Show all '+list.length+' ideas';
-    grid.innerHTML=shown.map(function(i){
-      return '<article class="gi-tile"><h3>'+esc(i.title)+'</h3><p>'+esc(i.hook)+'</p><div class="gi-meta">'+
-        '<span class="gi-tag">'+esc(i.budget)+'</span>'+
-        (i.online_by_24_dec?'<span class="gi-tag ok">Can be bought online today</span>':'<span class="gi-tag">Free or homemade</span>')+
-        '</div></article>';
-    }).join('');
-  }
-  document.querySelectorAll('#gift-ideas .gi-chip').forEach(function(b){
-    b.addEventListener('click',function(){
-      cur=b.getAttribute('data-b'); all=false;
-      document.querySelectorAll('#gift-ideas .gi-chip').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
-      render();
-    });
-  });
-  function go(d){data=d;render()}
-  if(window.GIFT_IDEAS)go(window.GIFT_IDEAS);
-  else fetch('ideas.json').then(function(r){return r.json()}).then(go).catch(function(){count.textContent='Ideas could not load.'});
-})();
-</script>
+<section class="sc no" id="days"><div class="st">
+  <div id="grid" aria-hidden="true"></div><div id="extra" aria-hidden="true"></div>
+  <div class="bt top" data-r="-1,.42"><h2 class="mid">How many days did you spend with <span data-t="{n}" data-no="them"></span> this year?</h2></div>
+  <div class="bt bot" data-r="-1,.42"><label for="rng" style="font-weight:600"><span id="dn"></span></label><br><input id="rng" type="range" min="1" max="200" value="14"></div>
+  <div class="bt top" data-r=".47,.68"><h2 class="mid">Now give <span data-t="{n}" data-no="them"></span> one more.</h2></div>
+  <div class="bt c" data-r=".8,1.2" style="color:var(--ink)"><div><h2 class="big">That's the present.</h2><p class="it" style="margin-top:14px">One whole day that's already in the diary.</p></div></div>
+</div></section>
+<section class="no" id="pick"><div class="w">
+  <h2 class="mid">Here are four. Pick one for <span data-t="{n}" data-no="them"></span>.</h2>
+  <div class="picks" id="picks"></div>
+</div></section>
 
-<section class="band" id="how">
-  <div class="wrap two">
-    <div>
-      <h2>What you get</h2>
-      <ul class="gets">
-        <li><b>Their own private page</b><span>At a random link only you can share. It isn't on Google.</span></li>
-        <li><b>Your story in 5 to 10 photos</b><span>One line each, in the order they happened.</span></li>
-        <li><b>The reveal</b><span>An envelope that opens as they scroll, or a ticket they scratch with a finger.</span></li>
-        <li><b>A lock only they can open</b><span>A question about the two of you. The right answer opens your note.</span></li>
-        <li><b>A printable card</b><span>A6, their name and a QR code that opens the page.</span></li>
-        <li><b>One round of changes</b><span>Tell me what to change in the first draft and I'll fix it.</span></li>
-      </ul>
-    </div>
-    <div>
-      <h2>How it works</h2>
-      <ol class="steps">
-        <li><div><h3>Tell me about them</h3><p>Fill in the form: about 10 minutes. Have 5 to 10 photos ready. Phone photos are fine. I email back to confirm, with a link to pay.</p></div></li>
-        <li><div><h3>Get the first draft</h3><p>By email, within 24 hours of paying<span class="exp"> (3 hours for Express)</span>. Open it on your phone before they do.</p></div></li>
-        <li><div><h3>Ask for changes</h3><p>Words, photos, order. One round, usually back the same day.</p></div></li>
-        <li><div><h3>Give it to them</h3><p>Send them the link, or print the card and wrap it.</p></div></li>
-      </ol>
-    </div>
-  </div>
-</section>
+<section class="sc" id="attempts"><div class="st">
+  <div id="wall"></div>
+  <div class="bt c open yes" data-r="-1,.56"><div><h2 class="big"><span data-v="opener"></span></h2></div></div>
+  <div class="cue bt open yes" data-r="-1,.5">Scroll to continue<svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 2l9 9 9-9"/></svg></div>
+  <div class="bt c" data-r=".56,1.32"><div><h2 class="big">Now picture Christmas morning.</h2><p class="it" style="margin-top:16px"><span data-v="subj"></span> won't fit under the tree. So you hand <span data-t="{n}" data-no="them"></span> an envelope.</p></div></div>
+  <div class="bt top" data-r="1.32,1.98"><h2 class="mid">A card. <span data-t="{n}'s" data-no="They're"></span> being polite about it.</h2></div>
+  <div class="bt top" data-r="2.06,2.98"><h2 class="mid">And that was it. That was the reveal.</h2></div>
+  <div class="bt top" data-r="3.16,4.7"><h2 class="mid">So maybe you print <span data-v="prt"></span>.</h2><p class="it" style="margin-top:8px" data-v="quip"></p></div>
+  <div class="bt top" data-r="4.84,6.36"><h2 class="mid">Or you make a ticket in Word.</h2><p class="it" style="margin-top:8px">Best one yet, honestly. Full marks for trying.</p></div>
 
-<section class="band paper" id="order">
-  <div class="wrap">
-    <div class="pricebox">
-      <p class="eyebrow launch" style="color:var(--gold)">Launch offer</p>
-      <h2 class="launch">Save £15 until Christmas</h2>
-            <p class="xlate xwarn"><b>Christmas Day is now less than 24 hours away</b>, so Standard isn't guaranteed to be ready in time.<span class="exp"> If you need it before then, choose Express.</span> Want to check how long pages are taking right now? <a href="https://ig.me/m/drumrollgifts" target="_blank" rel="noopener">DM me on Instagram</a>.</p>
-      <div class="tiers">
-        <div class="tier">
-          <h3>Standard</h3>
-          <span class="save launch">43% off</span>
-          <div class="price">£20</div>
-          <p class="later launch">£35 from 27 Dec</p>
-          <p>Ready within 24 hours of paying. 5 to 10 photos.</p>
-          <p class="xmas"><span class="xearly">Order for Christmas morning<b class="left" data-by="2026-12-24T00:00:00Z">by 23 Dec</b>Midnight, Wed&nbsp;23&nbsp;Dec</span><span class="xlate">Not guaranteed for Christmas morning</span></p>
-          <a class="btn btn-pay" href="https://tally.so/r/q5Bga5">Order Standard</a>
-        </div>
-        <div class="tier exp">
-          <h3>Express</h3>
-          <span class="save launch">30% off</span>
-          <div class="price">£35</div>
-          <p class="later launch">£50 from 27 Dec</p>
-          <p>Ready within 3 hours of paying, ahead of Standard orders. 5 to 10 photos.</p>
-          <p class="xmas">Order for Christmas morning<b class="left" data-by="2026-12-25T00:00:00Z">by 24 Dec</b>Midnight, Thu&nbsp;24&nbsp;Dec</p>
-          <a class="btn btn-pay" href="https://tally.so/r/q5Bga5">Order Express</a>
-        </div>
-      </div>
-      <p class="after" style="margin-top:20px">Last Christmas orders: midnight on 24 December.<span class="xearly"> The 24 hours start when you pay, so for Standard by 8am on Christmas Day, pay by 8am on the 24th.</span><span class="exp xearly"> Ordering on the 24th and need it by Christmas morning? Pick Express.</span></p>
-      <p class="after" style="margin-top:10px">You fill in the order form first: the photos, the stories and what the present is<span class="exp">, and whether you want Standard or Express</span>. I email you a pay link (Monzo, or Wise or bank transfer if you'd rather), and I start once it's paid.</p>
-    </div>
+  <div class="prop card" id="card">
+    <div class="in"><em>Wishing you a Merry Christmas and a Happy New Year</em><div class="hand"><small>To <span data-t="{n}" data-no="you"></span>,</small><span data-v="card"></span></div></div>
+    <div class="bak"></div>
+    <div class="cov"><svg viewBox="0 0 330 230" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><rect width="330" height="230" fill="#a5332c"/><path d="M0 186Q90 160 180 184T330 174V230H0Z" fill="#f3efe6"/><path d="M62 70l32 44H78l28 38H18l28-38H30Z" fill="#2f6b4f"/><rect x="55" y="152" width="14" height="22" fill="#5b4030"/><path d="M62 54l4 10 11 1-8 7 2 11-9-6-9 6 2-11-8-7 11-1Z" fill="#e9c15d"/><g fill="#fff" opacity=".85"><circle cx="130" cy="40" r="3"/><circle cx="190" cy="150" r="3"/><circle cx="290" cy="40" r="3"/><circle cx="20" cy="40" r="3"/><circle cx="250" cy="156" r="3"/><circle cx="300" cy="130" r="3"/></g><text x="212" y="92" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="38" fill="#fff">Merry</text><text x="212" y="132" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="38" fill="#fff">Christmas</text></svg></div>
   </div>
-</section>
 
-<section class="band">
-  <div class="wrap" style="max-width:760px">
-    <h2>Questions</h2>
-    <details><summary>How many photos can I send?</summary><p>Between 5 and 10. One for where it started, one for each moment, and one for the build-up to the present. Phone photos are fine.</p></details>
-    <details><summary>Do they need an app?</summary><p>No. It's a web page. It opens on any phone, tablet or laptop.</p></details>
-    <details><summary>Who can see it?</summary><p>Anyone you give the link to, and nobody else. The address is long and random, the page tells search engines not to list it, and nothing links to it. Ask and I'll take it down.</p></details>
-    <details><summary>What happens to my photos?</summary><p>They're used for your page and nothing else. I don't post them or reuse them. Email me and I'll delete them and the page.</p></details>
-    <details><summary>What should the present be?</summary><p>Whatever you've already got them, or are about to book. It works best for something they don't see coming: tickets, a trip, a night out, a puppy (please check first). There are <a href="#ideas">ideas by budget</a> further up.</p></details>
-    <details><summary>Can I see it before they do?</summary><p>Yes. The first draft comes to you. Nothing goes to them until you send it.</p></details>
-    <details class="exp"><summary>What if I need it faster?</summary><p>Pick Express on the form. It's £35 and ready within 3 hours of paying, because Express orders go first.</p></details>
-    <details class="noexp"><summary>What if I need it faster?</summary><p>Fill in the form and email me straight after. If I can do it sooner, I will.</p></details>
-  </div>
-</section>
+  <div class="prop a4" id="a4"><div class="f f2" id="p2"></div><div class="f f1" id="p1"></div><div class="f f3" id="p3"></div></div>
 
-<footer>
-  <div class="wrap">
-    <p><b>Drumroll</b>. Made in the UK. Questions: <a href="mailto:drumrollgifts@gmail.com">drumrollgifts@gmail.com</a></p>
-    <p>Each page is made to order from your photos and words, so it can't be returned once it's delivered. If the first draft isn't right, tell me and I'll fix it.</p>
-  </div>
-</footer>
+  <div class="prop word" id="word"><div class="l">** ADMIT TWO **</div><div class="wa"><span data-v="big"></span>!!!</div><div class="l">Love from me x<br><span data-v="small"></span></div>
+    <svg viewBox="0 0 60 60"><path d="M30 3l8 18 19 2-14 13 4 20-17-10-17 10 4-20L3 23l19-2Z" fill="#ffe600" stroke="#000" stroke-width="2"/><circle cx="24" cy="30" r="2.5"/><circle cx="36" cy="30" r="2.5"/><path d="M22 37q8 7 16 0" fill="none" stroke="#000" stroke-width="2"/></svg></div>
 
-<div class="paybar" id="paybar">
-  <div class="t"><b>£20 in 24 hours<span class="exp">, £35 in 3 hours</span></b>Last Christmas orders: midnight on 24 December</div>
-  <a class="btn btn-pay" href="https://tally.so/r/q5Bga5">Order</a>
+  <div class="bub" id="b1">Oh! Lovely.</div><div class="bub" id="b2" data-v="huh"></div><div class="bub" id="b3">Did you make this? Aww.</div>
+  <div id="watch"><b id="tm">0 seconds</b>from hidden to over</div>
+  <div id="dim"></div>
+</div></section>
+
+<section class="sc" id="drum"><div class="st">
+  <div id="spot"></div>
+  <div class="bt top"><h2 class="big"><span data-v="subj"></span>? That needs a drumroll.</h2></div>
+  <button id="hit" type="button" aria-label="Press and hold to play a drumroll">
+    <svg viewBox="0 0 400 330" aria-hidden="true">
+      <defs><linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#7e231e"/><stop offset=".3" stop-color="#c8443b"/><stop offset="1" stop-color="#6b1b17"/></linearGradient><linearGradient id="hd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9ddc6"/><stop offset="1" stop-color="#fffaf0"/></linearGradient></defs>
+      <ellipse cx="200" cy="306" rx="180" ry="22" fill="#05070f" opacity=".6"/>
+      <path d="M40 130V262A160 44 0 0 0 360 262V130Z" fill="url(#sh)"/>
+      <path d="M52 158L92 282 140 178 186 300 232 180 280 290 318 170 350 268" fill="none" stroke="#f7f1e6" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M34 250A166 46 0 0 0 366 250V268A166 46 0 0 1 34 268Z" fill="url(#gg)"/>
+      <g id="head"><path d="M34 122A166 46 0 0 0 366 122V146A166 46 0 0 1 34 146Z" fill="url(#gg)"/><ellipse cx="200" cy="122" rx="166" ry="46" fill="url(#gg)"/><ellipse cx="200" cy="120" rx="152" ry="39" fill="url(#hd)"/></g>
+      <g id="sL"><path d="M28 -6L176 112" stroke="#b98a52" stroke-width="11" stroke-linecap="round"/><path d="M28 -9L174 108" stroke="#e6c08a" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="180" cy="115" rx="11" ry="8" transform="rotate(38 180 115)" fill="#d9b078"/></g>
+      <g id="sR"><path d="M372 -6L224 112" stroke="#b98a52" stroke-width="11" stroke-linecap="round"/><path d="M372 -9L226 108" stroke="#e6c08a" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="220" cy="115" rx="11" ry="8" transform="rotate(-38 220 115)" fill="#d9b078"/></g>
+    </svg></button>
+  <div id="hold"><span id="hmsg">Press and hold the drum (sound on)</span><i></i><small>or just keep scrolling</small></div>
+  <div id="tada"><div class="wm">Drumr<i>o</i>ll</div><p class="it">That's what I make. Scroll, and we'll give <span data-t="{n}" data-no="them"></span> the same present again.</p></div>
+</div></section>
+
+<section class="sc" id="take2"><div class="st">
+  <img id="scene" alt=""><div id="shade"></div>
+  <div class="bt cp" data-r="0,.13"><div><h2 class="mid yd">Take two. <span data-t="{n} gets" data-no="They get"></span> a link, or a card with a code to scan.</h2><div class="nd"><p class="wm">Drumr<i>o</i>ll</p><h2 class="mid">That's what I make. <span data-t="{n} gets" data-no="They get"></span> a link, or a card with a code to scan.</h2></div></div></div>
+  <div class="bt cp" data-r=".145,.43"><div><h2 class="mid">Their name first. Then your photos, and the stories only you two know.</h2></div></div>
+  <div class="bt cp" data-r=".45,.575"><div><h2 class="mid">A question nobody else could answer.</h2></div></div>
+  <div class="bt cp" data-r=".595,.735"><div><h2 class="mid">By now <span data-t="{n} thinks" data-no="they think"></span> the photos are the present.</h2></div></div>
+  <div id="ph"><div id="scr"><div class="mid-c" id="l0"><div class="nm"><span data-t="{n}" data-no="For you"></span>,</div><p>I've got you something.<br>It won't fit in a box.</p></div>
+    <div class="ph" id="l1"><img alt=""><div class="cap"></div></div><div class="ph" id="l2"><img alt=""><div class="cap"></div></div><div class="ph" id="l3"><img alt=""><div class="cap"></div></div>
+    <div class="mid-c" id="l4"><p>What did we eat on the beach in the rain?</p><div id="ans"></div></div>
+    <div class="mid-c" id="l5"><div id="env"><svg viewBox="0 0 300 200"><rect width="300" height="200" rx="8" fill="#c7b58f"/><path d="M0 200L150 92 300 200Z" fill="#f3e8cf"/><path d="M0 4L120 112 0 200ZM300 4L180 112 300 200Z" fill="#e8dabb"/><path id="flap" d="M0 2H300L150 122Z" fill="#fbf3df" stroke="#d6c69f"/></svg></div><p>One more thing&hellip;</p></div></div></div>
+  <div id="tkt"><div><div class="r"><span data-v="t1"></span><span data-v="t2"></span></div><div class="m" data-v="BIG"></div><div class="s"><span data-v="sub"></span></div></div></div>
+  <div class="bt end" data-r=".88,1.2"><h2 class="mid">Same present. Proper entrance.</h2></div>
+</div></section>
 </div>
 
+<section id="offer"><div class="w">
+  <h2 class="big">You buy the present. I make the page that reveals it.</h2>
+  <p class="lead"><b>I'll make <span data-t="{n}'s" data-no="yours"></span> for you, for £20 until Christmas.</b> You send 5 to 10 photos and a few stories. I turn them into a private web page that <span data-t="{n} scrolls" data-no="they scroll"></span> through on a phone, and the last thing on it is the present.</p>
+  <ol class="how">
+    <li><h3>Tell me about <span data-t="{n}" data-no="them"></span></h3><p>The form takes about 10 minutes. Phone photos are fine. I email you a link to pay.</p></li>
+    <li><h3>Check the draft</h3><p>It's in your inbox within 24 hours of paying, or 3 hours with Express. One round of changes is included.</p></li>
+    <li><h3>Hand it over</h3><p>Send the link, or print the card I make you and wrap that. There's a code on it to scan.</p></li>
+  </ol>
+  <h2 class="mid" style="margin-top:64px">Open a full sample first</h2>
+  <p class="lead" style="margin-top:10px">The people in them are made up. The pages are what you'd get.</p>
+  <div class="smps" id="smps"></div>
+  <div id="price">
+    <div><h3 class="mid">Launch offer, until Christmas</h3><p>Last orders are midnight on Christmas Eve. The page only opens for people you give the link to.</p></div>
+    <div><b>Standard</b><div class="pr"><strong>£20</strong><span>Save £15. £35 from 27 December.</span></div><p>Ready within 24 hours of paying. Pay by midnight on Wednesday 23 December to have it for Christmas morning.</p><a class="btn" href="https://tally.so/r/q5Bga5">Order Standard</a></div>
+    <div><b>Express</b><div class="pr"><strong>£35</strong><span>Save £15. £50 from 27 December.</span></div><p>Ready within 3 hours of paying, ahead of Standard orders.</p><a class="btn" href="https://tally.so/r/q5Bga5">Order Express</a></div>
+  </div>
+  <div id="faq"><h2 class="mid">Questions</h2>
+    <details><summary>Who can see it?</summary><p>Anyone you give the link to, and nobody else. The address is long and random, the page tells search engines not to list it, and nothing links to it. Ask and I'll take it down.</p></details>
+    <details><summary>What happens to my photos?</summary><p>They're used for your page and nothing else. I don't post them or reuse them. Email me and I'll delete them and the page.</p></details>
+    <details><summary>Can I see it before they do?</summary><p>Yes. The first draft comes to you. Nothing goes to them until you send it.</p></details>
+    <details><summary>Do they need an app?</summary><p>No. It's a web page. It opens on any phone, tablet or laptop.</p></details>
+  </div>
+</div></section>
+
+<section id="big"><div class="w">
+  <div><h2 class="big">Want to make <span data-t="{n}" data-no="them"></span> work for it?</h2>
+    <p class="lead" style="color:#d5e3da">Have a go at the padlock. The code's Christmas Day: day, then month.</p>
+    <ul><li><b>Locked chapters</b>Every memory opens with a puzzle from your own stories.</li><li><b>A treasure hunt round the house</b>Printed codes to hide, each one unlocking the next clue.</li><li><b>An escape room</b>One Christmas room, four hidden digits, the present behind the last lock.</li></ul>
+    <p style="margin-top:20px">The puzzle version isn't on sale yet. If you want one, email <a href="mailto:drumrollgifts@gmail.com?subject=Puzzle%20version">drumrollgifts@gmail.com</a>.</p></div>
+  <div id="lock"><div id="shk"></div><div id="lb"><div id="whl"></div></div><p id="lmsg" role="status">Four digits. You've got this.</p></div>
+</div></section>
+</main>
+<footer><div class="w"><span class="wm" style="color:var(--cream)">Drumr<i>o</i>ll</span><span>What you type here stays on your device.</span><button type="button" id="again">Start again with a different answer</button></div></footer>
+
 <script>
-/* ===== Scroll story. Every effect is a function of s (scroll progress 0..1), or of time for the intro drop,
-   so it all reverses on the way back up. Layer 0 is the top print, layer 8 (the present) the bottom. ===== */
-(function(){
-  var $=function(s){return document.querySelector(s)};
-  var clamp=function(v,a,b){a=a===undefined?0:a;b=b===undefined?1:b;return Math.min(b,Math.max(a,v))};
-  var seg=function(v,a,b){return clamp((v-a)/(b-a))};
-  var ss=function(t){return t*t*(3-2*t)};
-  var eio=function(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
-  var eo=function(t){return 1-Math.pow(1-t,3)};
-  var lerp=function(a,b,t){return a+(b-a)*t};
-  var backOut=function(t){var c=1.9;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
+const cl=(v,a=0,b=1)=>v<a?a:v>b?b:v, seg=(p,a,b)=>cl((p-a)/(b-a)), ez=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2, out=t=>1-Math.pow(1-t,3), mix=(a,b,t)=>a+(b-a)*t;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const S={path:'yes',kind:'trip',d:'Paris',n:''};
 
-  var story=$('#story'),stage=$('#stage'),scene=$('#scene'),stack=$('#stack'),pour=$('#pour'),nav=$('#nav');
-  var prs=[].slice.call(document.querySelectorAll('.pr')),N=prs.length,PW=330;
-  var ribH=$('.rib.h'),ribV=$('.rib.v'),bow=$('.bow'),mk=$('.mk');
-  var phone=$('#phone'),scr=$('#phone .scr'),frame=$('#frame');
-  var u1=$('#u1'),s1a=$('#s1a'),s1b=$('#s1b'),u2=$('#u2'),s2t=$('#s2t'),u3=$('#u3'),s3t=$('#s3t'),dash=$('#dash'),dashes=dash.children;
-  var labs=[].slice.call(document.querySelectorAll('.lab'));
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ---------- what each present says ---------- */
+const K={
+ trip:{chip:'A trip',ask:'Where to?',ph:'Paris',f:d=>({subj:d||'Paris',card:`aaand we're going to ${d||'Paris'}!!`,big:d||'Paris',t1:'Two seats',t2:'Bags packed',sub:'Passports, good shoes, no plans before noon',img:/^paris$/i.test(d||'paris')?'paris':/^(lisbon|lisboa)$/i.test(d)?'lisbon':/^(venice|venezia)$/i.test(d)?'venice':'swim',quip:"The surprise is on page 3, after the baggage rules.",
+   doc:['Your booking confirmation','Ref: XK4T9P &nbsp; Page 1 of 4<br>Please read all four pages.','Passenger 1 (adult)<br>Passenger 2 (adult)<br>Cabin bags: 1 small. Must fit under the seat.<br>You have NOT added: seats, priority, insurance','Would you like to hire a car?<br>Would you like to hire a bigger car?<br>Destination: see page 3']})},
+ tickets:{chip:'Tickets',ask:'To see who?',ph:'their favourite band',f:d=>({subj:d||'That gig',card:`aaand we're seeing ${d||'your favourite band'}!!`,big:d||'Live',t1:'Two tickets',t2:'Doors at seven',sub:'Sing as badly as you like',img:'gig',quip:"The fees got more space than the band.",
+   doc:['Order summary','Order 00481516 &nbsp; Page 1 of 3<br>This is not your ticket.','2 x general admission (standing)<br>Booking fee<br>Service fee<br>Delivery fee (email)','Your tickets will be released in the app<br>48 hours before the event.<br>Forgotten your password?']})},
+ dinner:{chip:'A dinner',f:()=>({subj:'Dinner',card:"aaand I'm cooking you dinner!!",big:'Dinner',t1:'Table for two',t2:'Cooked by me',sub:"Three courses, and I'm washing up",img:'wine',quip:"Most of it's the cookie banner.",
+   doc:['We value your privacy','Accept all &nbsp; Manage 814 partners<br>JUMP TO RECIPE','The first time I tasted this dish I was<br>backpacking, and the rain had just stopped.<br>But before we get to the recipe, let me tell<br>you about my kitchen.','ADVERTISEMENT<br><br>Page 1 of 11']})},
+ day:{chip:'A day out',ask:'Doing what?',ph:'a spa day',f:d=>({subj:d?d[0].toUpperCase()+d.slice(1):'A day out',card:d?`aaand we're doing ${d}!!`:"aaand we're having a day out!!",big:(d||'Day out').replace(/^an? /i,''),t1:'Just us two',t2:'All day',sub:'Phones off. Lunch is on me',img:'sunset',quip:"Nothing says Christmas like an expiry date.",
+   doc:['Voucher terms and conditions','Code: 7X4K-99QP-00L1<br>Keep this code safe.','Valid Monday to Thursday only.<br>Not valid in school holidays, bank holidays<br>or December.<br>Subject to availability.','This voucher expires.<br>This voucher cannot be replaced.<br>This voucher has no cash value.']})},
+ sundays:{f:()=>({subj:'Breakfast in bed',card:"aaand it's breakfast in bed!!",big:'Breakfast',t1:'Every Sunday',t2:'All January',sub:'Tea, toast and the good jam',img:'pancakes',quip:"You've handed over a shopping list.",
+   doc:['Your click and collect order','Collect from: the big one by the ring road<br>Slot: 7am to 8am','1 x bread, thick sliced<br>1 x jam (the good one)<br>1 x tea bags, 240<br>Substitutions: allowed','Your jam was out of stock.<br>We chose: piccalilli.']})},
+ other:{chip:'Something else',ask:'What is it?',ph:'pottery lessons',f:d=>({subj:d?d[0].toUpperCase()+d.slice(1):'Your idea',card:d?`aaand it's ${d}!!`:"aaand it's a surprise!!",big:(d||'Surprise').replace(/^an? /i,''),t1:'Just for you',t2:'From me',sub:'Date to be argued about',img:'fireworks',quip:"Page 1 is mostly a barcode.",
+   doc:['Thank you for your order','Order 00481516 &nbsp; Page 1 of 2<br>Do not reply to this email.','1 x gift experience (digital)<br>Your item will not be posted.<br>Your item cannot be returned.','How did we do?<br>Rate your checkout experience from 1 to 10.']})}
+};
+/* ---------- sample stories, by who it's for ---------- */
+const PH={
+ def:[['umbrella',"One umbrella. You took most of it."],['dog',"Ate my left boot. Looked like this about it."],['beach',"You said it'd brighten up. It was July."]],
+ Mum:[['moka',"Nobody's allowed to talk until this has boiled."],['pasta',"\"It'll only take twenty minutes.\" We ate at ten."],['beach',"You said it'd brighten up. It was July."]],
+ Dad:[['telly',"\"I'm not asleep, I'm watching it.\""],['christmas-1',"Socks. Nine Christmases running."],['passenger',"Your car, so your music. All the way there."]],
+ Nan:[['sandwich',"Nobody else cuts them right."],['ballroom',"You said you'd only sit and watch."],['cassette',"You taped over my birthday for this."]]
+};
 
-  // a messy pile: small fixed offsets and turns per print (the present at the bottom sits square)
-  var JX=[10,-14,7,-9,13,-6,9,-11,0], JY=[-7,8,-10,5,-4,10,-8,6,0], JR=[-6,5,-3,7,-5,3,-8,4,0];
+/* ---------- fill the page in ---------- */
+const V={};
+function fill(){
+  Object.assign(V,K[S.kind].f(S.d.trim()),{n:S.n});V.prt={dinner:'the recipe',day:'the voucher',sundays:'the shopping order',other:'the order'}[S.kind]||'the booking';V.small={dinner:"(you're not allowed in the kitchen)",sundays:'(toast included)',day:'(the real one is in my emails)',other:'(the real one is in my emails)'}[S.kind]||'(real tickets are in my emails)';V.huh={dinner:'Do I have to cook this?',sundays:'You want me to go shopping?'}[S.kind]||'Is this a bill?';V.opener=S.kind==='trip'?`${V.subj}? Great present.`:`${V.subj}. Great present.`;V.BIG=V.big.toUpperCase();
+  $$('[data-v]').forEach(e=>e.textContent=V[e.dataset.v]??'');$$('[data-t]').forEach(e=>e.textContent=S.n?e.dataset.t.replace('{n}',S.n):e.dataset.no);
+  $('#tkt').style.setProperty('--fs',Math.min(23,112/Math.max(4,V.big.length)));
+  $('#l0').style.setProperty('--ns',Math.min(19,128/((S.n||'For you').length+1)));
+  $('.wa').style.fontSize=V.big.length>8?`min(${Math.round(660/V.big.length)}px,${(96/V.big.length).toFixed(1)}vw)`:'';
+  V.doc.forEach((t,i)=>{if(!i)$('#p1').innerHTML=`<b>${t}</b>`;else if(i===1)$('#p1').innerHTML+=t;else $('#p'+i).innerHTML=t});
+  $('#scene').src=`interactive/img/${V.img}.jpg`;
+  (PH[S.n]||PH.def).forEach(([g,t],i)=>{const l=$('#l'+(i+1));l.querySelector('img').src=`interactive/img/${g}.jpg`;l.querySelector('.cap').textContent=t});
+  $$('.pk').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S.kind));
+  ask=true;
+}
+let ask=true;
 
-  var W,H,BAR=0,mob,u,sc,storyLen,A,ph={};
-  var FLOAT_GAP=50, EX_GAP=56;   // FLOAT_GAP is set per screen in layout()
-  function D(x,y){return [W/2+(x-720)*u, (H+BAR)/2+(y-405)*u]}
-  function layout(){
-    W=innerWidth; H=stage.clientHeight; mob=W<=820;
-    BAR=$('#offer').offsetHeight;
-    u=mob?1:Math.min(W/1440,(H-BAR)/810);
-    document.documentElement.style.setProperty('--u',u+'px');
-    sc=mob?Math.min(W/600,H/1080):u;
-    storyLen=(mob?5:5.5)*H;
-    story.style.height=(H+storyLen)+'px';
-    // UI positions (desktop design frame 1440 x 810, centred)
-    if(!mob){
-      var p=D(76,210); s1a.style.left=p[0]+'px'; s1a.style.top=p[1]+'px';
-      p=D(1000,236); s1b.style.left=p[0]+'px'; s1b.style.top=p[1]+'px'; s1b.style.bottom='';
-      s2t.style.top=D(0,82)[1]+'px';
-      p=D(80,190); s3t.style.left=p[0]+'px'; s3t.style.top=p[1]+'px';
-      dash.style.top=D(0,786)[1]+'px'; dash.style.bottom='';
-    } else {
-      ['left','top'].forEach(function(k){s1a.style[k]='';s1b.style[k]='';s3t.style[k]=''});
-      s2t.style.top=''; dash.style.top=''; dash.style.bottom='14px';
-    }
-    // the phone at the end
-    var phH,phW,phX,phY;
-    if(!mob){ phH=Math.min(650*u,H-BAR-110); phW=phH*9/18.5; var c=D(1030,432); phX=c[0]-phW/2; phY=c[1]-phH/2; }
-    else {
-      var r=s3t.getBoundingClientRect(), top=r.bottom+22, bot=H-96;
-      phH=Math.max(200,bot-top); phW=Math.min(phH*9/18.5,W*.62); phH=phW*18.5/9; phX=(W-phW)/2; phY=top+(bot-top-phH)/2;
-    }
-    phone.style.cssText+=';width:'+phW+'px;height:'+phH+'px;left:'+phX+'px;top:'+phY+'px';
-    var sx=phW*.04, sy=phH*.062, sw=phW-2*sx, sh=phH-sy-phW*.04;
-    scr.style.cssText='left:'+sx+'px;top:'+sy+'px;width:'+sw+'px;height:'+sh+'px';
-    var k=sw/375; frame.style.transform='scale('+k+')'; frame.style.height=(sh/k)+'px';
-    ph={cx:phX+sx+sw/2, cy:phY+sy+sh/2, w:sw};
-    // where the stack sits in each section: [x, y, size]
-    A=mob?{
-      s1:[.5*W,.62*H,1.05], fan:[.5*W,.53*H,.74], ex:[.31*W,.6*H,.78], cl:[.5*W,.56*H,1]
-    }:{
-      s1:D(765,560).concat(1), fan:D(720,470).concat(1), ex:D(590,488).concat(.92), cl:D(660,490).concat(1.05)
-    };
-    A.land=[ph.cx,ph.cy,ph.w*.94/(PW*sc)];
-    FLOAT_GAP=mob?32:50;
+/* ---------- questions ---------- */
+const clean=(s,d)=>{s=s.replace(/\s+/g,' ').trim();return s?s[0].toUpperCase()+s.slice(1):d};
+const step=(from,to,then)=>{$(from).classList.add('out');setTimeout(()=>{$(from).hidden=true;const t=$(to);t.hidden=false;t.classList.add('out');t.offsetWidth;t.classList.remove('out');then&&then()},calm?0:420)};
+$('#kinds').innerHTML=Object.entries(K).filter(([,v])=>v.chip).map(([k,v])=>`<button class="chip" type="button" data-k="${k}" aria-pressed="${k==='trip'}">${v.chip}</button>`).join('');
+$('#whos').innerHTML=['Mum','Dad','Nan'].map(n=>`<button class="chip" type="button">${n}</button>`).join('');
+function kind(k){S.kind=k;$$('#kinds .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));const d=K[k];$('#dfld').hidden=!d.ask;if(d.ask){$('#dlab').textContent=d.ask;$('#detail').value=k==='trip'?'Paris':'';$('#detail').placeholder=d.ph}}
+$('#kinds').onclick=e=>{const b=e.target.closest('button');if(b)kind(b.dataset.k)};
+$('#yes').onclick=()=>{S.path='yes';$('#box').classList.add('open','yes');step('#q1','#q2')};
+$('#no').onclick=()=>{S.path='no';S.kind='dinner';S.d='';$('#box').classList.add('open','nope');$('#q3h').textContent="No? Let's fix that. Who's still on your list?";step('#q1','#q3')};
+$('#to3').onclick=()=>{S.d=K[S.kind].ask?$('#detail').value:'';if(S.kind==='trip')S.d=clean(S.d,'Paris');if(S.kind==='tickets')S.d=clean(S.d,'');step('#q2','#q3')};
+$('#detail').onkeydown=e=>{if(e.key==='Enter')$('#to3').click()};
+$('#whos').onclick=e=>{const b=e.target.closest('button');if(b){S.n=b.textContent;begin()}};
+$('#go').onclick=()=>{S.n=clean($('#name').value,'');begin()};
+$('#name').onkeydown=e=>{if(e.key==='Enter')$('#go').click()};
+function begin(to){
+  root.dataset.path=S.path;$('#tale').hidden=false;root.classList.remove('locked');fill();layout();
+  document.activeElement&&document.activeElement.blur();$('#gate').classList.add('gone');
+  if(to)$(to).scrollIntoView();else scrollTo(0,0);
+}
+$('#skip').onclick=$('#nav .wm').onclick=e=>{e.preventDefault();begin('#offer')};
+$('#again').onclick=()=>{scrollTo(0,0);y=0;$('#nav').className='';$('#nav').style.visibility=$('#skip').style.visibility='';$('#rib').style.transform='';root.classList.add('locked');root.classList.remove('crash');done=false;lit=false;$('#tale').hidden=true;$('#box').classList.remove('open','yes','nope');$('#gate').classList.remove('gone');$('#q2').hidden=$('#q3').hidden=true;$('#q1').hidden=false;$('#q1').classList.remove('out');$('#q3h').textContent="And who's it for?";S.n=$('#name').value='';S.kind='trip';S.d='Paris';kind('trip')};
+
+/* ---------- build repeated bits ---------- */
+const G=[['socks?',.14,.2],['a candle?',.74,.16],['that avocado thing?',.5,.84],['bath salts?',.1,.72],['a mug?',.84,.7],['a book you haven\'t read?',.34,.1],['a smaller candle?',.62,.93]];
+$('#guesses').innerHTML=G.map(g=>`<span class="guess">${g[0]}</span>`).join('');
+const T=['umbrella','swim','dog','festival','pasta','beach','passenger','sunset','ballroom','lisbon','racer','cassette','fireworks','coffee'];
+$('#tun').innerHTML=T.map(t=>`<figure><img src="interactive/img/${t}.jpg" alt=""></figure>`).join('');
+$('#grid').innerHTML='<i></i>'.repeat(365);
+$('#picks').innerHTML=[['dinner','pasta',"I'm cooking you dinner","Three courses. I do the washing up too."],['day','sunset','A day with me',"Planned start to finish. Costs nothing but the day."],['sundays','pancakes','Breakfast in bed',"Every Sunday in January, with the good jam."],['trip','venice','A weekend away',"Somewhere you keep saying you'll go."]].map(p=>`<button class="pk" type="button" data-k="${p[0]}"><img src="interactive/img/${p[1]}.jpg" alt=""><span><b>${p[2]}</b><small>${p[3]}</small></span></button>`).join('');
+$('#picks').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.kind=b.dataset.k;S.d=S.kind==='trip'?'Venice':'';fill();setTimeout(()=>scrollTo({top:$('#attempts').offsetTop+innerHeight*.3,behavior:calm?'auto':'smooth'}),350)};
+const U='https://rtyson47.github.io/gift-samples/';
+$('#smps').innerHTML=[['sample-dad/','racer','For Dad'],['sample-mum/','venice','For Mum'],['sample-kid/','fireworks','For a kid'],['sample-nan/','ballroom','For Nan']].map(s=>`<a class="smp" href="${U+s[0]}" target="_blank" rel="noopener"><img src="interactive/img/${s[1]}.jpg" alt="" loading="lazy"><span>${s[2]}</span></a>`).join('');
+
+/* ---------- the 365 dots ---------- */
+const dots=$$('#grid i'),rng=$('#rng');
+function day(){const v=+rng.value;dots.forEach((d,i)=>d.classList.toggle('on',i<v));$('#dn').textContent=`${v} ${v===1?'day':'days'}. Drag it to be honest.`;ask=true}
+rng.oninput=day;day();
+
+/* ---------- sound: made in the browser, only after a press ---------- */
+let ac,nb;
+function audio(){if(ac){ac.resume();return}try{ac=new(window.AudioContext||window.webkitAudioContext)();nb=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}catch(e){ac=null}}
+function noise(t,len,g,type,f){const s=ac.createBufferSource(),b=ac.createBiquadFilter(),v=ac.createGain();s.buffer=nb;b.type=type;b.frequency.value=f;v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.0008,t+len);s.connect(b).connect(v).connect(ac.destination);s.start(t,Math.random());s.stop(t+len)}
+function tone(t,len,g,f,type,f2){const o=ac.createOscillator(),v=ac.createGain(),b=ac.createBiquadFilter();b.type='lowpass';b.frequency.value=1800;o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+len);v.gain.setValueAtTime(.0008,t);v.gain.linearRampToValueAtTime(g,t+.012);v.gain.exponentialRampToValueAtTime(.0008,t+len);o.connect(b).connect(v).connect(ac.destination);o.start(t);o.stop(t+len+.02)}
+const tap=h=>{if(!ac)return;const t=ac.currentTime;noise(t,.08,.12+.4*h,'bandpass',1900+Math.random()*500);tone(t,.07,.1+.2*h,190,'triangle',120)};
+const bang=()=>{if(!ac)return;const t=ac.currentTime;noise(t,1.9,.5,'highpass',4800);noise(t,.5,.4,'bandpass',900);tone(t,.45,.7,110,'sine',42);[262,330,392].forEach(f=>tone(t+.05,.16,.09,f,'sawtooth'));[349,440,523,698].forEach(f=>tone(t+.24,1.3,.08,f,'sawtooth'))};
+
+/* ---------- the drum ---------- */
+let held=false,pow=0,side=0,nextHit=0,done=false,last=0;
+const hit=$('#hit'),sL=$('#sL'),sR=$('#sR');
+const down=e=>{if(done)return;audio();held=true;kick()},up=()=>{if(!held)return;held=false;if(!done)$('#hmsg').textContent=pow<.25?'Keep it held down':'So close. Hold it longer'};
+hit.onpointerdown=down;addEventListener('pointerup',up);addEventListener('pointercancel',up);hit.oncontextmenu=e=>e.preventDefault();
+hit.onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();down()}};hit.onkeyup=up;hit.onblur=up;
+let drumming=false;
+function kick(){if(!drumming){drumming=true;last=performance.now();requestAnimationFrame(roll)}}
+function roll(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  pow=cl(pow+(held?dt/2.7:-dt/1.1));
+  if(held&&now>nextHit){side^=1;tap(pow);nextHit=now+mix(92,38,pow);navigator.vibrate&&navigator.vibrate(8)}
+  const a=held?mix(13,8,pow):0;
+  sL.style.transform=`rotate(${side?0:-a}deg)`;sR.style.transform=`rotate(${side?a:0}deg)`;sL.style.transformOrigin='28px -6px';sR.style.transformOrigin='372px -6px';
+  const j=held&&!calm?pow*7:0;hit.style.transform=`translate(calc(-50% + ${(Math.random()-.5)*j}px),calc(-50% + ${(Math.random()-.5)*j}px)) scale(${1+pow*.1})`;
+  $('#spot').style.opacity=1-pow*.35;$('#spot').style.transform=`scale(${1-pow*.35})`;$('#hold').style.setProperty('--v',pow);
+  if(held)$('#hmsg').textContent=pow<.4?'Keep going':pow<.75?'Louder':'Nearly there';
+  if(pow>=1){done=true;held=false;bang();crash()}
+  if(!done&&(held||pow>0))requestAnimationFrame(roll);else{drumming=false;if(done){pow=0;hit.style.transform='translate(-50%,-50%)';$('#hold').style.setProperty('--v',0);$('#spot').style.cssText='';$('#hmsg').textContent='Press and hold the drum (sound on)'}}
+}
+function crash(){root.classList.add('crash');navigator.vibrate&&navigator.vibrate([40,30,120]);flash(.9);burst(innerWidth/2,innerHeight*.56,170)}
+function flash(o){if(calm)return;$('#flash').animate([{opacity:o},{opacity:0}],{duration:650,easing:'ease-out'})}
+
+/* ---------- confetti ---------- */
+const cv=$('#conf'),cx=cv.getContext('2d');let bits=[];
+function burst(x,y,n){if(calm)return;const C=['#d9a943','#f0d48a','#f7f1e6','#2b7a5c','#c8443b'];const go=!bits.length;for(let i=0;i<n;i++){const a=-Math.PI/2+(Math.random()-.5)*2.5,v=7+Math.random()*17;bits.push({x,y,vx:Math.cos(a)*v*(innerWidth<700?.6:1),vy:Math.sin(a)*v,w:5+Math.random()*7,h:8+Math.random()*9,r:Math.random()*6,s:(Math.random()-.5)*.35,c:C[i%5]})}if(go)requestAnimationFrame(rain)}
+function rain(){cx.clearRect(0,0,cv.width,cv.height);const k=cv.width/innerWidth;bits=bits.filter(b=>b.y<innerHeight+30);for(const b of bits){b.vy+=.34;b.vx*=.985;b.vy*=.985;b.x+=b.vx;b.y+=b.vy;b.r+=b.s;cx.setTransform(k,0,0,k,b.x*k,b.y*k);cx.rotate(b.r);cx.scale(1,Math.cos(b.r*2.3));cx.fillStyle=b.c;cx.fillRect(-b.w/2,-b.h/2,b.w,b.h)}cx.setTransform(1,0,0,1,0,0);if(bits.length)requestAnimationFrame(rain)}
+
+/* ---------- SCENES ---------- */
+let W=innerWidth,H=innerHeight,wide=W>=900,lit=false;
+const at=(e,x,y,s=1,r='',o=1)=>{e.style.transform=`translate(-50%,-50%) translate(${x}px,${y}px) ${r} scale(${s})`;e.style.opacity=o;e.style.visibility=o>.01?'visible':'hidden'};
+const figs=$$('#tun figure'),gs=$$('.guess'),L=[0,1,2,3,4,5].map(i=>$('#l'+i));
+const AT=6.6; // screens of scroll in #attempts
+const SC={
+ memory(p){
+  gs.forEach((g,i)=>{const a=.15+i*.026,q=seg(p,a,a+.2);g.style.opacity=Math.sin(Math.PI*q)*.85;g.style.filter=`blur(${seg(q,.6,1)*7}px)`;g.style.transform=`translate(${cl(G[i][1]*W,16+g.offsetWidth/2,W-16-g.offsetWidth/2)}px,${G[i][2]*H+q*34}px) translate(-50%,-50%)`});
+  const q=seg(p,.55,.86),n=figs.length;
+  figs.forEach((f,i)=>{const z=-1500+q*5600-(i*260),a=i*2.4,rx=W*(wide?.36:.3),ry=H*.31,o=seg(z,-2600,-1500)*(1-seg(z,480,690))*seg(q,0,.07)*(1-seg(q,.95,1)),k=900/Math.max(60,900-z);f.style.opacity=o;f.style.visibility=o>.01?'visible':'hidden';f.style.zIndex=Math.round(z+6000);f.style.transform=`translate(${Math.cos(a)*rx*k}px,${Math.sin(a)*ry*k}px) scale(${k}) rotate(${Math.sin(i*5)*7}deg)`});
+ },
+ days(p){
+  const g=$('#grid'),i=Math.min(364,+rng.value),d=dots[i],r=d.getBoundingClientRect(),s=$('#days .st').getBoundingClientRect(),q=seg(p,.5,.6),b=ez(seg(p,.68,.82)),e=$('#extra');
+  const x=mix(r.left+r.width/2,W/2,b),y=mix(r.top-s.top+r.height/2,H/2,b),full=Math.hypot(W,H)/90;
+  e.style.transform=`translate(${x}px,${y}px) scale(${mix(out(q)*(r.width/100)*2.1,full,b)})`;g.style.opacity=1-b;
+ },
+ attempts(p){
+  const t=p*AT,s=$('#attempts .st'),so=1-seg(t,6.3,6.58);s.style.opacity=so;s.style.visibility=so>.01?'visible':'hidden';
+  $('#dim').style.opacity=S.path==='yes'?1-seg(t,.42,.64):0;
+  const c=$('#card'),a=ez(seg(t,1.72,2.12)),cin=out(seg(t,1.2,1.46)),cout=seg(t,2.96,3.2),ch=c.offsetHeight;
+  at(c,0,mix(H*.7,a*ch*.47,cin),1,`rotate(${cout*-12}deg)`,cin*(1-cout));
+  const fl=a*166;[$('.cov'),$('.bak')].forEach((e,i)=>{e.style.transform=`perspective(1300px) rotateX(${fl}deg)`;e.style.visibility=cin*(1-cout)>.01&&(fl<90)===!i?'visible':'hidden'});
+  const f=$('#a4'),fi=out(seg(t,3.1,3.36)),u1=ez(seg(t,3.46,3.8)),u2=ez(seg(t,3.8,4.12)),fo=seg(t,4.66,4.9);
+  at(f,0,mix(H*.7,10,fi),1,`rotate(${mix(5,-2,u2)+fo*12}deg)`,fi*(1-fo));
+  $('#p1').style.transform=`perspective(1300px) rotateX(${-180*(1-u1)}deg)`;$('#p3').style.transform=`perspective(1300px) rotateX(${180*(1-u2)}deg)`;$('#p1').classList.toggle('bk',u1<.5);$('#p3').classList.toggle('bk',u2<.5);
+  const w=$('#word'),wi=out(seg(t,4.78,5.1));
+  at(w,0,mix(H*.7,0,wi),1,`rotate(${mix(26,-4,wi)}deg)`,wi);
+  const bub=(id,a,b,dx,dy)=>{const e=$(id),q=out(seg(t,a,a+.1))*(1-seg(t,b-.1,b));e.style.opacity=q;e.style.transform=`translate(${dx}px,${H*.54+dy}px) translate(-50%,-100%) scale(${mix(.6,1,q)})`};
+  const ah=$('#p2').offsetHeight*1.5;bub('#b1',2.24,2.98,wide?300:56,-ch*.2);bub('#b2',4.08,4.7,wide?320:60,wide?-ah*.5:-ah+24);bub('#b3',5.36,9,wide?300:40,-w.offsetHeight/2-14);
+  const tm=t<3.15?Math.round(4*seg(t,1.72,2.3)):t<4.76?Math.round(7*seg(t,3.46,4.2)):Math.round(9*seg(t,5.1,5.7));
+  $('#tm').textContent=tm+(tm===1?' second':' seconds');$('#watch').style.opacity=seg(t,1.3,1.5)*(1-seg(t,6.2,6.36));
+ },
+ drum(p){const s=$('#drum .st'),o=1-seg(p,.8,.96);s.style.opacity=o;s.style.visibility=o>.01?'visible':'hidden'},
+ take2(p){
+  const v=(e,a,b,s=.018)=>{const o=seg(p,a,a+s)*(1-seg(p,b-s,b));e.style.opacity=o;e.style.visibility=o>.01?'visible':'hidden'};
+  v(L[0],-1,.215);v(L[1],.2,.285);v(L[2],.27,.37);v(L[3],.355,.455);v(L[4],.44,.59);v(L[5],.575,2);
+  [1,2,3].forEach(i=>L[i].firstElementChild.style.transform=`scale(${1.04+seg(p,.085*i+.1,.085*i+.21)*.14})`);
+  $('#ans').textContent='Chips'.slice(0,Math.round(seg(p,.5,.55)*5));
+  const op=ez(seg(p,.66,.7));$('#flap').style.transform=`scaleY(${1-2*op})`;
+  const ph=$('#ph'),pi=out(seg(p,.095,.15)),go=ez(seg(p,.72,.8));
+  ph.style.transform=`translate(-50%,-50%) translateY(${mix(H*.4,0,pi)+go*H*1.1}px) perspective(1200px) rotateY(${wide?mix(-16,-5,seg(p,.05,.5)):0}deg)`;
+  const r=ph.getBoundingClientRect(),st=$('#take2 .st').getBoundingClientRect(),q=seg(p,.69,.82),e=ez(q),t=$('#tkt');
+  const px=wide?W*.16:0,py=H*(wide?.02:.06)-r.height*.04;
+  t.style.opacity=seg(p,.685,.7);t.style.visibility=p>.685?'visible':'hidden';
+  t.style.transform=`translate(-50%,-50%) translate(${px*(1-e)}px,${mix(py-seg(p,.69,.73)*r.height*.16,-H*.03,e)}px) rotate(${Math.sin(q*Math.PI)*-9}deg) scale(${mix(r.width*.62/t.offsetWidth,1,e)})`;
+  $('#scene').style.opacity=seg(p,.76,.84);$('#scene').style.transform=`scale(${1.18-seg(p,.76,1)*.16})`;$('#shade').style.opacity=seg(p,.76,.84);
+  if(p>.815&&p<1&&!lit){lit=true;flash(.5);burst(W/2,H*.5,200);if(ac&&done)bang()}
+  if(p<.6)lit=false;
+ }
+};
+const secs=Object.keys(SC).map(k=>({k,e:$('#'+k),b:$$(`#${k} .bt[data-r]`).map(e=>({e,r:e.dataset.r.split(',').map(v=>+v/(k==='attempts'?AT:1))})),p:-1}));
+function layout(){W=innerWidth;H=innerHeight;wide=W>=900;const r=Math.min(2,devicePixelRatio||1);cv.width=W*r;cv.height=H*r;$('#grid').style.setProperty('--cols',W<700?(H<700?23:19):31);secs.forEach(s=>{s.top=s.e.offsetTop;s.h=s.e.offsetHeight;s.p=-1});ask=true}
+let y=scrollY;
+const prog=s=>{const p=(y-s.top)/(s.h-H),k=.72/AT;return s.k==='attempts'&&S.path==='no'?k+(1-k)*p:p}; // NO joins #attempts after the opener
+function frame(){
+  const ty=scrollY;y+=(ty-y)*(calm?1:.16);if(Math.abs(ty-y)<.4||Math.abs(ty-y)>H*2)y=ty;
+  if((ask||frame.y!==y)&&!root.classList.contains('locked')){
+    frame.y=y;ask=false;
+    $('#rib').style.transform=`scaleX(${cl(y/(root.scrollHeight-H))})`;
+    for(const s of secs){if(!s.h)continue;if(y<s.top-H*1.2||y>s.top+s.h+H*.2)continue;
+      const p=cl(prog(s),s.k==='attempts'&&S.path==='no'?.72/AT:0);SC[s.k](p);
+      for(const {e,r:[a,b]} of s.b){const i=seg(p,a,a+.022),o=1-seg(p,b-.022,b);e.style.opacity=i*o;e.style.visibility=i*o>.01?'visible':'hidden';e.style.transform=`translateY(${(1-i)*26-(/ (top|cp)/.test(e.className)?0:(1-o)*26)}px)`}}
+    const A=secs.find(s=>s.k==='attempts'),o=$('#offer'),ot=o.offsetTop,at6=prog(A)*AT;
+    $('#nav').classList.toggle('dark',(at6>.58&&at6<6.45)||(S.path==='no'&&y>secs[1].top+(secs[1].h-H)*.78&&y<secs[1].top+secs[1].h-30)||(y+30>ot&&y+30<ot+o.offsetHeight));
+    const no=S.path==='no',me=secs[0].top+secs[0].h,de=secs[1].top+secs[1].h;$('#nav').classList.toggle('hush',no&&((y>me-H*.8&&y<me-20)||(y>de-H*.8&&y<A.top-20))||y>ot-H*.35);
+    $('#skip').style.visibility=y>ot-H?'hidden':'';$('#nav').style.visibility=y>ot+30?'hidden':'';
   }
+  requestAnimationFrame(frame);
+}
+addEventListener('resize',()=>{if(innerWidth!==W||Math.abs(innerHeight-H)>140)layout()});
 
-  /* ---- per-print states ---- */
-  function closed(i,neat){var m=neat?.25:1;return {x:JX[i]*m,y:JY[i]*m,z:(N-1-i)*3-12,r:JR[i]*m}}
-  function intro(i,t){
-    var c=closed(i,false);
-    if(i===N-1) return c;
-    var zf=40+(N-2-i)*FLOAT_GAP+Math.sin(t*1.7+i*.9)*5;
-    var t0=1.15+(N-2-i)*.25, p=seg(t,t0,t0+.42);
-    var z=lerp(zf,c.z,p*p);
-    var dt=t-(t0+.42); if(dt>0) z+=7*Math.max(0,Math.sin(dt*15))*Math.exp(-dt*9);   // little bounce on landing
-    return {x:lerp(c.x*.4,c.x,p),y:lerp(c.y*.4,c.y,p),z:z,r:lerp(c.r*.5,c.r,p)};
-  }
-  function fan(i){var d=i-4,sp=mob?30:66;return {x:-d*sp,y:d*d*4,z:(N-1-i)*3-12,r:-d*5}}
-  function exploded(i){return {x:0,y:0,z:(N-1-i)*EX_GAP-4*EX_GAP,r:0}}
-  function mix(a,b,t){return {x:lerp(a.x,b.x,t),y:lerp(a.y,b.y,t),z:lerp(a.z,b.z,t),r:lerp(a.r,b.r,t)}}
-  function layer(i,s,t){
-    var a=intro(i,t);
-    if(s<.22) return mix(a,fan(i),eio(seg(s,0,.22)));
-    if(s<.27) return fan(i);
-    if(s<.41){var lag=(N-1-i)*.004;return mix(fan(i),exploded(i),eio(seg(s,.27+lag,.41-.004*i)))}
-    if(s<.55) return exploded(i);
-    if(s<.645) return mix(exploded(i),closed(i,true),eio(seg(s,.55,.645)));
-    return closed(i,true);
-  }
-  // whole-stack framing: centre, size, tilt and turn
-  function gmix(a,b,t){return a.map(function(v,k){return lerp(v,b[k],t)})}
-  function framing(s){
-    var S1=A.s1.concat([60,-14]), F=A.fan.concat([46,0]), E=A.ex.concat([62,-10]), C=A.cl.concat([58,-12]), L=A.land.concat([0,0]);
-    if(s<.22) return gmix(S1,F,eio(seg(s,0,.22)));
-    if(s<.27) return F;
-    if(s<.41) return gmix(F,E,eio(seg(s,.27,.41)));
-    if(s<.55) return E;
-    if(s<.645) return gmix(E,C,eio(seg(s,.55,.645)));
-    if(s<.75) return C;
-    return gmix(C,L,eio(seg(s,.75,.85)));
-  }
+/* ---------- "Keep scrolling", after 3 still seconds. Never where a tap is wanted, nor after the reveal ---------- */
+let still=0;const keep=$('#keep'),moved=()=>{still=performance.now();keep.classList.remove('on')};
+['scroll','pointerdown','input','keydown'].forEach(n=>addEventListener(n,moved,{passive:true}));
+setInterval(()=>{
+  if(root.classList.contains('locked')||performance.now()-still<3000)return;
+  const s=secs.filter(s=>s.h&&y>=s.top).pop(),p=s?prog(s):0;
+  const ok=s&&(s.k==='memory'?p>.07:s.k==='days'?p>.43&&p<1:s.k==='attempts'?p*AT>.56&&p<.97:s.k==='take2'?p<.8:false);
+  keep.classList.toggle('on',!!ok);
+},400);
 
-  function show(el,o){el.style.opacity=o;el.style.visibility=o<=0.001?'hidden':'visible'}
+/* ---------- padlock ---------- */
+const dig=[0,0,0,0];
+$('#whl').innerHTML=dig.map((_,i)=>`<div class="wh"><button type="button" data-i="${i}" data-d="1" aria-label="Digit ${i+1} up">&#9650;</button><output>0</output><button type="button" data-i="${i}" data-d="9" aria-label="Digit ${i+1} down">&#9660;</button></div>`).join('');
+$('#whl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;dig[i]=(dig[i]+ +b.dataset.d)%10;$$('#whl output')[i].textContent=dig[i];
+  const ok=dig.join('')==='2512',was=$('#lock').classList.contains('ok');$('#lock').classList.toggle('ok',ok);
+  $('#lmsg').textContent=ok?`Open. ${S.n?S.n+"'s":'Theirs'} would be your first date, or the old house number.`:dig[0]===2&&dig[1]===5?'Day\'s right. Now the month.':"Four digits. You've got this.";
+  if(ok&&!was){const r=$('#lock').getBoundingClientRect();burst(r.left+r.width/2,r.top+60,110);if(ac)bang()}};
 
-  var sTarget=0,sNow=0,tStart=performance.now(),last=tStart,frameSrcSet=false;
-  function readScroll(){
-    var y=window.scrollY-story.offsetTop;
-    sTarget=clamp(y/storyLen);
-    nav.classList.toggle('solid', window.scrollY>story.offsetTop+storyLen+H*.5-70);
-  }
-
-  function render(now){
-    var dt=Math.min(.05,(now-last)/1000); last=now;
-    sNow=reduce?sTarget:sNow+(sTarget-sNow)*Math.min(1,dt*8);
-    if(Math.abs(sTarget-sNow)<1e-4) sNow=sTarget;
-    var s=sNow, t=reduce?99:(now-tStart)/1000;
-
-    // the stack
-    var f=framing(s);
-    scene.style.transform='translate('+f[0]+'px,'+f[1]+'px) scale('+(sc*f[2])+')';
-    stack.style.transform='rotateX('+f[3]+'deg) rotateZ('+f[4]+'deg)';
-    var fadeIn=reduce?1:clamp(t/.5);
-    for(var i=0;i<N;i++){
-      var L=layer(i,s,t);
-      prs[i].style.transform='translate3d('+L.x+'px,'+L.y+'px,'+L.z+'px) rotateZ('+L.r+'deg)';
-      prs[i].style.opacity=fadeIn;
-    }
-    scene.style.opacity=1-ss(seg(s,.835,.875));
-    scene.style.visibility=s>.875?'hidden':'visible';
-    $('.shadow').style.opacity=.9*(1-seg(s,.75,.8));
-
-    // the ribbon: drops from the top edge, lands on the stack, wraps it, bow
-    var pa=seg(s,.615,.665), pb=seg(s,.665,.705);
-    if(pa>0&&pb<1){
-      var m=mk.getBoundingClientRect(), bot=lerp(0,m.top,pa*pa), top=lerp(0,m.top,eio(pb)), w=26*sc*A.cl[2];
-      pour.style.cssText='visibility:visible;left:'+(m.left-w/2)+'px;top:'+top+'px;width:'+w+'px;height:'+Math.max(0,bot-top)+'px';
-    } else pour.style.visibility='hidden';
-    var wrap=eo(seg(s,.665,.715));
-    ribV.style.transform='scaleY('+wrap+')'; ribH.style.transform='scaleX('+eo(seg(s,.685,.73))+')';
-    var b=seg(s,.70,.745); bow.style.transform='scale('+(b>0?backOut(b):0)+')';
-
-    // the phone, then the live sample inside it
-    show(phone,ss(seg(s,.765,.845)));
-    frame.style.opacity=ss(seg(s,.83,.87));
-    phone.style.pointerEvents=s>.86?'auto':'none';
-    if(!frameSrcSet&&s>.45){frame.src='sample-dad/';frameSrcSet=true}
-
-    // section 1 copy
-    var o1=1-ss(seg(s,.02,.085)), dy=-seg(s,0,.1)*60*u;
-    show(u1,o1); s1a.style.transform=s1b.style.transform='translateY('+dy+'px)';
-    // section 2 title and labels
-    var in2=ss(seg(s,.06,.12)), out2=1-ss(seg(s,.60,.72));
-    show(s2t,in2*out2);
-    s2t.style.transform='translateY('+((1-eo(seg(s,.06,.13)))*26*u - eio(seg(s,.60,.72))*.28*H)+'px)';
-    var labOn=s>.35&&s<.59;
-    show(u2,(in2*out2>0||labOn)?1:0);
-    if(labOn){
-      var rects=labs.map(function(l){return prs[+l.dataset.layer].getBoundingClientRect()});
-      var right=Math.max.apply(null,rects.map(function(r){return r.right}));
-      var endX=mob?right+16:Math.max(D(960,0)[0],right+40*u);
-      labs.forEach(function(l,j){
-        var r=rects[j], p=seg(s,.36+.012*j,.40+.012*j), o=ss(p)*(1-ss(seg(s,.555,.585)));
-        var x0=r.right+8*u, len=Math.max(10,endX-x0);
-        l.style.transform='translate('+x0+'px,'+(r.top+r.height/2)+'px)';
-        var line=l.firstElementChild; line.style.width=len+'px';
-        line.style.transform='scaleX('+(.2+.8*eo(p))+')';
-        line.style.marginRight=(-(1-(.2+.8*eo(p)))*len)+'px';
-        show(l,o);
-      });
-    } else labs.forEach(function(l){show(l,0)});
-    // section 3
-    var o3=ss(seg(s,.80,.88));
-    show(u3,o3); s3t.style.transform='translateY('+((1-eo(seg(s,.80,.88)))*30*u)+'px)';
-    // dashes
-    var d=s<.08?0:s<.78?1:2;
-    for(var k=0;k<3;k++) dashes[k].classList.toggle('on',k===d);
-    show(dash,1-ss(seg(s,.93,.99)));
-
-    requestAnimationFrame(render);
-  }
-
-  // load: fonts first, then the copy rises in, then the prints start dropping
-  layout(); readScroll(); sNow=sTarget;
-  addEventListener('resize',function(){layout();readScroll()});
-  addEventListener('scroll',readScroll,{passive:true});
-  var reveals=[].slice.call(document.querySelectorAll('.reveal'));
-  if(!reduce){
-    reveals.forEach(function(el){el.style.opacity=0});
-    (document.fonts?document.fonts.ready:Promise.resolve()).then(function(){
-      layout(); tStart=performance.now();
-      reveals.forEach(function(el,i){
-        el.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],
-          {duration:1000,delay:150+80*i,easing:'cubic-bezier(.2,.7,.2,1)',fill:'forwards'});
-      });
-      setTimeout(function(){reveals.forEach(function(el){el.style.opacity=1})},2600);
-    });
-  }
-  requestAnimationFrame(render);
-
-  // nav "Samples" jumps to the end of the story, where the phone is
-  document.querySelectorAll('[data-go]').forEach(function(a){
-    a.addEventListener('click',function(e){
-      e.preventDefault();
-      window.scrollTo({top:story.offsetTop+storyLen*(+a.dataset.go),behavior:reduce?'auto':'smooth'});
-    });
-  });
-  $('#top-link').addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
-
-  // sample switcher
-  document.querySelectorAll('#s3t .switch button').forEach(function(b){
-    b.addEventListener('click',function(){
-      document.querySelectorAll('#s3t .switch button').forEach(function(x){x.setAttribute('aria-selected',x===b)});
-      frame.src=b.dataset.src; frameSrcSet=true; $('#sampleFull').href=b.dataset.src;
-    });
-  });
-
-  // phones: the pay bar shows once the story is under way, and hides over the price box
-  var bar=$('#paybar'),price=$('#order'),priceOn=false;
-  var setBar=function(){bar.classList.toggle('show',sTarget>.1&&!priceOn)};
-  new IntersectionObserver(function(e){priceOn=e[0].isIntersecting;setBar()}).observe(price);
-  addEventListener('scroll',setBar,{passive:true});
-})();
-</script>
-<script>
-/* Christmas-morning countdown. Add ?now=2026-12-24T09:00:00Z to the address to see another moment. */
-(function(){
-  var els=[].slice.call(document.querySelectorAll('.left[data-by]')), root=document.documentElement, state='';
-  var ST=Date.parse('2026-12-24T00:00:00Z'), EX=Date.parse('2026-12-25T00:00:00Z');
-  var q=Date.parse(new URLSearchParams(location.search).get('now')||''), off=isNaN(q)?0:q-Date.now();
-  function two(n){return (n<10?'0':'')+n}
-  function left(ms){
-    var s=Math.max(0,Math.floor(ms/1000)), d=Math.floor(s/86400);
-    return (d?d+'d ':'')+two(Math.floor(s/3600)%24)+':'+two(Math.floor(s/60)%60)+':'+two(s%60);
-  }
-  function tick(){
-    var now=Date.now()+off, st=now<ST?'':now<EX?'xmas-late':'xmas-over';
-    els.forEach(function(e){e.textContent=left(Date.parse(e.dataset.by)-now)});
-    if(st!==state){ if(state) root.classList.remove(state); if(st) root.classList.add(st); state=st; dispatchEvent(new Event('resize')); }
-    if(st!=='xmas-over') setTimeout(tick,1000-now%1000);
-  }
-  tick();
-})();
+/* keep answers if the page is republished while open */
+const hot=window.claude&&window.claude.hot;hot&&hot.snapshot&&hot.snapshot(()=>({...S,on:!root.classList.contains('locked')}));
+fill();layout();
+hot&&hot.ready&&hot.ready(d=>{if(d&&d.on){const{on,...r}=d;Object.assign(S,r);begin()}});
+document.fonts&&document.fonts.ready.then(layout);
+requestAnimationFrame(frame);
+}
 </script>
 </body>
 </html>
