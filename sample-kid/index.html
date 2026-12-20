@@ -634,6 +634,25 @@ if (sampleTag) {
   addEventListener('resize', fit);
 })();
 
+/* ---------- "Keep scrolling" after 3 still seconds (keep this in orders) ----------
+   Inline on purpose: sealed orders only carry this file and img/*.jpg.
+   Stays away from the intro (it has its own cue) and from the ticket onwards (scratch card, lock, note). */
+(() => {
+  const rev = document.getElementById('reveal'); if (!rev) return;
+  const el = document.createElement('div');
+  el.id = 'keepGoing'; el.setAttribute('aria-hidden', 'true'); el.innerHTML = 'Keep scrolling &darr;';
+  el.style.cssText = 'position:fixed;left:50%;bottom:max(8px, env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;' +
+    'padding:7px 14px;border-radius:99px;background:rgba(10,12,20,.82);color:#f7f1e6;font:600 14px/1.2 Archivo,system-ui,sans-serif;' +
+    'white-space:nowrap;opacity:0;transition:opacity .3s;pointer-events:none';
+  document.body.appendChild(el);
+  let still = performance.now();
+  const moved = () => { still = performance.now(); el.style.opacity = 0; };
+  ['scroll', 'pointerdown', 'keydown'].forEach(n => addEventListener(n, moved, {passive: true}));
+  setInterval(() => {
+    if (performance.now() - still > 3000 && scrollY > innerHeight * .5 && prog(rev) < .78) el.style.opacity = 1;
+  }, 400);
+})();
+
 requestAnimationFrame(tick);
 </script>
 </body>

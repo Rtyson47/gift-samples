@@ -47,9 +47,11 @@ html[data-path=yes] .no,html[data-path=no] .yes,html:not([data-path]) .no{displa
 #nav a{color:inherit;text-decoration:none}
 .wm{font:700 27px/1 var(--serif);font-variation-settings:'opsz' 144;letter-spacing:-.015em;white-space:nowrap}
 .wm i{display:inline-block;font-style:normal;transform:rotate(20deg);transform-origin:50% 74%}
-#nav .wm{opacity:0;transition:opacity .6s}
-#nav.named .wm{opacity:1}
+#nav{transition:color .4s,opacity .25s}#nav.hush{opacity:0}#nav.hush>*{pointer-events:none}
 #nav .skip{font-size:15px;font-weight:600;padding:10px 0;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+
+#keep{position:fixed;left:50%;bottom:max(8px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:29;padding:7px 14px;border-radius:99px;background:rgba(13,18,34,.88);color:var(--cream);font-size:14px;font-weight:600;line-height:1.2;white-space:nowrap;opacity:0;transition:opacity .3s;pointer-events:none}
+#keep.on{opacity:1}
 
 /* ========== the questions ========== */
 #gate{position:fixed;inset:0;z-index:30;overflow:hidden auto;background:radial-gradient(ellipse 60% 46% at 50% 88%,#33406f 0,#1b2344 48%,var(--deep) 100%);transition:opacity .8s,visibility .8s}
@@ -60,7 +62,7 @@ html[data-path=yes] .no,html[data-path=no] .yes,html:not([data-path]) .no{displa
 .step[hidden]{display:none}
 .step.out{opacity:0;transform:translateY(-16px)}
 .step p.sub{margin:16px auto 0;max-width:30em;color:var(--mut)}
-#box{grid-area:2/1;width:min(380px,72vw,46svh);height:auto;overflow:visible;margin-top:8px;pointer-events:none}
+#box{grid-area:2/1;width:min(380px,66vw,38svh);height:auto;overflow:visible;margin-top:8px;pointer-events:none}
 #lid{transform-origin:20% 100%;transform-box:fill-box;transition:transform .8s cubic-bezier(.3,1.5,.5,1)}
 #box.open #lid{transform:translate(-34px,-58px) rotate(-24deg)}
 #glow,#moth{opacity:0;transition:opacity .5s .2s}
@@ -131,7 +133,9 @@ html[data-path=yes] .no,html[data-path=no] .yes,html:not([data-path]) .no{displa
 .pk[aria-pressed=true]{outline:4px solid var(--gold);outline-offset:4px}
 
 /* attempts: flat light, beige carpet */
-#attempts{height:900vh}
+#attempts{height:760vh;z-index:3}
+html[data-path=no] #attempts{height:688vh}
+#attempts .open{z-index:6;color:var(--cream)}
 #attempts .st{color:#2b2721}
 #wall{position:absolute;inset:0;background:linear-gradient(180deg,#d9d0c0 0 66%,#b9ab94 66% 66.6%,#c5b8a2 66.6%)}
 #dim{position:absolute;inset:0;background:var(--deep);z-index:5;pointer-events:none}
@@ -156,11 +160,11 @@ html[data-path=yes] .no,html[data-path=no] .yes,html:not([data-path]) .no{displa
 .word svg{position:absolute;right:5%;bottom:7%;width:18%}
 .bub{position:absolute;left:50%;top:0;background:#fff;color:#2b2721;border-radius:20px;padding:11px 20px;font:600 19px/1.2 var(--sans);opacity:0;white-space:nowrap;box-shadow:0 6px 16px rgba(60,48,30,.2)}
 .bub::after{content:"";position:absolute;left:30px;bottom:-11px;border:12px solid transparent;border-top-color:#fff;border-bottom:0;border-left-width:2px}
-#watch{position:absolute;left:0;right:0;bottom:clamp(20px,5svh,48px);text-align:center;font-weight:600;font-size:16px}
+#watch{position:absolute;left:0;right:0;bottom:max(46px,5.5svh);text-align:center;font-weight:600;font-size:16px}
 #watch b{display:block;font:700 clamp(40px,7vw,64px)/1 var(--serif);font-variant-numeric:tabular-nums}
 
 /* the drum */
-#drum{height:230vh}
+#drum{height:230vh;margin-top:-100vh;z-index:2}
 #drum .st{background:var(--deep)}
 #spot{position:absolute;inset:0;background:radial-gradient(ellipse 46% 40% at 50% 62%,#3d4a80 0,#1b2344 50%,transparent 100%)}
 #drum .top{top:clamp(64px,11svh,116px);opacity:1}
@@ -169,6 +173,7 @@ html[data-path=yes] .no,html[data-path=no] .yes,html:not([data-path]) .no{displa
 #hold{position:absolute;left:0;right:0;bottom:clamp(28px,7svh,70px);text-align:center;font-weight:700;font-size:18px}
 #hold i{display:block;width:min(260px,60vw);height:8px;margin:12px auto 0;border-radius:9px;background:#2b3458;overflow:hidden}
 #hold i::after{content:"";display:block;height:100%;width:100%;background:var(--gold);transform-origin:0 0;transform:scaleX(var(--v,0))}
+#hold small{display:block;margin-top:10px;font-weight:500;font-size:15px;color:var(--mut)}
 #tada{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;padding:0 20px;opacity:0;visibility:hidden;transform:scale(.6);transition:opacity .25s,transform .7s cubic-bezier(.2,1.7,.4,1)}
 #tada .wm{font-size:clamp(66px,15vw,190px);color:var(--gold)}
 #tada p{margin-top:18px}
@@ -180,7 +185,8 @@ html[data-path=yes] .no,html[data-path=no] .yes,html:not([data-path]) .no{displa
 #conf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:44}
 
 /* take two */
-#take2{height:900vh}
+#take2{height:900vh;margin-top:-100vh;z-index:1}
+.crash .nd,html:not(.crash) .yd{display:none}
 #take2 .st{background:var(--deep)}
 #scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
 #shade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(13,18,34,.25),rgba(13,18,34,.82));opacity:0}
@@ -204,6 +210,7 @@ html[data-path=yes] .no,html[data-path=no] .yes,html:not([data-path]) .no{displa
 #tkt .m{font:800 calc(var(--fs,20)*1cqw)/.95 var(--serif);white-space:nowrap}
 #tkt .s{font-weight:600;font-size:max(13px,3cqw)}
 #take2 .cp{top:clamp(58px,9svh,96px)}
+#take2 .cp .wm{color:var(--gold);font-size:34px;margin-bottom:8px}
 #take2 .end{bottom:clamp(30px,8svh,84px)}
 
 /* offer */
@@ -222,6 +229,9 @@ html[data-path=yes] .no,html[data-path=no] .yes,html:not([data-path]) .no{displa
 #price>div{padding:34px 30px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 #price>div+div{border-left:1px solid #323a59}
 #price strong{font:700 62px/1 var(--serif);color:var(--gold)}
+.pr{display:flex;align-items:center;gap:16px}.pr strong{flex:none}.pr span{font-weight:600;line-height:1.35;color:var(--gold-l)}
+#faq{max-width:760px;margin-top:72px}#faq details{border-top:1px solid #d8cdb8}#faq details:last-child{border-bottom:1px solid #d8cdb8}#faq h2{margin-bottom:22px}
+#faq summary{padding:16px 0;min-height:44px;cursor:pointer;font:700 20px/1.25 var(--serif)}#faq p{padding:0 0 18px;color:#3a3f52}
 #price p{flex:1;color:var(--mut)}
 #price .btn{margin-top:14px;width:100%}
 
@@ -252,10 +262,12 @@ footer button{min-height:44px;text-decoration:underline;text-underline-offset:4p
   .smp{font-size:21px}
 }
 @media(max-width:820px) and (max-height:700px){
-  #attempts .mid{font-size:23px}#attempts .top{top:52px}#attempts .it{font-size:17px}#watch{bottom:12px}#watch b{font-size:32px}
+  #attempts .mid{font-size:23px}#attempts .top{top:62px}#attempts .it{font-size:17px}#watch{bottom:44px}#watch b{font-size:32px}
   .card{height:25svh;width:min(290px,76vw)}.card .in{padding:10px 16px}.card .in em{font-size:13px}.hand{font-size:27px;margin-top:6px}.a4{--h:14.5svh}.a4 .f{font-size:10.5px;padding:6px 16px}.bub{font-size:16px;padding:8px 15px}
 }
 @media(min-width:900px){
+  #keep{left:auto;right:28px;bottom:24px;transform:none}
+  #watch{bottom:24px}#watch b{font-size:clamp(34px,6svh,60px)}
   .card{width:min(420px,50svh);height:min(260px,30svh)}.card .in{padding:14px 24px}.card .in em{font-size:17px}.hand{font-size:min(50px,5.6svh);margin-top:8px}
   .a4{width:min(420px,56svh);--h:min(170px,18.5svh)}.a4 .f{font-size:14px;padding:12px 26px}.a4 b{font-size:19px}
   .word{width:min(600px,78svh);height:min(290px,38svh)}.word .wa{font-size:88px}.word .l{font-size:22px}
@@ -269,6 +281,7 @@ footer button{min-height:44px;text-decoration:underline;text-underline-offset:4p
 <body>
 <div id="rib" aria-hidden="true"></div>
 <nav id="nav"><a class="wm" href="#offer" aria-label="Drumroll">Drumr<i>o</i>ll</a><a class="skip" href="#offer" id="skip">Skip to the price</a></nav>
+<div id="keep" aria-hidden="true">Keep scrolling &darr;</div>
 <canvas id="conf" aria-hidden="true"></canvas><div id="flash" aria-hidden="true"></div>
 
 <main>
@@ -277,7 +290,7 @@ footer button{min-height:44px;text-decoration:underline;text-underline-offset:4p
   <div class="gwrap">
     <div class="step" id="q1">
       <h1 class="big">Have you got someone a present you can't wrap?</h1>
-      <p class="sub">A trip, tickets, a dinner, a day out. Something you'll do together.</p>
+      <p class="sub">A trip, tickets, a dinner, a day out. I turn your photos and stories into a web page they open like a card, and the last thing on it is the present.</p>
       <div class="tags"><button class="tag" id="yes" type="button">Yes</button><button class="tag n" id="no" type="button">No</button></div>
     </div>
     <div class="step" id="q2" hidden>
@@ -311,39 +324,41 @@ footer button{min-height:44px;text-decoration:underline;text-underline-offset:4p
 </section>
 
 <div id="tale" hidden>
-<section class="sc" id="memory"><div class="st">
+<section class="sc no" id="memory"><div class="st">
   <div id="guesses" aria-hidden="true"></div>
   <div id="tun" aria-hidden="true"></div>
-  <div class="bt c" data-r="-1,.1"><div><h2 class="big yes"><span data-v="opener"></span></h2><h2 class="big no">You should, and it's not too late.</h2><p class="it mut" style="margin-top:18px">Quick memory test first.</p></div></div>
+  <div class="bt c" data-r="-1,.085"><div><h2 class="big">You should, and it's not too late.</h2><p class="it mut" style="margin-top:18px">Quick memory test first.</p></div></div>
   <div class="cue bt" data-r="-1,.06">Scroll to continue<svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 2l9 9 9-9"/></svg></div>
-  <div class="bt c" data-r=".12,.27"><div><h2 class="big">What did you unwrap for Christmas in 2019?</h2></div></div>
-  <div class="bt c" data-r=".29,.41"><div><p class="it">Take your time.</p></div></div>
-  <div class="bt c" data-r=".44,.57"><div><h2 class="big">Now think of the best day you and <span data-v="n"></span> have ever had.</h2></div></div>
-  <div class="bt c" data-r=".82,1.2"><div><h2 class="big">That one came back quicker, didn't it?</h2><p class="it mut yes" style="margin-top:18px">So you've got <span data-v="n"></span> the right kind of present.</p><p class="it mut no" style="margin-top:18px">That's what to get <span data-v="n"></span>.</p></div></div>
+  <div class="bt c" data-r=".08,.28"><div><h2 class="big">What did you unwrap for Christmas in 2019?</h2></div></div>
+  <div class="bt c" data-r=".268,.43"><div><p class="it">Take your time.</p></div></div>
+  <div class="bt c" data-r=".418,.568"><div><h2 class="big">Now think of the best day <span data-t="you and {n}" data-no="the two of you"></span> have ever had.</h2></div></div>
+  <div class="bt c" data-r=".82,1.2"><div><h2 class="big">That one came back quicker, didn't it?</h2><p class="it mut" style="margin-top:18px">That's what to get <span data-t="{n}" data-no="them"></span>.</p></div></div>
 </div></section>
 
 <section class="sc no" id="days"><div class="st">
   <div id="grid" aria-hidden="true"></div><div id="extra" aria-hidden="true"></div>
-  <div class="bt top" data-r=".04,.42"><h2 class="mid">How many days did you spend with <span data-v="n"></span> this year?</h2></div>
-  <div class="bt bot" data-r=".04,.42"><label for="rng" style="font-weight:600"><span id="dn"></span></label><br><input id="rng" type="range" min="1" max="200" value="14"></div>
-  <div class="bt top" data-r=".47,.68"><h2 class="mid">Now give <span data-v="n"></span> one more.</h2></div>
+  <div class="bt top" data-r="-1,.42"><h2 class="mid">How many days did you spend with <span data-t="{n}" data-no="them"></span> this year?</h2></div>
+  <div class="bt bot" data-r="-1,.42"><label for="rng" style="font-weight:600"><span id="dn"></span></label><br><input id="rng" type="range" min="1" max="200" value="14"></div>
+  <div class="bt top" data-r=".47,.68"><h2 class="mid">Now give <span data-t="{n}" data-no="them"></span> one more.</h2></div>
   <div class="bt c" data-r=".8,1.2" style="color:var(--ink)"><div><h2 class="big">That's the present.</h2><p class="it" style="margin-top:14px">One whole day that's already in the diary.</p></div></div>
 </div></section>
 <section class="no" id="pick"><div class="w">
-  <h2 class="mid">Here are four. Pick one for <span data-v="n"></span>.</h2>
+  <h2 class="mid">Here are four. Pick one for <span data-t="{n}" data-no="them"></span>.</h2>
   <div class="picks" id="picks"></div>
 </div></section>
 
 <section class="sc" id="attempts"><div class="st">
   <div id="wall"></div>
-  <div class="bt c" data-r=".045,.12"><div><h2 class="big">Now picture Christmas morning.</h2><p class="it" style="margin-top:16px"><span data-v="subj"></span> won't fit under the tree. So you hand <span data-v="n"></span> an envelope.</p></div></div>
-  <div class="bt top" data-r=".15,.24"><h2 class="mid">A card. <span data-v="n"></span>'s being polite about it.</h2></div>
-  <div class="bt top" data-r=".26,.385"><h2 class="mid">And that was it. That was the reveal.</h2></div>
-  <div class="bt top" data-r=".43,.64"><h2 class="mid">So maybe you print <span data-v="prt"></span>.</h2><p class="it" style="margin-top:8px" data-v="quip"></p></div>
-  <div class="bt top" data-r=".69,.9"><h2 class="mid">Or you make a ticket in Word.</h2><p class="it" style="margin-top:8px">Best one yet, honestly. Full marks for trying.</p></div>
+  <div class="bt c open yes" data-r="-1,.56"><div><h2 class="big"><span data-v="opener"></span></h2></div></div>
+  <div class="cue bt open yes" data-r="-1,.5">Scroll to continue<svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 2l9 9 9-9"/></svg></div>
+  <div class="bt c" data-r=".56,1.32"><div><h2 class="big">Now picture Christmas morning.</h2><p class="it" style="margin-top:16px"><span data-v="subj"></span> won't fit under the tree. So you hand <span data-t="{n}" data-no="them"></span> an envelope.</p></div></div>
+  <div class="bt top" data-r="1.32,1.98"><h2 class="mid">A card. <span data-t="{n}'s" data-no="They're"></span> being polite about it.</h2></div>
+  <div class="bt top" data-r="2.06,2.98"><h2 class="mid">And that was it. That was the reveal.</h2></div>
+  <div class="bt top" data-r="3.16,4.7"><h2 class="mid">So maybe you print <span data-v="prt"></span>.</h2><p class="it" style="margin-top:8px" data-v="quip"></p></div>
+  <div class="bt top" data-r="4.84,6.36"><h2 class="mid">Or you make a ticket in Word.</h2><p class="it" style="margin-top:8px">Best one yet, honestly. Full marks for trying.</p></div>
 
   <div class="prop card" id="card">
-    <div class="in"><em>Wishing you a Merry Christmas and a Happy New Year</em><div class="hand"><small>To <span data-v="n"></span>,</small><span data-v="card"></span></div></div>
+    <div class="in"><em>Wishing you a Merry Christmas and a Happy New Year</em><div class="hand"><small>To <span data-t="{n}" data-no="you"></span>,</small><span data-v="card"></span></div></div>
     <div class="bak"></div>
     <div class="cov"><svg viewBox="0 0 330 230" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><rect width="330" height="230" fill="#a5332c"/><path d="M0 186Q90 160 180 184T330 174V230H0Z" fill="#f3efe6"/><path d="M62 70l32 44H78l28 38H18l28-38H30Z" fill="#2f6b4f"/><rect x="55" y="152" width="14" height="22" fill="#5b4030"/><path d="M62 54l4 10 11 1-8 7 2 11-9-6-9 6 2-11-8-7 11-1Z" fill="#e9c15d"/><g fill="#fff" opacity=".85"><circle cx="130" cy="40" r="3"/><circle cx="190" cy="150" r="3"/><circle cx="290" cy="40" r="3"/><circle cx="20" cy="40" r="3"/><circle cx="250" cy="156" r="3"/><circle cx="300" cy="130" r="3"/></g><text x="212" y="92" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="38" fill="#fff">Merry</text><text x="212" y="132" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="38" fill="#fff">Christmas</text></svg></div>
   </div>
@@ -372,17 +387,17 @@ footer button{min-height:44px;text-decoration:underline;text-underline-offset:4p
       <g id="sL"><path d="M28 -6L176 112" stroke="#b98a52" stroke-width="11" stroke-linecap="round"/><path d="M28 -9L174 108" stroke="#e6c08a" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="180" cy="115" rx="11" ry="8" transform="rotate(38 180 115)" fill="#d9b078"/></g>
       <g id="sR"><path d="M372 -6L224 112" stroke="#b98a52" stroke-width="11" stroke-linecap="round"/><path d="M372 -9L226 108" stroke="#e6c08a" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="220" cy="115" rx="11" ry="8" transform="rotate(-38 220 115)" fill="#d9b078"/></g>
     </svg></button>
-  <div id="hold"><span id="hmsg">Press and hold the drum (sound on)</span><i></i></div>
-  <div id="tada"><div class="wm">Drumr<i>o</i>ll</div><p class="it">That's what I make. Scroll, and we'll give <span data-v="n"></span> the same present again.</p></div>
+  <div id="hold"><span id="hmsg">Press and hold the drum (sound on)</span><i></i><small>or just keep scrolling</small></div>
+  <div id="tada"><div class="wm">Drumr<i>o</i>ll</div><p class="it">That's what I make. Scroll, and we'll give <span data-t="{n}" data-no="them"></span> the same present again.</p></div>
 </div></section>
 
 <section class="sc" id="take2"><div class="st">
   <img id="scene" alt=""><div id="shade"></div>
-  <div class="bt cp" data-r=".02,.125"><div><h2 class="mid">Take two. <span data-v="n"></span> gets a link, or a card with a code to scan.</h2></div></div>
+  <div class="bt cp" data-r="0,.13"><div><h2 class="mid yd">Take two. <span data-t="{n} gets" data-no="They get"></span> a link, or a card with a code to scan.</h2><div class="nd"><p class="wm">Drumr<i>o</i>ll</p><h2 class="mid">That's what I make. <span data-t="{n} gets" data-no="They get"></span> a link, or a card with a code to scan.</h2></div></div></div>
   <div class="bt cp" data-r=".145,.43"><div><h2 class="mid">Their name first. Then your photos, and the stories only you two know.</h2></div></div>
   <div class="bt cp" data-r=".45,.575"><div><h2 class="mid">A question nobody else could answer.</h2></div></div>
-  <div class="bt cp" data-r=".595,.735"><div><h2 class="mid">By now <span data-v="n"></span> thinks the photos are the present.</h2></div></div>
-  <div id="ph"><div id="scr"><div class="mid-c" id="l0"><div class="nm"><span data-v="n"></span>,</div><p>I've got you something.<br>It won't fit in a box.</p></div>
+  <div class="bt cp" data-r=".595,.735"><div><h2 class="mid">By now <span data-t="{n} thinks" data-no="they think"></span> the photos are the present.</h2></div></div>
+  <div id="ph"><div id="scr"><div class="mid-c" id="l0"><div class="nm"><span data-t="{n}" data-no="For you"></span>,</div><p>I've got you something.<br>It won't fit in a box.</p></div>
     <div class="ph" id="l1"><img alt=""><div class="cap"></div></div><div class="ph" id="l2"><img alt=""><div class="cap"></div></div><div class="ph" id="l3"><img alt=""><div class="cap"></div></div>
     <div class="mid-c" id="l4"><p>What did we eat on the beach in the rain?</p><div id="ans"></div></div>
     <div class="mid-c" id="l5"><div id="env"><svg viewBox="0 0 300 200"><rect width="300" height="200" rx="8" fill="#c7b58f"/><path d="M0 200L150 92 300 200Z" fill="#f3e8cf"/><path d="M0 4L120 112 0 200ZM300 4L180 112 300 200Z" fill="#e8dabb"/><path id="flap" d="M0 2H300L150 122Z" fill="#fbf3df" stroke="#d6c69f"/></svg></div><p>One more thing&hellip;</p></div></div></div>
@@ -392,25 +407,31 @@ footer button{min-height:44px;text-decoration:underline;text-underline-offset:4p
 </div>
 
 <section id="offer"><div class="w">
-  <h2 class="big">I'll make <span data-v="n"></span>'s for you.</h2>
-  <p class="lead">You send 5 to 10 photos and a few stories. I turn them into a private web page that <span data-v="n"></span> scrolls through on a phone, and the last thing on it is the present.</p>
+  <h2 class="big">You buy the present. I make the page that reveals it.</h2>
+  <p class="lead"><b>I'll make <span data-t="{n}'s" data-no="yours"></span> for you, for £20 until Christmas.</b> You send 5 to 10 photos and a few stories. I turn them into a private web page that <span data-t="{n} scrolls" data-no="they scroll"></span> through on a phone, and the last thing on it is the present.</p>
   <ol class="how">
-    <li><h3>Tell me about <span data-v="n"></span></h3><p>The form takes about 10 minutes. Phone photos are fine. I email you a link to pay.</p></li>
+    <li><h3>Tell me about <span data-t="{n}" data-no="them"></span></h3><p>The form takes about 10 minutes. Phone photos are fine. I email you a link to pay.</p></li>
     <li><h3>Check the draft</h3><p>It's in your inbox within 24 hours of paying, or 3 hours with Express. One round of changes is included.</p></li>
     <li><h3>Hand it over</h3><p>Send the link, or print the card I make you and wrap that. There's a code on it to scan.</p></li>
   </ol>
-  <div id="price">
-    <div><h3 class="mid">Launch offer, until Christmas</h3><p>Last orders are midnight on Christmas Eve. The page only opens for people you give the link to.</p></div>
-    <div><b>Standard</b><strong>£20</strong><p>Ready within 24 hours of paying. Pay by midnight on Wednesday 23 December to have it for Christmas morning. £35 from 27 December.</p><a class="btn" href="https://tally.so/r/q5Bga5">Order Standard</a></div>
-    <div><b>Express</b><strong>£35</strong><p>Ready within 3 hours of paying, ahead of Standard orders. £50 from 27 December.</p><a class="btn" href="https://tally.so/r/q5Bga5">Order Express</a></div>
-  </div>
-  <h2 class="mid" style="margin-top:80px">Open a full sample first</h2>
+  <h2 class="mid" style="margin-top:64px">Open a full sample first</h2>
   <p class="lead" style="margin-top:10px">The people in them are made up. The pages are what you'd get.</p>
   <div class="smps" id="smps"></div>
+  <div id="price">
+    <div><h3 class="mid">Launch offer, until Christmas</h3><p>Last orders are midnight on Christmas Eve. The page only opens for people you give the link to.</p></div>
+    <div><b>Standard</b><div class="pr"><strong>£20</strong><span>Save £15. £35 from 27 December.</span></div><p>Ready within 24 hours of paying. Pay by midnight on Wednesday 23 December to have it for Christmas morning.</p><a class="btn" href="https://tally.so/r/q5Bga5">Order Standard</a></div>
+    <div><b>Express</b><div class="pr"><strong>£35</strong><span>Save £15. £50 from 27 December.</span></div><p>Ready within 3 hours of paying, ahead of Standard orders.</p><a class="btn" href="https://tally.so/r/q5Bga5">Order Express</a></div>
+  </div>
+  <div id="faq"><h2 class="mid">Questions</h2>
+    <details><summary>Who can see it?</summary><p>Anyone you give the link to, and nobody else. The address is long and random, the page tells search engines not to list it, and nothing links to it. Ask and I'll take it down.</p></details>
+    <details><summary>What happens to my photos?</summary><p>They're used for your page and nothing else. I don't post them or reuse them. Email me and I'll delete them and the page.</p></details>
+    <details><summary>Can I see it before they do?</summary><p>Yes. The first draft comes to you. Nothing goes to them until you send it.</p></details>
+    <details><summary>Do they need an app?</summary><p>No. It's a web page. It opens on any phone, tablet or laptop.</p></details>
+  </div>
 </div></section>
 
 <section id="big"><div class="w">
-  <div><h2 class="big">Want to make <span data-v="n"></span> work for it?</h2>
+  <div><h2 class="big">Want to make <span data-t="{n}" data-no="them"></span> work for it?</h2>
     <p class="lead" style="color:#d5e3da">Have a go at the padlock. The code's Christmas Day: day, then month.</p>
     <ul><li><b>Locked chapters</b>Every memory opens with a puzzle from your own stories.</li><li><b>A treasure hunt round the house</b>Printed codes to hide, each one unlocking the next clue.</li><li><b>An escape room</b>One Christmas room, four hidden digits, the present behind the last lock.</li></ul>
     <p style="margin-top:20px">The puzzle version isn't on sale yet. If you want one, email <a href="mailto:drumrollgifts@gmail.com?subject=Puzzle%20version">drumrollgifts@gmail.com</a>.</p></div>
@@ -424,7 +445,7 @@ footer button{min-height:44px;text-decoration:underline;text-underline-offset:4p
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
 const cl=(v,a=0,b=1)=>v<a?a:v>b?b:v, seg=(p,a,b)=>cl((p-a)/(b-a)), ez=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2, out=t=>1-Math.pow(1-t,3), mix=(a,b,t)=>a+(b-a)*t;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const S={path:'yes',kind:'trip',d:'Paris',n:'Alex'};
+const S={path:'yes',kind:'trip',d:'Paris',n:''};
 
 /* ---------- what each present says ---------- */
 const K={
@@ -453,9 +474,9 @@ const PH={
 const V={};
 function fill(){
   Object.assign(V,K[S.kind].f(S.d.trim()),{n:S.n});V.prt={dinner:'the recipe',day:'the voucher',sundays:'the shopping order',other:'the order'}[S.kind]||'the booking';V.small={dinner:"(you're not allowed in the kitchen)",sundays:'(toast included)',day:'(the real one is in my emails)',other:'(the real one is in my emails)'}[S.kind]||'(real tickets are in my emails)';V.huh={dinner:'Do I have to cook this?',sundays:'You want me to go shopping?'}[S.kind]||'Is this a bill?';V.opener=S.kind==='trip'?`${V.subj}? Great present.`:`${V.subj}. Great present.`;V.BIG=V.big.toUpperCase();
-  $$('[data-v]').forEach(e=>e.textContent=V[e.dataset.v]??'');
+  $$('[data-v]').forEach(e=>e.textContent=V[e.dataset.v]??'');$$('[data-t]').forEach(e=>e.textContent=S.n?e.dataset.t.replace('{n}',S.n):e.dataset.no);
   $('#tkt').style.setProperty('--fs',Math.min(23,112/Math.max(4,V.big.length)));
-  $('#l0').style.setProperty('--ns',Math.min(19,128/(S.n.length+1)));
+  $('#l0').style.setProperty('--ns',Math.min(19,128/((S.n||'For you').length+1)));
   $('.wa').style.fontSize=V.big.length>8?`min(${Math.round(660/V.big.length)}px,${(96/V.big.length).toFixed(1)}vw)`:'';
   V.doc.forEach((t,i)=>{if(!i)$('#p1').innerHTML=`<b>${t}</b>`;else if(i===1)$('#p1').innerHTML+=t;else $('#p'+i).innerHTML=t});
   $('#scene').src=`img/${V.img}.jpg`;
@@ -477,7 +498,7 @@ $('#no').onclick=()=>{S.path='no';S.kind='dinner';S.d='';$('#box').classList.add
 $('#to3').onclick=()=>{S.d=K[S.kind].ask?$('#detail').value:'';if(S.kind==='trip')S.d=clean(S.d,'Paris');if(S.kind==='tickets')S.d=clean(S.d,'');step('#q2','#q3')};
 $('#detail').onkeydown=e=>{if(e.key==='Enter')$('#to3').click()};
 $('#whos').onclick=e=>{const b=e.target.closest('button');if(b){S.n=b.textContent;begin()}};
-$('#go').onclick=()=>{S.n=clean($('#name').value,'Alex');begin()};
+$('#go').onclick=()=>{S.n=clean($('#name').value,'');begin()};
 $('#name').onkeydown=e=>{if(e.key==='Enter')$('#go').click()};
 function begin(to){
   root.dataset.path=S.path;$('#tale').hidden=false;root.classList.remove('locked');fill();layout();
@@ -485,7 +506,7 @@ function begin(to){
   if(to)$(to).scrollIntoView();else scrollTo(0,0);
 }
 $('#skip').onclick=$('#nav .wm').onclick=e=>{e.preventDefault();begin('#offer')};
-$('#again').onclick=()=>{scrollTo(0,0);y=0;$('#nav').className='';$('#nav').style.visibility=$('#skip').style.visibility='';$('#rib').style.transform='';root.classList.add('locked');root.classList.remove('crash');done=false;lit=false;$('#tale').hidden=true;$('#box').classList.remove('open','yes','nope');$('#gate').classList.remove('gone');$('#q2').hidden=$('#q3').hidden=true;$('#q1').hidden=false;$('#q1').classList.remove('out');$('#q3h').textContent="And who's it for?";S.kind='trip';kind('trip')};
+$('#again').onclick=()=>{scrollTo(0,0);y=0;$('#nav').className='';$('#nav').style.visibility=$('#skip').style.visibility='';$('#rib').style.transform='';root.classList.add('locked');root.classList.remove('crash');done=false;lit=false;$('#tale').hidden=true;$('#box').classList.remove('open','yes','nope');$('#gate').classList.remove('gone');$('#q2').hidden=$('#q3').hidden=true;$('#q1').hidden=false;$('#q1').classList.remove('out');$('#q3h').textContent="And who's it for?";S.n=$('#name').value='';S.kind='trip';S.d='Paris';kind('trip')};
 
 /* ---------- build repeated bits ---------- */
 const G=[['socks?',.14,.2],['a candle?',.74,.16],['that avocado thing?',.5,.84],['bath salts?',.1,.72],['a mug?',.84,.7],['a book you haven\'t read?',.34,.1],['a smaller candle?',.62,.93]];
@@ -494,7 +515,7 @@ const T=['umbrella','swim','dog','festival','pasta','beach','passenger','sunset'
 $('#tun').innerHTML=T.map(t=>`<figure><img src="img/${t}.jpg" alt=""></figure>`).join('');
 $('#grid').innerHTML='<i></i>'.repeat(365);
 $('#picks').innerHTML=[['dinner','pasta',"I'm cooking you dinner","Three courses. I do the washing up too."],['day','sunset','A day with me',"Planned start to finish. Costs nothing but the day."],['sundays','pancakes','Breakfast in bed',"Every Sunday in January, with the good jam."],['trip','venice','A weekend away',"Somewhere you keep saying you'll go."]].map(p=>`<button class="pk" type="button" data-k="${p[0]}"><img src="img/${p[1]}.jpg" alt=""><span><b>${p[2]}</b><small>${p[3]}</small></span></button>`).join('');
-$('#picks').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.kind=b.dataset.k;S.d=S.kind==='trip'?'Venice':'';fill();setTimeout(()=>scrollTo({top:$('#attempts').offsetTop+innerHeight*.75,behavior:calm?'auto':'smooth'}),350)};
+$('#picks').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.kind=b.dataset.k;S.d=S.kind==='trip'?'Venice':'';fill();setTimeout(()=>scrollTo({top:$('#attempts').offsetTop+innerHeight*.3,behavior:calm?'auto':'smooth'}),350)};
 const U='https://rtyson47.github.io/gift-samples/';
 $('#smps').innerHTML=[['sample-dad/','racer','For Dad'],['sample-mum/','venice','For Mum'],['sample-kid/','fireworks','For a kid'],['sample-nan/','ballroom','For Nan']].map(s=>`<a class="smp" href="${U+s[0]}" target="_blank" rel="noopener"><img src="img/${s[1]}.jpg" alt="" loading="lazy"><span>${s[2]}</span></a>`).join('');
 
@@ -531,7 +552,7 @@ function roll(now){
   if(pow>=1){done=true;held=false;bang();crash()}
   if(!done&&(held||pow>0))requestAnimationFrame(roll);else{drumming=false;if(done){pow=0;hit.style.transform='translate(-50%,-50%)';$('#hold').style.setProperty('--v',0);$('#spot').style.cssText='';$('#hmsg').textContent='Press and hold the drum (sound on)'}}
 }
-function crash(){root.classList.add('crash');$('#nav').classList.add('named');navigator.vibrate&&navigator.vibrate([40,30,120]);flash(.9);burst(innerWidth/2,innerHeight*.56,170)}
+function crash(){root.classList.add('crash');navigator.vibrate&&navigator.vibrate([40,30,120]);flash(.9);burst(innerWidth/2,innerHeight*.56,170)}
 function flash(o){if(calm)return;$('#flash').animate([{opacity:o},{opacity:0}],{duration:650,easing:'ease-out'})}
 
 /* ---------- confetti ---------- */
@@ -543,6 +564,7 @@ function rain(){cx.clearRect(0,0,cv.width,cv.height);const k=cv.width/innerWidth
 let W=innerWidth,H=innerHeight,wide=W>=900,lit=false;
 const at=(e,x,y,s=1,r='',o=1)=>{e.style.transform=`translate(-50%,-50%) translate(${x}px,${y}px) ${r} scale(${s})`;e.style.opacity=o;e.style.visibility=o>.01?'visible':'hidden'};
 const figs=$$('#tun figure'),gs=$$('.guess'),L=[0,1,2,3,4,5].map(i=>$('#l'+i));
+const AT=6.6; // screens of scroll in #attempts
 const SC={
  memory(p){
   gs.forEach((g,i)=>{const a=.15+i*.026,q=seg(p,a,a+.2);g.style.opacity=Math.sin(Math.PI*q)*.85;g.style.filter=`blur(${seg(q,.6,1)*7}px)`;g.style.transform=`translate(${cl(G[i][1]*W,16+g.offsetWidth/2,W-16-g.offsetWidth/2)}px,${G[i][2]*H+q*34}px) translate(-50%,-50%)`});
@@ -552,66 +574,79 @@ const SC={
  days(p){
   const g=$('#grid'),i=Math.min(364,+rng.value),d=dots[i],r=d.getBoundingClientRect(),s=$('#days .st').getBoundingClientRect(),q=seg(p,.5,.6),b=ez(seg(p,.68,.82)),e=$('#extra');
   const x=mix(r.left+r.width/2,W/2,b),y=mix(r.top-s.top+r.height/2,H/2,b),full=Math.hypot(W,H)/90;
-  e.style.transform=`translate(${x}px,${y}px) scale(${mix(out(q)*(r.width/100)*2.1,full,b)})`;g.style.opacity=seg(p,0,.04)*(1-b);
+  e.style.transform=`translate(${x}px,${y}px) scale(${mix(out(q)*(r.width/100)*2.1,full,b)})`;g.style.opacity=1-b;
  },
  attempts(p){
-  $('#dim').style.opacity=Math.max(1-seg(p,0,.04),seg(p,.94,.99));
-  const c=$('#card'),a=ez(seg(p,.2,.27)),cin=out(seg(p,.13,.17)),cout=seg(p,.39,.43),ch=c.offsetHeight;
+  const t=p*AT,s=$('#attempts .st'),so=1-seg(t,6.3,6.58);s.style.opacity=so;s.style.visibility=so>.01?'visible':'hidden';
+  $('#dim').style.opacity=S.path==='yes'?1-seg(t,.42,.64):0;
+  const c=$('#card'),a=ez(seg(t,1.72,2.12)),cin=out(seg(t,1.2,1.46)),cout=seg(t,2.96,3.2),ch=c.offsetHeight;
   at(c,0,mix(H*.7,a*ch*.47,cin),1,`rotate(${cout*-12}deg)`,cin*(1-cout));
   const fl=a*166;[$('.cov'),$('.bak')].forEach((e,i)=>{e.style.transform=`perspective(1300px) rotateX(${fl}deg)`;e.style.visibility=cin*(1-cout)>.01&&(fl<90)===!i?'visible':'hidden'});
-  const f=$('#a4'),fi=out(seg(p,.42,.46)),u1=ez(seg(p,.48,.53)),u2=ez(seg(p,.53,.58)),fo=seg(p,.65,.69);
+  const f=$('#a4'),fi=out(seg(t,3.1,3.36)),u1=ez(seg(t,3.46,3.8)),u2=ez(seg(t,3.8,4.12)),fo=seg(t,4.66,4.9);
   at(f,0,mix(H*.7,10,fi),1,`rotate(${mix(5,-2,u2)+fo*12}deg)`,fi*(1-fo));
   $('#p1').style.transform=`perspective(1300px) rotateX(${-180*(1-u1)}deg)`;$('#p3').style.transform=`perspective(1300px) rotateX(${180*(1-u2)}deg)`;$('#p1').classList.toggle('bk',u1<.5);$('#p3').classList.toggle('bk',u2<.5);
-  const w=$('#word'),wi=out(seg(p,.69,.74)),wo=seg(p,.91,.95);
-  at(w,0,mix(H*.7,0,wi),1,`rotate(${mix(26,-4,wi)}deg)`,wi*(1-wo));
-  const bub=(id,a,b,dx,dy)=>{const e=$(id),q=out(seg(p,a,a+.015))*(1-seg(p,b-.015,b));e.style.opacity=q;e.style.transform=`translate(${dx}px,${H*.54+dy}px) translate(-50%,-100%) scale(${mix(.6,1,q)})`};
-  const ah=$('#p2').offsetHeight*1.5;bub('#b1',.29,.39,wide?300:56,-ch*.2);bub('#b2',.58,.65,wide?320:60,wide?-ah*.5:-ah+24);bub('#b3',.78,.91,wide?300:40,-w.offsetHeight/2-14);
-  const tm=p<.41?Math.round(4*seg(p,.2,.29)):p<.67?Math.round(7*seg(p,.48,.6)):Math.round(9*seg(p,.72,.82));
-  $('#tm').textContent=tm+(tm===1?' second':' seconds');$('#watch').style.opacity=seg(p,.14,.17)*(1-seg(p,.91,.94));
+  const w=$('#word'),wi=out(seg(t,4.78,5.1));
+  at(w,0,mix(H*.7,0,wi),1,`rotate(${mix(26,-4,wi)}deg)`,wi);
+  const bub=(id,a,b,dx,dy)=>{const e=$(id),q=out(seg(t,a,a+.1))*(1-seg(t,b-.1,b));e.style.opacity=q;e.style.transform=`translate(${dx}px,${H*.54+dy}px) translate(-50%,-100%) scale(${mix(.6,1,q)})`};
+  const ah=$('#p2').offsetHeight*1.5;bub('#b1',2.24,2.98,wide?300:56,-ch*.2);bub('#b2',4.08,4.7,wide?320:60,wide?-ah*.5:-ah+24);bub('#b3',5.36,9,wide?300:40,-w.offsetHeight/2-14);
+  const tm=t<3.15?Math.round(4*seg(t,1.72,2.3)):t<4.76?Math.round(7*seg(t,3.46,4.2)):Math.round(9*seg(t,5.1,5.7));
+  $('#tm').textContent=tm+(tm===1?' second':' seconds');$('#watch').style.opacity=seg(t,1.3,1.5)*(1-seg(t,6.2,6.36));
  },
- drum(){},
+ drum(p){const s=$('#drum .st'),o=1-seg(p,.8,.96);s.style.opacity=o;s.style.visibility=o>.01?'visible':'hidden'},
  take2(p){
   const v=(e,a,b,s=.018)=>{const o=seg(p,a,a+s)*(1-seg(p,b-s,b));e.style.opacity=o;e.style.visibility=o>.01?'visible':'hidden'};
-  v(L[0],-1,.2);v(L[1],.185,.285);v(L[2],.27,.37);v(L[3],.355,.455);v(L[4],.44,.59);v(L[5],.575,2);
+  v(L[0],-1,.215);v(L[1],.2,.285);v(L[2],.27,.37);v(L[3],.355,.455);v(L[4],.44,.59);v(L[5],.575,2);
   [1,2,3].forEach(i=>L[i].firstElementChild.style.transform=`scale(${1.04+seg(p,.085*i+.1,.085*i+.21)*.14})`);
   $('#ans').textContent='Chips'.slice(0,Math.round(seg(p,.5,.55)*5));
   const op=ez(seg(p,.66,.7));$('#flap').style.transform=`scaleY(${1-2*op})`;
-  const ph=$('#ph'),pi=out(seg(p,0,.05)),go=ez(seg(p,.72,.8));
-  ph.style.transform=`translate(-50%,-50%) translateY(${mix(H*.9,0,pi)+go*H*1.1}px) perspective(1200px) rotateY(${wide?mix(-16,-5,seg(p,.05,.5)):0}deg)`;
+  const ph=$('#ph'),pi=out(seg(p,.095,.15)),go=ez(seg(p,.72,.8));
+  ph.style.transform=`translate(-50%,-50%) translateY(${mix(H*.4,0,pi)+go*H*1.1}px) perspective(1200px) rotateY(${wide?mix(-16,-5,seg(p,.05,.5)):0}deg)`;
   const r=ph.getBoundingClientRect(),st=$('#take2 .st').getBoundingClientRect(),q=seg(p,.69,.82),e=ez(q),t=$('#tkt');
   const px=wide?W*.16:0,py=H*(wide?.02:.06)-r.height*.04;
   t.style.opacity=seg(p,.685,.7);t.style.visibility=p>.685?'visible':'hidden';
   t.style.transform=`translate(-50%,-50%) translate(${px*(1-e)}px,${mix(py-seg(p,.69,.73)*r.height*.16,-H*.03,e)}px) rotate(${Math.sin(q*Math.PI)*-9}deg) scale(${mix(r.width*.62/t.offsetWidth,1,e)})`;
   $('#scene').style.opacity=seg(p,.76,.84);$('#scene').style.transform=`scale(${1.18-seg(p,.76,1)*.16})`;$('#shade').style.opacity=seg(p,.76,.84);
-  if(p>.815&&!lit){lit=true;flash(.5);burst(W/2,H*.5,200);if(ac&&done)bang()}
+  if(p>.815&&p<1&&!lit){lit=true;flash(.5);burst(W/2,H*.5,200);if(ac&&done)bang()}
   if(p<.6)lit=false;
  }
 };
-const secs=Object.keys(SC).map(k=>({k,e:$('#'+k),b:$$(`#${k} .bt[data-r]`).map(e=>({e,r:e.dataset.r.split(',').map(Number)})),p:-1}));
-function layout(){W=innerWidth;H=innerHeight;wide=W>=900;const r=Math.min(2,devicePixelRatio||1);cv.width=W*r;cv.height=H*r;$('#grid').style.setProperty('--cols',W<700?19:31);secs.forEach(s=>{s.top=s.e.offsetTop;s.h=s.e.offsetHeight;s.p=-1});ask=true}
+const secs=Object.keys(SC).map(k=>({k,e:$('#'+k),b:$$(`#${k} .bt[data-r]`).map(e=>({e,r:e.dataset.r.split(',').map(v=>+v/(k==='attempts'?AT:1))})),p:-1}));
+function layout(){W=innerWidth;H=innerHeight;wide=W>=900;const r=Math.min(2,devicePixelRatio||1);cv.width=W*r;cv.height=H*r;$('#grid').style.setProperty('--cols',W<700?(H<700?23:19):31);secs.forEach(s=>{s.top=s.e.offsetTop;s.h=s.e.offsetHeight;s.p=-1});ask=true}
 let y=scrollY;
+const prog=s=>{const p=(y-s.top)/(s.h-H),k=.72/AT;return s.k==='attempts'&&S.path==='no'?k+(1-k)*p:p}; // NO joins #attempts after the opener
 function frame(){
   const ty=scrollY;y+=(ty-y)*(calm?1:.16);if(Math.abs(ty-y)<.4||Math.abs(ty-y)>H*2)y=ty;
   if((ask||frame.y!==y)&&!root.classList.contains('locked')){
     frame.y=y;ask=false;
     $('#rib').style.transform=`scaleX(${cl(y/(root.scrollHeight-H))})`;
     for(const s of secs){if(!s.h)continue;if(y<s.top-H*1.2||y>s.top+s.h+H*.2)continue;
-      const p=cl((y-s.top)/(s.h-H));SC[s.k](p);
-      for(const {e,r:[a,b]} of s.b){const i=seg(p,a,a+.022),o=1-seg(p,b-.022,b);e.style.opacity=i*o;e.style.visibility=i*o>.01?'visible':'hidden';e.style.transform=`translateY(${(1-i)*26-(1-o)*26}px)`}}
-    const A=secs.find(s=>s.k==='attempts'),o=$('#offer'),ot=o.offsetTop,ap=(y-A.top)/(A.h-H);
-    $('#nav').classList.toggle('dark',(ap>.03&&ap<.95)||(S.path==='no'&&y>secs[1].top+(secs[1].h-H)*.78&&y<secs[1].top+secs[1].h-30)||(y+30>ot&&y+30<ot+o.offsetHeight));
-    $('#nav').classList.toggle('named',done||y>secs[4].top);$('#skip').style.visibility=y>ot-H?'hidden':'';$('#nav').style.visibility=y>ot+30?'hidden':'';
+      const p=cl(prog(s),s.k==='attempts'&&S.path==='no'?.72/AT:0);SC[s.k](p);
+      for(const {e,r:[a,b]} of s.b){const i=seg(p,a,a+.022),o=1-seg(p,b-.022,b);e.style.opacity=i*o;e.style.visibility=i*o>.01?'visible':'hidden';e.style.transform=`translateY(${(1-i)*26-(/ (top|cp)/.test(e.className)?0:(1-o)*26)}px)`}}
+    const A=secs.find(s=>s.k==='attempts'),o=$('#offer'),ot=o.offsetTop,at6=prog(A)*AT;
+    $('#nav').classList.toggle('dark',(at6>.58&&at6<6.45)||(S.path==='no'&&y>secs[1].top+(secs[1].h-H)*.78&&y<secs[1].top+secs[1].h-30)||(y+30>ot&&y+30<ot+o.offsetHeight));
+    const no=S.path==='no',me=secs[0].top+secs[0].h,de=secs[1].top+secs[1].h;$('#nav').classList.toggle('hush',no&&((y>me-H*.8&&y<me-20)||(y>de-H*.8&&y<A.top-20))||y>ot-H*.35);
+    $('#skip').style.visibility=y>ot-H?'hidden':'';$('#nav').style.visibility=y>ot+30?'hidden':'';
   }
   requestAnimationFrame(frame);
 }
 addEventListener('resize',()=>{if(innerWidth!==W||Math.abs(innerHeight-H)>140)layout()});
+
+/* ---------- "Keep scrolling", after 3 still seconds. Never where a tap is wanted, nor after the reveal ---------- */
+let still=0;const keep=$('#keep'),moved=()=>{still=performance.now();keep.classList.remove('on')};
+['scroll','pointerdown','input','keydown'].forEach(n=>addEventListener(n,moved,{passive:true}));
+setInterval(()=>{
+  if(root.classList.contains('locked')||performance.now()-still<3000)return;
+  const s=secs.filter(s=>s.h&&y>=s.top).pop(),p=s?prog(s):0;
+  const ok=s&&(s.k==='memory'?p>.07:s.k==='days'?p>.43&&p<1:s.k==='attempts'?p*AT>.56&&p<.97:s.k==='take2'?p<.8:false);
+  keep.classList.toggle('on',!!ok);
+},400);
 
 /* ---------- padlock ---------- */
 const dig=[0,0,0,0];
 $('#whl').innerHTML=dig.map((_,i)=>`<div class="wh"><button type="button" data-i="${i}" data-d="1" aria-label="Digit ${i+1} up">&#9650;</button><output>0</output><button type="button" data-i="${i}" data-d="9" aria-label="Digit ${i+1} down">&#9660;</button></div>`).join('');
 $('#whl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;dig[i]=(dig[i]+ +b.dataset.d)%10;$$('#whl output')[i].textContent=dig[i];
   const ok=dig.join('')==='2512',was=$('#lock').classList.contains('ok');$('#lock').classList.toggle('ok',ok);
-  $('#lmsg').textContent=ok?`Open. ${S.n}'s would be your first date, or the old house number.`:dig[0]===2&&dig[1]===5?'Day\'s right. Now the month.':"Four digits. You've got this.";
+  $('#lmsg').textContent=ok?`Open. ${S.n?S.n+"'s":'Theirs'} would be your first date, or the old house number.`:dig[0]===2&&dig[1]===5?'Day\'s right. Now the month.':"Four digits. You've got this.";
   if(ok&&!was){const r=$('#lock').getBoundingClientRect();burst(r.left+r.width/2,r.top+60,110);if(ac)bang()}};
 
 /* keep answers if the page is republished while open */
