@@ -57,9 +57,12 @@ html[data-path=yes] .no,html[data-path=no] .yes,html:not([data-path]) .no{displa
 #keep.on{opacity:1;pointer-events:auto}
 /* tap mode: Next / Back, or a tap on the picture */
 #keep{display:flex;align-items:center;gap:10px;padding:3px 3px 3px 16px}
-.tapOn{min-height:44px;padding:0 18px;border:1px solid currentColor;border-radius:99px;font-size:15px;font-weight:600;line-height:1.2}
-#keep .tapOn{position:relative;min-height:32px;padding:0 14px;font-size:14px}#keep .tapOn::after{content:"";position:absolute;inset:-9px}
-#tapStart{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:29;background:rgba(13,18,34,.88);color:var(--cream);white-space:nowrap;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+/* a quiet link on purpose: scrolling is the main way through (Rich, 2026-12-21) */
+.tapOn{min-height:44px;padding:0 14px;font-size:14px;font-weight:500;line-height:1.2;color:var(--mut);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.tapOn:hover{color:var(--cream)}
+#tale .cue{bottom:64px;font-size:18px}
+#keep .tapOn{position:relative;min-height:32px;padding:0 12px 0 0}#keep .tapOn::after{content:"";position:absolute;inset:-9px}
+#tapStart{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:29;white-space:nowrap;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
 #tapStart.on{opacity:1;visibility:visible}
 #tapBar{position:fixed;left:50%;bottom:max(8px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:29;display:none;gap:8px}
 .tapping #tapBar.on{display:flex}
@@ -298,7 +301,7 @@ footer button{min-height:44px;text-decoration:underline;text-underline-offset:4p
 <div id="rib" aria-hidden="true"></div>
 <nav id="nav"><a class="wm" href="#offer" aria-label="Drumroll">Drumr<i>o</i>ll</a><a class="skip" href="#offer" id="skip">Skip to the price</a></nav>
 <div id="keep" aria-hidden="true">Keep scrolling &darr;<button type="button" class="tapOn" tabindex="-1">or tap through</button></div>
-<button type="button" class="tapOn" id="tapStart">Tap through instead</button>
+<button type="button" class="tapOn" id="tapStart">or tap through</button>
 <div id="tapBar"><button type="button" id="tapBack" aria-label="Back">&lsaquo;</button><button type="button" id="tapNext">Next &rsaquo;</button></div>
 <canvas id="conf" aria-hidden="true"></canvas><div id="flash" aria-hidden="true"></div>
 

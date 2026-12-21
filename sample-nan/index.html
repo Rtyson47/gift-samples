@@ -649,7 +649,7 @@ if (sampleTag) {
 
 /*TAP*/
 /* ---------- tap through instead of scrolling (keep this in orders) ----------
-   Inline for the same reason. "Tap through instead" is on the intro and in the hint above. Next, Back, or a tap on
+   Inline for the same reason. "or tap through" is on the intro and in the hint above. Next, Back, or a tap on
    the picture glides to the next caption, so none get missed. Scrolling still works in tap mode.
    Source for all pages: tools/tap-mode-block.js */
 (() => {
@@ -657,8 +657,10 @@ if (sampleTag) {
   const intro = $id('intro'), rev = $id('reveal'); if (!intro || !rev) return;
   const css = document.createElement('style');
   css.textContent =
-    '.tapOn{min-height:44px;padding:0 18px;border:1px solid currentColor;border-radius:99px;background:none;color:inherit;cursor:pointer;font:600 14px/1.2 Archivo,system-ui,sans-serif}' +
-    '#intro .tapOn{margin-top:26px;color:#f7f1e6}.tapping .tapOn{display:none}' +
+    /* a quiet link on purpose: scrolling is the main way through (Rich, 2026-12-21) */
+    '.tapOn{min-height:44px;padding:0 14px;border:0;background:none;color:#c3c5cf;cursor:pointer;font:500 14px/1.2 Archivo,system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}.tapOn:hover{color:#f7f1e6}' +
+    '#intro .tapOn{position:absolute;left:50%;bottom:calc(max(12px, env(safe-area-inset-bottom)) + 32px);transform:translateX(-50%);z-index:2;white-space:nowrap}' +
+    '#intro .cue{bottom:calc(max(12px, env(safe-area-inset-bottom)) + 80px);font-size:14px;color:#f7f1e6}.tapping .tapOn{display:none}' +
     '#tapBar{position:fixed;left:50%;bottom:max(8px, env(safe-area-inset-bottom));transform:translateX(-50%);z-index:41;display:none;gap:8px}' +
     '.tapping #tapBar.on{display:flex}' +
     '#tapBar button{height:44px;border-radius:99px;cursor:pointer;font:700 16px/1 Archivo,system-ui,sans-serif;border:1px solid rgba(247,241,230,.35);background:rgba(10,12,20,.82);color:#f7f1e6;touch-action:manipulation}' +
@@ -724,8 +726,8 @@ if (sampleTag) {
   };
   setInterval(show, 200);
   const b = document.createElement('button');
-  b.type = 'button'; b.className = 'tapOn'; b.textContent = 'Tap through instead';
-  intro.querySelector('.inner').appendChild(b);
+  b.type = 'button'; b.className = 'tapOn'; b.textContent = 'or tap through';
+  intro.appendChild(b);
 })();
 /*ENDTAP*/
 
