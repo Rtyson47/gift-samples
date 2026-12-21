@@ -69,6 +69,7 @@
   .layer{position:absolute;inset:0;opacity:0;will-change:opacity}
   .layer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
   .layer img.fill{filter:blur(46px) brightness(.45);transform:scale(1.15);object-position:50% 50%}
+  @media (max-aspect-ratio: 4/5){ .layer img.fill{display:none} } /* hidden behind the sharp one on a phone; the blur only slowed scrolling */
   @media (min-aspect-ratio: 4/5){
     .layer img.pic{object-fit:contain}
   }
@@ -88,7 +89,7 @@
   #intro .sub{color:var(--ivory-dim);font-size:clamp(15px,2.4vw,19px);letter-spacing:.02em}
 
   /* ---------- 2 · where it started ---------- */
-  #start{height:220vh}
+  #start{height:340vh}
   #start .layer{opacity:1}
   #start .layer img.pic{object-fit:cover;object-position:50% 50%}
 
@@ -556,11 +557,20 @@ function updateQueens(p){
   });
 }
 
-/* ---------- callouts ---------- */
+/* ---------- callouts ----------
+   Each line holds until halfway to the next one. It used to be fully visible at one exact pixel, so a normal
+   flick showed it for under 0.2 s (2026-12-21). */
+function calloutWindows(section){
+  const at = [...section.querySelectorAll('.callout')].map(el=>parseFloat(el.dataset.at));
+  return at.map((v,i)=>({
+    a: i ? (at[i-1]+v)/2 : Math.max(.03, v-.18),
+    b: i<at.length-1 ? (v+at[i+1])/2 : Math.min(section.id==='dream' ? .9 : .99, v+.24),
+  }));
+}
 function updateCallouts(section, p){
-  section.querySelectorAll('.callout').forEach(el=>{
-    const d = Math.abs(p - parseFloat(el.dataset.at));
-    const o = clamp(1 - d/0.12, 0, 1);
+  const w = calloutWindows(section);
+  section.querySelectorAll('.callout').forEach((el,i)=>{
+    const o = Math.min(phase(p, w[i].a, w[i].a+.03), 1-phase(p, w[i].b-.03, w[i].b));
     el.style.opacity = o;
     el.style.transform = `translateX(-50%) translateY(${(1-o)*12}px)`;
   });
@@ -745,18 +755,100 @@ if (sampleTag) {
 (() => {
   const rev = document.getElementById('reveal'); if (!rev) return;
   const el = document.createElement('div');
-  el.id = 'keepGoing'; el.setAttribute('aria-hidden', 'true'); el.innerHTML = 'Keep scrolling &darr;';
+  el.id = 'keepGoing'; el.setAttribute('aria-hidden', 'true'); el.innerHTML = 'Keep scrolling &darr; <button type="button" class="tapOn" tabindex="-1" style="margin-left:8px">or tap through</button>';
   el.style.cssText = 'position:fixed;left:50%;bottom:max(8px, env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;' +
-    'padding:7px 14px;border-radius:99px;background:rgba(10,12,20,.82);color:#f7f1e6;font:600 14px/1.2 Archivo,system-ui,sans-serif;' +
+    'display:flex;align-items:center;padding:3px 3px 3px 16px;border-radius:99px;background:rgba(10,12,20,.82);color:#f7f1e6;font:600 14px/1.2 Archivo,system-ui,sans-serif;' +
     'white-space:nowrap;opacity:0;transition:opacity .3s;pointer-events:none';
   document.body.appendChild(el);
   let still = performance.now();
-  const moved = () => { still = performance.now(); el.style.opacity = 0; };
+  const moved = e => { if (e.target.closest && e.target.closest('#keepGoing')) return; still = performance.now(); el.style.opacity = 0; el.style.pointerEvents = 'none'; };
   ['scroll', 'pointerdown', 'keydown'].forEach(n => addEventListener(n, moved, {passive: true}));
   setInterval(() => {
-    if (performance.now() - still > 3000 && scrollY > innerHeight * .5 && prog(rev) < .78) el.style.opacity = 1;
+    if (performance.now() - still > 3000 && scrollY > innerHeight * .5 && prog(rev) < .78 && !document.documentElement.classList.contains('tapping')) { el.style.opacity = 1; el.style.pointerEvents = 'auto'; }
   }, 400);
 })();
+
+/*TAP*/
+/* ---------- tap through instead of scrolling (keep this in orders) ----------
+   Inline for the same reason. "Tap through instead" is on the intro and in the hint above. Next, Back, or a tap on
+   the picture glides to the next caption, so none get missed. Scrolling still works in tap mode.
+   Source for all pages: tools/tap-mode-block.js */
+(() => {
+  const root = document.documentElement, $id = id => document.getElementById(id);
+  const intro = $id('intro'), rev = $id('reveal'); if (!intro || !rev) return;
+  const css = document.createElement('style');
+  css.textContent =
+    '.tapOn{min-height:44px;padding:0 18px;border:1px solid currentColor;border-radius:99px;background:none;color:inherit;cursor:pointer;font:600 14px/1.2 Archivo,system-ui,sans-serif}' +
+    '#intro .tapOn{margin-top:26px;color:#f7f1e6}.tapping .tapOn{display:none}' +
+    '#tapBar{position:fixed;left:50%;bottom:max(8px, env(safe-area-inset-bottom));transform:translateX(-50%);z-index:41;display:none;gap:8px}' +
+    '.tapping #tapBar.on{display:flex}' +
+    '#tapBar button{height:44px;border-radius:99px;cursor:pointer;font:700 16px/1 Archivo,system-ui,sans-serif;border:1px solid rgba(247,241,230,.35);background:rgba(10,12,20,.82);color:#f7f1e6;touch-action:manipulation}' +
+    '#tapBack{width:44px}#tapNext{min-width:132px}#tapBar #tapNext{background:#d9a943;color:#14192b;border-color:#d9a943}' +
+    '#tapBar button:focus-visible,.tapOn:focus-visible{outline:3px solid #f0d48a;outline-offset:3px}' +
+    '.tapping .cap{bottom:max(11vh, calc(env(safe-area-inset-bottom) + 64px))}.tapping .callout{bottom:max(13%, calc(env(safe-area-inset-bottom) + 66px))}';
+  document.head.appendChild(css);
+  const bar = document.createElement('div');
+  bar.id = 'tapBar';
+  bar.innerHTML = '<button type="button" id="tapBack" aria-label="Back">&lsaquo;</button><button type="button" id="tapNext">Next &rsaquo;</button>';
+  document.body.appendChild(bar);
+
+  const stops = () => {
+    const H = innerHeight, a = [], at = (el, p) => a.push(el.offsetTop + p * (el.offsetHeight - H));
+    const start = $id('start'), dream = $id('dream');
+    calloutWindows(start).forEach(w => at(start, (w.a + w.b) / 2));
+    MOMENTS.forEach((_, i) => at($id('moments'), (i + .7) / MOMENTS.length));
+    calloutWindows(dream).forEach(w => at(dream, (w.a + w.b) / 2));
+    at(rev, .12); at(rev, .995);
+    const open = $id('note').classList.contains('show');
+    for (let s = rev.nextElementSibling; s && s.tagName === 'SECTION'; s = s.nextElementSibling) {
+      if (!s.offsetHeight || (s.id === 'gate' && open)) continue;
+      for (let y = 0; y < Math.max(1, s.offsetHeight - H * 1.15 + H * .75); y += H * .75) a.push(s.offsetTop + y);
+      if (s.id === 'gate') break;                      // the lock needs an answer before there's a next
+    }
+    const max = root.scrollHeight - H;
+    return a.map(v => Math.round(Math.min(v, max)));
+  };
+  let run = 0;
+  const glide = to => {
+    const from = scrollY, d = to - from, id = ++run;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { scrollTo(0, to); return; }
+    const ms = clamp(Math.abs(d) / innerHeight * 1000, 600, 3200), t0 = performance.now();
+    busy = true;
+    requestAnimationFrame(function f(t) {
+      if (id !== run) return;
+      const k = clamp((t - t0) / ms, 0, 1);
+      scrollTo(0, from + d * ease(k));
+      if (k < 1) requestAnimationFrame(f); else busy = false;
+    });
+  };
+  let busy = false;
+  const unscratched = () => { const f = document.querySelector('.sc-foil'); return !!f && !document.querySelector('.sc-done') && prog(rev) > .9; };
+  const go = dir => {
+    if (busy) return;
+    const y = scrollY, s = stops();
+    const to = dir > 0 ? s.find(v => v > y + 12) : (s.filter(v => v < y - 12).pop() || 0);
+    if (to !== undefined) glide(to);
+  };
+  const stop = () => { run++; busy = false; };
+  ['touchmove', 'wheel'].forEach(n => addEventListener(n, stop, {passive: true}));   // their own scroll always wins
+  $id('tapNext').onclick = () => go(1);
+  $id('tapBack').onclick = () => go(-1);
+  document.addEventListener('click', e => {
+    if (e.target.closest('.tapOn')) { root.classList.add('tapping'); show(); go(1); return; }
+    if (!root.classList.contains('tapping') || !bar.classList.contains('on')) return;
+    if (e.target.closest('a,button,input,label,canvas.sc-foil,#sampleSet,#note')) return;
+    go(1);
+  });
+  const show = () => {
+    const s = stops();
+    bar.classList.toggle('on', !unscratched() && scrollY < s[s.length - 1] - 12);
+  };
+  setInterval(show, 200);
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'tapOn'; b.textContent = 'Tap through instead';
+  intro.querySelector('.inner').appendChild(b);
+})();
+/*ENDTAP*/
 
 requestAnimationFrame(tick);
 </script>

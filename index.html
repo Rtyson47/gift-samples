@@ -54,7 +54,20 @@ html[data-path=yes] .no,html[data-path=no] .yes,html:not([data-path]) .no{displa
 #nav .skip{font-size:15px;font-weight:600;padding:10px 0;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 
 #keep{position:fixed;left:50%;bottom:max(8px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:29;padding:7px 14px;border-radius:99px;background:rgba(13,18,34,.88);color:var(--cream);font-size:14px;font-weight:600;line-height:1.2;white-space:nowrap;opacity:0;transition:opacity .3s;pointer-events:none}
-#keep.on{opacity:1}
+#keep.on{opacity:1;pointer-events:auto}
+/* tap mode: Next / Back, or a tap on the picture */
+#keep{display:flex;align-items:center;gap:10px;padding:3px 3px 3px 16px}
+.tapOn{min-height:44px;padding:0 18px;border:1px solid currentColor;border-radius:99px;font-size:15px;font-weight:600;line-height:1.2}
+#keep .tapOn{position:relative;min-height:32px;padding:0 14px;font-size:14px}#keep .tapOn::after{content:"";position:absolute;inset:-9px}
+#tapStart{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:29;background:rgba(13,18,34,.88);color:var(--cream);white-space:nowrap;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+#tapStart.on{opacity:1;visibility:visible}
+#tapBar{position:fixed;left:50%;bottom:max(8px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:29;display:none;gap:8px}
+.tapping #tapBar.on{display:flex}
+#tapBar button{height:44px;border-radius:99px;font-weight:700;border:1px solid rgba(247,241,230,.35);background:rgba(13,18,34,.88);color:var(--cream);touch-action:manipulation}
+#tapBack{width:44px}#tapBar #tapNext{min-width:132px;background:var(--gold);color:var(--ink);border-color:rgba(13,18,34,.55)}
+.tapping #hit{top:52%}
+html:not(.tapping) .tp,.tapping .sp,.tapping .cue{display:none}
+.tapping #watch,.tapping #days .bot,.tapping #take2 .end,.tapping #hold{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 58px)}
 
 /* ========== the questions ========== */
 #gate{position:fixed;inset:0;z-index:30;overflow:hidden auto;background:radial-gradient(ellipse 60% 46% at 50% 88%,#33406f 0,#1b2344 48%,var(--deep) 100%);transition:opacity .8s,visibility .8s}
@@ -188,7 +201,7 @@ html[data-path=no] #attempts{height:688vh}
 #conf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:44}
 
 /* take two */
-#take2{height:900vh;margin-top:-100vh;z-index:1}
+#take2{height:930vh;margin-top:-100vh;z-index:1}
 .crash .nd,html:not(.crash) .yd{display:none}
 #take2 .st{background:var(--deep)}
 #scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
@@ -284,7 +297,9 @@ footer button{min-height:44px;text-decoration:underline;text-underline-offset:4p
 <body>
 <div id="rib" aria-hidden="true"></div>
 <nav id="nav"><a class="wm" href="#offer" aria-label="Drumroll">Drumr<i>o</i>ll</a><a class="skip" href="#offer" id="skip">Skip to the price</a></nav>
-<div id="keep" aria-hidden="true">Keep scrolling &darr;</div>
+<div id="keep" aria-hidden="true">Keep scrolling &darr;<button type="button" class="tapOn" tabindex="-1">or tap through</button></div>
+<button type="button" class="tapOn" id="tapStart">Tap through instead</button>
+<div id="tapBar"><button type="button" id="tapBack" aria-label="Back">&lsaquo;</button><button type="button" id="tapNext">Next &rsaquo;</button></div>
 <canvas id="conf" aria-hidden="true"></canvas><div id="flash" aria-hidden="true"></div>
 
 <main>
@@ -390,8 +405,8 @@ footer button{min-height:44px;text-decoration:underline;text-underline-offset:4p
       <g id="sL"><path d="M28 -6L176 112" stroke="#b98a52" stroke-width="11" stroke-linecap="round"/><path d="M28 -9L174 108" stroke="#e6c08a" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="180" cy="115" rx="11" ry="8" transform="rotate(38 180 115)" fill="#d9b078"/></g>
       <g id="sR"><path d="M372 -6L224 112" stroke="#b98a52" stroke-width="11" stroke-linecap="round"/><path d="M372 -9L226 108" stroke="#e6c08a" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="220" cy="115" rx="11" ry="8" transform="rotate(-38 220 115)" fill="#d9b078"/></g>
     </svg></button>
-  <div id="hold"><span id="hmsg">Press and hold the drum (sound on)</span><i></i><small>or just keep scrolling</small></div>
-  <div id="tada"><div class="wm">Drumr<i>o</i>ll</div><p class="it">That's what I make. Scroll, and we'll give <span data-t="{n}" data-no="them"></span> the same present again.</p></div>
+  <div id="hold"><span id="hmsg">Press and hold the drum (sound on)</span><i></i><small><span class="sp">or just keep scrolling</span><span class="tp">or tap Next</span></small></div>
+  <div id="tada"><div class="wm">Drumr<i>o</i>ll</div><p class="it">That's what I make. <span class="sp">Scroll</span><span class="tp">Tap Next</span>, and we'll give <span data-t="{n}" data-no="them"></span> the same present again.</p></div>
 </div></section>
 
 <section class="sc" id="take2"><div class="st">
@@ -509,7 +524,7 @@ function begin(to){
   if(to)$(to).scrollIntoView();else scrollTo(0,0);
 }
 $('#skip').onclick=$('#nav .wm').onclick=e=>{e.preventDefault();begin('#offer')};
-$('#again').onclick=()=>{scrollTo(0,0);y=0;$('#nav').className='';$('#nav').style.visibility=$('#skip').style.visibility='';$('#rib').style.transform='';root.classList.add('locked');root.classList.remove('crash');done=false;lit=false;$('#tale').hidden=true;$('#box').classList.remove('open','yes','nope');$('#gate').classList.remove('gone');$('#q2').hidden=$('#q3').hidden=true;$('#q1').hidden=false;$('#q1').classList.remove('out');$('#q3h').textContent="And who's it for?";S.n=$('#name').value='';S.kind='trip';S.d='Paris';kind('trip')};
+$('#again').onclick=()=>{scrollTo(0,0);y=0;$('#nav').className='';$('#nav').style.visibility=$('#skip').style.visibility='';$('#rib').style.transform='';root.classList.add('locked');root.classList.remove('crash','tapping');run++;busy=false;done=false;lit=false;$('#tale').hidden=true;$('#box').classList.remove('open','yes','nope');$('#gate').classList.remove('gone');$('#q2').hidden=$('#q3').hidden=true;$('#q1').hidden=false;$('#q1').classList.remove('out');$('#q3h').textContent="And who's it for?";S.n=$('#name').value='';S.kind='trip';S.d='Paris';kind('trip')};
 
 /* ---------- build repeated bits ---------- */
 const G=[['socks?',.14,.2],['a candle?',.74,.16],['that avocado thing?',.5,.84],['bath salts?',.1,.72],['a mug?',.84,.7],['a book you haven\'t read?',.34,.1],['a smaller candle?',.62,.93]];
@@ -616,7 +631,9 @@ const SC={
 const secs=Object.keys(SC).map(k=>({k,e:$('#'+k),b:$$(`#${k} .bt[data-r]`).map(e=>({e,r:e.dataset.r.split(',').map(v=>+v/(k==='attempts'?AT:1))})),p:-1}));
 function layout(){W=innerWidth;H=innerHeight;wide=W>=900;const r=Math.min(2,devicePixelRatio||1);cv.width=W*r;cv.height=H*r;$('#grid').style.setProperty('--cols',W<700?(H<700?23:19):31);secs.forEach(s=>{s.top=s.e.offsetTop;s.h=s.e.offsetHeight;s.p=-1});ask=true}
 let y=scrollY;
-const prog=s=>{const p=(y-s.top)/(s.h-H),k=.72/AT;return s.k==='attempts'&&S.path==='no'?k+(1-k)*p:p}; // NO joins #attempts after the opener
+// #take2 waits at the padlock question so a flick can't jump it. Its 8.3 screens = 8 of story + .3 of waiting.
+const Q=.548,T2=8,WT=.3,t2p=x=>(x<=Q*T2?x:x<=Q*T2+WT?Q*T2:x-WT)/T2,t2x=p=>p*T2+(p>Q?WT:p===Q?WT/2:0);
+const prog=s=>{const p=(y-s.top)/(s.h-H),k=.72/AT;return s.k==='attempts'&&S.path==='no'?k+(1-k)*p:s.k==='take2'&&p>0&&p<1?t2p(p*(T2+WT)):p}; // NO joins #attempts after the opener
 function frame(){
   const ty=scrollY;y+=(ty-y)*(calm?1:.16);if(Math.abs(ty-y)<.4||Math.abs(ty-y)>H*2)y=ty;
   if((ask||frame.y!==y)&&!root.classList.contains('locked')){
@@ -634,11 +651,36 @@ function frame(){
 }
 addEventListener('resize',()=>{if(innerWidth!==W||Math.abs(innerHeight-H)>140)layout()});
 
+/* ---------- tap through instead of scrolling: glides from one line to the next, so none get missed ---------- */
+const STOP={memory:[0,.18,.35,.49,.92],days:[.2,.62,.95],attempts:[.2,.95,1.66,2.6,4.42,5.95],drum:[.3],take2:[.065,.185,.24,.32,.405,Q,.65,.95]};
+function stops(){
+  const a=[],no=S.path==='no',k=.72/AT;
+  for(const s of secs){if(!s.h)continue;
+    if(s.k==='attempts'&&no){const e=$('#pick');for(let v=0;v<Math.max(1,e.offsetHeight-H*.9);v+=H*.6)a.push(e.offsetTop+Math.min(v,Math.max(0,e.offsetHeight-H)))}
+    for(let p of STOP[s.k]){if(s.k==='attempts'){p/=AT;if(no){if(p<k)continue;p=(p-k)/(1-k)}}else if(s.k==='take2')p=t2x(p)/(T2+WT);a.push(s.top+p*(s.h-H))}}
+  a.push($('#offer').offsetTop);return a.map(Math.round);
+}
+let run=0,busy=false;
+function glide(to){
+  const from=scrollY,d=to-from,id=++run,ms=cl(Math.abs(d)/H*1000,600,3400),t0=performance.now();if(calm){scrollTo(0,to);return}
+  busy=true;requestAnimationFrame(function f(t){if(id!==run)return;const q=cl((t-t0)/ms);scrollTo(0,from+d*(q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2));if(q<1)requestAnimationFrame(f);else busy=false});
+}
+const go=d=>{if(busy)return;const v=scrollY,s=stops(),to=d>0?s.find(n=>n>v+12):s.filter(n=>n<v-12).pop()||0;if(to!==undefined)glide(to)};
+['touchmove','wheel'].forEach(n=>addEventListener(n,()=>{run++;busy=false},{passive:true})); // their own scroll always wins
+$('#tapNext').onclick=()=>go(1);$('#tapBack').onclick=()=>go(-1);
+const tapUI=()=>{const on=!root.classList.contains('locked'),t=root.classList.contains('tapping');$('#tapBar').classList.toggle('on',on&&scrollY<$('#offer').offsetTop-12);$('#tapStart').classList.toggle('on',on&&!t&&scrollY<H*.25)};
+setInterval(tapUI,200);
+document.addEventListener('click',e=>{
+  if(e.target.closest('.tapOn')){root.classList.add('tapping');keep.classList.remove('on');tapUI();go(1);return}
+  if(!root.classList.contains('tapping')||!$('#tapBar').classList.contains('on')||e.target.closest('a,button,input,label,#gate,#pick'))return;
+  go(1);
+});
+
 /* ---------- "Keep scrolling", after 3 still seconds. Never where a tap is wanted, nor after the reveal ---------- */
-let still=0;const keep=$('#keep'),moved=()=>{still=performance.now();keep.classList.remove('on')};
+let still=0;const keep=$('#keep'),moved=e=>{if(e&&e.target.closest&&e.target.closest('#keep'))return;still=performance.now();keep.classList.remove('on')};
 ['scroll','pointerdown','input','keydown'].forEach(n=>addEventListener(n,moved,{passive:true}));
 setInterval(()=>{
-  if(root.classList.contains('locked')||performance.now()-still<3000)return;
+  if(root.classList.contains('locked')||root.classList.contains('tapping')||performance.now()-still<3000)return;
   const s=secs.filter(s=>s.h&&y>=s.top).pop(),p=s?prog(s):0;
   const ok=s&&(s.k==='memory'?p>.07:s.k==='days'?p>.43&&p<1:s.k==='attempts'?p*AT>.56&&p<.97:s.k==='take2'?p<.8:false);
   keep.classList.toggle('on',!!ok);
