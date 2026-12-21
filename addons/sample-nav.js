@@ -5,6 +5,7 @@
    Prices goes back to the sales page the visitor came from (/simple/, /interactive/ or the root).
    Left/right arrow keys switch too (not while typing in the lock), and stop at the ends.
    Also shows a "You're Dad..." card before the page opens, so a visitor knows whose shoes they're in.
+   The pill stays usable over the card, and the card has its own previous/next links, so people can flick through without opening each one.
    The `you` lines must never give away the present. */
 (function () {
   if (window.top !== window.self) return;
@@ -47,7 +48,7 @@
 
   var css = document.createElement('style');
   css.textContent =
-    '#sampleNavBar{position:fixed;left:12px;top:max(12px, env(safe-area-inset-top));z-index:50;color:#fff;font:600 14px/1 "Archivo",system-ui,sans-serif}' +
+    '#sampleNavBar{position:fixed;left:12px;top:max(12px, env(safe-area-inset-top));z-index:80;color:#fff;font:600 14px/1 "Archivo",system-ui,sans-serif}' +
     '#sampleNavBar .pill,#sampleNavBar ul{background:rgba(10,12,20,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);' +
     'border:1px solid rgba(255,255,255,.18);box-shadow:0 6px 20px rgba(0,0,0,.35)}' +
     '#sampleNavBar .pill{display:inline-flex;border-radius:999px;overflow:hidden}' +
@@ -113,16 +114,18 @@
     '#sampleSet p{max-width:17em;font:600 clamp(26px,6.6vw,42px)/1.25 "Fraunces",Georgia,serif;text-wrap:balance}' +
     '#sampleSet button{min-height:52px;padding:0 34px;border:0;border-radius:999px;background:#d9a943;color:#14192b;cursor:pointer;' +
     'font:700 17px/1 "Archivo",system-ui,sans-serif}' +
-    '#sampleSet a{display:flex;align-items:center;min-height:44px;margin-top:-14px;color:#c3c5cf;font:500 15px/1.2 "Archivo",system-ui,sans-serif;text-underline-offset:4px}' +
+    '#sampleSet .flick{display:flex;justify-content:center;gap:28px;margin-top:-10px}' +
+    '#sampleSet a{display:flex;align-items:center;min-height:44px;color:#c3c5cf;font:500 15px/1.2 "Archivo",system-ui,sans-serif;text-underline-offset:4px}' +
     '#sampleSet button:focus-visible{outline:3px solid #f0d48a;outline-offset:3px}' +
     'html.sampleHeld,html.sampleHeld body{overflow:hidden}';
   var root = document.documentElement;
   var set = document.createElement('div');
   set.id = 'sampleSet';
   set.setAttribute('role', 'dialog');
-  set.setAttribute('aria-modal', 'true');
   set.setAttribute('aria-labelledby', 'sampleYou');
-  set.innerHTML = '<small>A sample Drumroll page</small><p id="sampleYou"></p><button type="button">Open it</button><a href="' + prices + '">Back to prices</a>';
+  set.innerHTML = '<small>A sample Drumroll page</small><p id="sampleYou"></p><button type="button">Open it</button><div class="flick">' +
+    (SAMPLES[i - 1] ? '<a class="prev" href="' + url(SAMPLES[i - 1]) + '" aria-label="Previous sample: ' + SAMPLES[i - 1].name + '">&lsaquo;&nbsp;' + SAMPLES[i - 1].name + '</a>' : '') +
+    (SAMPLES[i + 1] ? '<a class="next" href="' + url(SAMPLES[i + 1]) + '" aria-label="Next sample: ' + SAMPLES[i + 1].name + '">' + SAMPLES[i + 1].name + '&nbsp;&rsaquo;</a>' : '') + '</div>';
   set.querySelector('p').textContent = SAMPLES[i].you;
   root.classList.add('sampleHeld');
   document.body.appendChild(set);

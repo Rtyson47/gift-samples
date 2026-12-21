@@ -127,6 +127,7 @@ html:not(.tapping) .tp,.tapping .sp,.tapping .cue{display:none}
 /* 365 dots */
 #days{height:420vh}
 #grid{position:absolute;left:50%;top:50%;transform:translate(-50%,-44%);display:grid;grid-template-columns:repeat(var(--cols,31),1fr);gap:clamp(4px,.55vw,8px);width:min(820px,100% - 44px)}
+#grid.ask{cursor:pointer}
 #grid i{aspect-ratio:1;border-radius:50%;background:#2b3458;transition:background .25s}
 #grid i.on{background:var(--cream)}
 #extra{position:absolute;left:0;top:0;width:100px;height:100px;margin:-50px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3cf,var(--gold) 60%);box-shadow:0 0 60px 12px rgba(217,169,67,.45);transform:scale(0)}
@@ -364,7 +365,7 @@ footer button{min-height:44px;text-decoration:underline;text-underline-offset:4p
 <section class="sc no" id="days"><div class="st">
   <div id="grid" aria-hidden="true"></div><div id="extra" aria-hidden="true"></div>
   <div class="bt top" data-r="-1,.42"><h2 class="mid">How many days did you spend with <span data-t="{n}" data-no="them"></span> this year?</h2></div>
-  <div class="bt bot" data-r="-1,.42"><label for="rng" style="font-weight:600"><span id="dn"></span></label><br><input id="rng" type="range" min="1" max="200" value="14"></div>
+  <div class="bt bot" data-r="-1,.42"><label for="rng" style="font-weight:600"><span id="dn"></span></label><br><input id="rng" type="range" min="1" max="364" value="14"></div>
   <div class="bt top" data-r=".47,.68"><h2 class="mid">Now give <span data-t="{n}" data-no="them"></span> one more.</h2></div>
   <div class="bt c" data-r=".8,1.2" style="color:var(--ink)"><div><h2 class="big">That's the present.</h2><p class="it" style="margin-top:14px">One whole day that's already in the diary.</p></div></div>
 </div></section>
@@ -551,6 +552,14 @@ $('#smps').innerHTML=[['sample-dad/','racer','For Dad'],['sample-mum/','venice',
 const dots=$$('#grid i'),rng=$('#rng');
 function day(){const v=+rng.value;dots.forEach((d,i)=>d.classList.toggle('on',i<v));$('#dn').textContent=`${v} ${v===1?'day':'days'}. Drag it to be honest.`;ask=true}
 rng.oninput=day;day();
+/* press a dot to fill up to it, while the question is showing; 364 at most, so there's always one more to give */
+const asking=()=>+getComputedStyle($('#days .bot')).opacity>.5;
+$('#days .st').addEventListener('click',e=>{
+  if(e.target.closest('input,label,button,a')||!asking())return;
+  const g=$('#grid').getBoundingClientRect();if(e.clientX<g.left||e.clientX>g.right||e.clientY<g.top||e.clientY>g.bottom)return;
+  let n=0,best=1e9;dots.forEach((d,i)=>{const r=d.getBoundingClientRect(),q=Math.hypot(r.left+r.width/2-e.clientX,r.top+r.height/2-e.clientY);if(q<best){best=q;n=i}});
+  rng.value=n+1;day();e.stopPropagation(); // in tap mode this press sets the days, it doesn't move the page on
+});
 
 /* ---------- sound: made in the browser, only after a press ---------- */
 let ac,nb;
@@ -608,6 +617,7 @@ const SC={
   figs.forEach((f,i)=>{const z=-1500+q*5600-(i*260),a=i*2.4,rx=W*(wide?.36:.3),ry=H*.31,o=seg(z,-2600,-1500)*(1-seg(z,480,690))*seg(q,0,.07)*(1-seg(q,.95,1)),k=900/Math.max(60,900-z);f.style.opacity=o;f.style.visibility=o>.01?'visible':'hidden';f.style.zIndex=Math.round(z+6000);f.style.transform=`translate(${Math.cos(a)*rx*k}px,${Math.sin(a)*ry*k}px) scale(${k}) rotate(${Math.sin(i*5)*7}deg)`});
  },
  days(p){
+  $('#grid').classList.toggle('ask',p<.4);
   const g=$('#grid'),i=Math.min(364,+rng.value),d=dots[i],r=d.getBoundingClientRect(),s=$('#days .st').getBoundingClientRect(),q=seg(p,.5,.6),b=ez(seg(p,.68,.82)),e=$('#extra');
   const x=mix(r.left+r.width/2,W/2,b),y=mix(r.top-s.top+r.height/2,H/2,b),full=Math.hypot(W,H)/90;
   e.style.transform=`translate(${x}px,${y}px) scale(${mix(out(q)*(r.width/100)*2.1,full,b)})`;g.style.opacity=1-b;
