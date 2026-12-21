@@ -184,12 +184,13 @@ html[data-path=no] #attempts{height:688vh}
 
 /* the drum */
 #drum{height:230vh;margin-top:-100vh;z-index:2}
-#drum .st{background:var(--deep)}
+#drum .st{background:var(--deep);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.holding,.holding *{user-select:none!important;-webkit-user-select:none!important}
 #spot{position:absolute;inset:0;background:radial-gradient(ellipse 46% 40% at 50% 62%,#3d4a80 0,#1b2344 50%,transparent 100%)}
 #drum .top{top:clamp(64px,11svh,116px);opacity:1}
 #hit{position:absolute;left:50%;top:58%;width:min(400px,84vw,56svh);transform:translate(-50%,-50%);touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;border-radius:40px}
 #hit svg{display:block;width:100%;overflow:visible;pointer-events:none}
-#hold{position:absolute;left:0;right:0;bottom:clamp(28px,7svh,70px);text-align:center;font-weight:700;font-size:18px}
+#hold{touch-action:pan-y;position:absolute;left:0;right:0;bottom:clamp(28px,7svh,70px);text-align:center;font-weight:700;font-size:18px}
 #hold i{display:block;width:min(260px,60vw);height:8px;margin:12px auto 0;border-radius:9px;background:#2b3458;overflow:hidden}
 #hold i::after{content:"";display:block;height:100%;width:100%;background:var(--gold);transform-origin:0 0;transform:scaleX(var(--v,0))}
 #hold small{display:block;margin-top:10px;font-weight:500;font-size:15px;color:var(--mut)}
@@ -556,8 +557,12 @@ const bang=()=>{if(!ac)return;const t=ac.currentTime;noise(t,1.9,.5,'highpass',4
 /* ---------- the drum ---------- */
 let held=false,pow=0,side=0,nextHit=0,done=false,last=0;
 const hit=$('#hit'),sL=$('#sL'),sR=$('#sR');
-const down=e=>{if(done)return;audio();held=true;kick()},up=()=>{if(!held)return;held=false;if(!done)$('#hmsg').textContent=pow<.25?'Keep it held down':'So close. Hold it longer'};
-hit.onpointerdown=down;addEventListener('pointerup',up);addEventListener('pointercancel',up);hit.oncontextmenu=e=>e.preventDefault();
+let downAt=0,upAt=-1e4;
+const down=e=>{if(done)return;audio();held=true;downAt=performance.now();root.classList.add('holding');kick()},up=()=>{root.classList.remove('holding');if(downAt){downAt=0;upAt=performance.now()}if(!held)return;held=false;if(!done)$('#hmsg').textContent=pow<.25?'Keep it held down':'So close. Hold it longer'};
+/* a press on the words counts too. After 150ms still, a drifting thumb keeps the roll going; a quick flick still scrolls */
+[hit,$('#hold')].forEach(el=>{el.onpointerdown=down;el.oncontextmenu=e=>e.preventDefault();el.addEventListener('touchmove',e=>{if(downAt&&e.cancelable&&performance.now()-downAt>150)e.preventDefault()},{passive:false})});
+addEventListener('selectstart',e=>{if(downAt)e.preventDefault()});
+addEventListener('pointerup',up);addEventListener('pointercancel',up);
 hit.onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();down()}};hit.onkeyup=up;hit.onblur=up;
 let drumming=false;
 function kick(){if(!drumming){drumming=true;last=performance.now();requestAnimationFrame(roll)}}
@@ -675,6 +680,7 @@ const tapUI=()=>{const on=!root.classList.contains('locked'),t=root.classList.co
 setInterval(tapUI,200);
 document.addEventListener('click',e=>{
   if(e.target.closest('.tapOn')){root.classList.add('tapping');keep.classList.remove('on');tapUI();go(1);return}
+  if(performance.now()-upAt<400)return; // letting go of the drum isn't a tap
   if(!root.classList.contains('tapping')||!$('#tapBar').classList.contains('on')||e.target.closest('a,button,input,label,#gate,#pick'))return;
   go(1);
 });
