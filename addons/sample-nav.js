@@ -1,8 +1,9 @@
-/* Sample switcher for the full-screen samples: "‹ 2 of 4 ›" pill, top left.
+/* Sample bar for the full-screen samples: "‹ Prices | Samples" pill, top left, there all the way through.
+   Samples opens a list of all of them, so nobody has to page round to get out (Kristen, 2026-12-21).
    Loaded only by the public samples (<script id="sampleNav" ...>); deploy.sh new-order strips it,
    so order pages never get it. Hidden inside the sales page's phone frame, which has its own tabs.
-   Like the "get one made" pill, it shows on the intro and at the end only, so it never covers a caption.
-   Left/right arrow keys switch too (not while typing in the lock).
+   Prices goes back to the sales page the visitor came from (/simple/, /interactive/ or the root).
+   Left/right arrow keys switch too (not while typing in the lock), and stop at the ends.
    Also shows a "You're Dad..." card before the page opens, so a visitor knows whose shoes they're in.
    The `you` lines must never give away the present. */
 (function () {
@@ -26,50 +27,82 @@
   var parts = location.pathname.split('/').filter(Boolean);
   if (parts[parts.length - 1] === 'index.html') parts.pop();
   var here = parts[parts.length - 1];
-  var i = SAMPLES.findIndex(function (s) { return s.dir === here; });
-  if (i < 0) return;
-  var n = SAMPLES.length;
-  var prev = SAMPLES[(i - 1 + n) % n], next = SAMPLES[(i + 1) % n];
+  var i = SAMPLES.findIndex(function (s) { return s.dir === here; });   // -1: a sample left out of the list (sample-photos)
   var url = function (s) { return '../' + s.dir + '/'; };
+
+  /* which sales page to go back to; remembered while they move between samples */
+  var from = '';
+  try {
+    var r = document.referrer && new URL(document.referrer);
+    if (r && r.origin === location.origin) {
+      var last = r.pathname.replace(/index\.html$/, '').split('/').filter(Boolean).pop();
+      if (last === 'simple' || last === 'interactive') from = last + '/';
+      else if (r.pathname.replace(/index\.html$/, '') === new URL('../', location.href).pathname) from = './';
+      if (from) sessionStorage.setItem('drFrom', from);
+    }
+    from = from || sessionStorage.getItem('drFrom') || '';
+  } catch (e) {}
+  var prices = '../' + (/^(simple|interactive)\/$/.test(from) ? from : '') + '#price';
+  document.querySelectorAll('#sampleTag, #credits a[href="../"]').forEach(function (a) { a.href = prices; });
 
   var css = document.createElement('style');
   css.textContent =
-    '#sampleNavBar{position:fixed;left:12px;top:max(12px, env(safe-area-inset-top));z-index:50;display:flex;align-items:center;' +
-    'background:rgba(10,12,20,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);' +
-    'border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.35);color:#fff;font:600 11px/1 "Archivo",system-ui,sans-serif;' +
-    'letter-spacing:.14em;text-transform:uppercase;transition:opacity .3s ease}' +
-    '#sampleNavBar a{display:flex;align-items:center;justify-content:center;width:38px;height:36px;color:#fff;text-decoration:none;' +
-    'font-size:20px;letter-spacing:0;border-radius:999px}' +
-    '#sampleNavBar a:hover,#sampleNavBar a:focus-visible{background:rgba(255,255,255,.14);outline:none}' +
-    '#sampleNavBar span{padding:0 2px;white-space:nowrap}';
+    '#sampleNavBar{position:fixed;left:12px;top:max(12px, env(safe-area-inset-top));z-index:50;color:#fff;font:600 14px/1 "Archivo",system-ui,sans-serif}' +
+    '#sampleNavBar .pill,#sampleNavBar ul{background:rgba(10,12,20,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);' +
+    'border:1px solid rgba(255,255,255,.18);box-shadow:0 6px 20px rgba(0,0,0,.35)}' +
+    '#sampleNavBar .pill{display:inline-flex;border-radius:999px;overflow:hidden}' +
+    '#sampleNavBar a,#sampleNavBar button{display:flex;align-items:center;min-height:44px;padding:0 15px;border:0;background:none;color:#fff;' +
+    'font:inherit;text-decoration:none;cursor:pointer;white-space:nowrap}' +
+    '#sampleNavBar button{border-left:1px solid rgba(255,255,255,.18)}' +
+    '#sampleNavBar a:hover,#sampleNavBar button:hover{background:rgba(255,255,255,.14)}' +
+    '#sampleNavBar a:focus-visible,#sampleNavBar button:focus-visible{outline:2px solid #f0d48a;outline-offset:-3px}' +
+    '#sampleNavBar ul{list-style:none;margin:8px 0 0;padding:6px 0;border-radius:16px;background:rgba(10,12,20,.96);max-height:calc(100vh - 90px);overflow:auto}' +
+    '#sampleNavBar ul[hidden]{display:none}#sampleNavBar [aria-current]{color:#f0d48a}' +
+    '@media(max-width:900px){#rhyme{top:calc(max(12px, env(safe-area-inset-top)) + 58px) !important}}';   // the running tally sits under the pill
   document.head.appendChild(css);
 
   var bar = document.createElement('nav');
   bar.id = 'sampleNavBar';
-  bar.setAttribute('aria-label', 'Other samples');
+  bar.setAttribute('aria-label', 'Prices and other samples');
   bar.innerHTML =
-    '<a href="' + url(prev) + '" aria-label="Previous sample: ' + prev.name + '" title="' + prev.name + '">&lsaquo;</a>' +
-    '<span>Sample ' + (i + 1) + ' of ' + n + '</span>' +
-    '<a href="' + url(next) + '" aria-label="Next sample: ' + next.name + '" title="' + next.name + '">&rsaquo;</a>';
+    '<div class="pill"><a href="' + prices + '" aria-label="Back to prices">&lsaquo;&nbsp;Prices</a>' +
+    '<button type="button" aria-expanded="false" aria-controls="sampleList">Samples</button></div>' +
+    '<ul id="sampleList" hidden>' + SAMPLES.map(function (s, k) {
+      return '<li><a href="' + url(s) + '"' + (k === i ? ' aria-current="page"' : '') + '>' + s.name + '</a></li>';
+    }).join('') + '</ul>';
   document.body.appendChild(bar);
-
-  var show = function () {
-    var doc = document.documentElement;
-    var on = scrollY < innerHeight * 0.4 || scrollY + innerHeight > doc.scrollHeight - innerHeight * 0.6;
-    bar.style.opacity = on ? 1 : 0;
-    bar.style.pointerEvents = on ? 'auto' : 'none';
-  };
-  addEventListener('scroll', show, { passive: true });
-  addEventListener('resize', show);
-  show();
+  var btn = bar.querySelector('button'), list = bar.querySelector('ul');
+  var open = function (on) { list.hidden = !on; btn.setAttribute('aria-expanded', on); };
+  btn.onclick = function () { open(list.hidden); };
+  /* a tap elsewhere only closes the list: it mustn't also move the page on in tap mode */
+  document.addEventListener('click', function (e) {
+    if (list.hidden || bar.contains(e.target)) return;
+    open(false); e.preventDefault(); e.stopPropagation();
+  }, true);
 
   addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !list.hidden) { open(false); btn.focus(); return; }
     var t = e.target;
-    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (i < 0 || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
-    if (e.key === 'ArrowLeft') location.href = url(prev);
-    else if (e.key === 'ArrowRight') location.href = url(next);
+    var to = e.key === 'ArrowLeft' ? SAMPLES[i - 1] : e.key === 'ArrowRight' ? SAMPLES[i + 1] : 0;
+    if (to) location.href = url(to);
   });
+
+  /* the lock: a visitor who doesn't know the answer can still see what's behind it */
+  var gate = document.getElementById('gate'), note = document.getElementById('note'), box = document.getElementById('gatebox');
+  if (gate && note && box) {
+    css.textContent += '#lockPeek{min-height:44px;padding:0 14px;border:0;background:none;color:#c3c5cf;cursor:pointer;font:500 15px/1.2 "Archivo",system-ui,sans-serif;' +
+      'text-decoration:underline;text-underline-offset:4px}#gate.done #lockPeek{display:none}';
+    var peek = document.createElement('button');
+    peek.type = 'button'; peek.id = 'lockPeek'; peek.textContent = 'Or open it for me';
+    peek.onclick = function () {
+      gate.classList.add('done'); note.classList.add('show');
+      setTimeout(function () { note.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }, 450);
+    };
+    box.appendChild(peek);
+  }
+  if (i < 0) return;
 
   /* the card before the page */
   css.textContent +=
@@ -80,6 +113,7 @@
     '#sampleSet p{max-width:17em;font:600 clamp(26px,6.6vw,42px)/1.25 "Fraunces",Georgia,serif;text-wrap:balance}' +
     '#sampleSet button{min-height:52px;padding:0 34px;border:0;border-radius:999px;background:#d9a943;color:#14192b;cursor:pointer;' +
     'font:700 17px/1 "Archivo",system-ui,sans-serif}' +
+    '#sampleSet a{display:flex;align-items:center;min-height:44px;margin-top:-14px;color:#c3c5cf;font:500 15px/1.2 "Archivo",system-ui,sans-serif;text-underline-offset:4px}' +
     '#sampleSet button:focus-visible{outline:3px solid #f0d48a;outline-offset:3px}' +
     'html.sampleHeld,html.sampleHeld body{overflow:hidden}';
   var root = document.documentElement;
@@ -88,7 +122,7 @@
   set.setAttribute('role', 'dialog');
   set.setAttribute('aria-modal', 'true');
   set.setAttribute('aria-labelledby', 'sampleYou');
-  set.innerHTML = '<small>A sample Drumroll page</small><p id="sampleYou"></p><button type="button">Open it</button>';
+  set.innerHTML = '<small>A sample Drumroll page</small><p id="sampleYou"></p><button type="button">Open it</button><a href="' + prices + '">Back to prices</a>';
   set.querySelector('p').textContent = SAMPLES[i].you;
   root.classList.add('sampleHeld');
   document.body.appendChild(set);

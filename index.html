@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <title>Drumroll: got someone a present you can't wrap?</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Got someone a present you can't wrap? Tap through this page to see what a Drumroll gift page does: a private web page of your photos and stories that ends by revealing their present. £20 until Christmas, ready within 24 hours of paying.">
+<meta name="description" content="Got someone a present you can't wrap? Tap through this page to see what a Drumroll gift page does: a private web page of your photos and stories that ends by revealing their present. £20 until the end of Boxing Day, ready within 24 hours of paying.">
 <meta property="og:title" content="Got someone a present you can't wrap? Tap through this.">
-<meta property="og:description" content="A private web page of your photos and stories that ends by revealing their present. £20 until Christmas, then £35. Ready within 24 hours of paying, or within 3 hours with Express.">
+<meta property="og:description" content="A private web page of your photos and stories that ends by revealing their present. £20 until the end of Boxing Day, then £35. Ready within 24 hours of paying, or within 3 hours with Express.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://drumrollgifts.com/">
 <meta property="og:image" content="https://rtyson47.github.io/gift-samples/og.png?v=3">
@@ -267,6 +267,10 @@ html[data-path=no] #attempts{height:688vh}
 .wh button{height:44px;font-size:20px;color:var(--gold-l)}.wh button:hover{background:#283054}
 .wh output{font:700 44px/1.15 var(--serif);font-variant-numeric:tabular-nums}
 #lmsg{min-height:3em;margin-top:18px;text-align:center;font-weight:600}
+#lock.ok #lb,#lock.ok #shk{opacity:.9}#lopen{display:block;margin:0 auto;min-height:44px;padding:0 14px;color:#d5e3da;font-size:15px;text-decoration:underline;text-underline-offset:4px}#lock.ok #lopen{display:none}
+#inside{margin-top:6px;border-radius:16px;overflow:hidden;background:var(--cream);color:var(--ink)}#inside:not([hidden]){animation:inside .6s cubic-bezier(.2,.7,.2,1)}@keyframes inside{from{opacity:0;transform:translateY(-24px)}}
+#inside img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}#inside div{padding:16px 20px 20px;display:grid;gap:12px}#inside b{font:700 20px/1.25 var(--serif)}#inside small{display:block;font-size:14px;font-weight:600;color:var(--green)}
+@media(prefers-reduced-motion:reduce){#inside:not([hidden]){animation:none}}
 #big ul{list-style:none;margin-top:22px;border-top:1px solid #35715b}
 #big li{padding:14px 0;border-bottom:1px solid #35715b}
 #big li b{font:700 20px/1.2 var(--serif);display:block}
@@ -430,7 +434,7 @@ footer button{min-height:44px;text-decoration:underline;text-underline-offset:4p
 
 <section id="offer"><div class="w">
   <h2 class="big">You buy the present. I make the page that reveals it.</h2>
-  <p class="lead"><b>I'll make <span data-t="{n}'s" data-no="yours"></span> for you, for £20 until Christmas.</b> You send 5 to 10 photos and a few stories. I turn them into a private web page that <span data-t="{n} scrolls" data-no="they scroll"></span> through on a phone, and the last thing on it is the present.</p>
+  <p class="lead"><b>I'll make <span data-t="{n}'s" data-no="yours"></span> for you, for £20 until the end of Boxing Day.</b> You send 5 to 10 photos and a few stories. I turn them into a private web page that <span data-t="{n} scrolls" data-no="they scroll"></span> through on a phone, and the last thing on it is the present.</p>
   <ol class="how">
     <li><h3>Tell me about <span data-t="{n}" data-no="them"></span></h3><p>The form takes about 10 minutes. Phone photos are fine. I email you a link to pay.</p></li>
     <li><h3>Check the draft</h3><p>It's in your inbox within 24 hours of paying, or 3 hours with Express. One round of changes is included.</p></li>
@@ -440,9 +444,9 @@ footer button{min-height:44px;text-decoration:underline;text-underline-offset:4p
   <p class="lead" style="margin-top:10px">The people in them are made up. The pages are what you'd get.</p>
   <div class="smps" id="smps"></div>
   <div id="price">
-    <div><h3 class="mid">Launch offer, until Christmas</h3><p>Last orders are midnight on Christmas Eve. The page only opens for people you give the link to.</p></div>
-    <div><b>Standard</b><div class="pr"><strong>£20</strong><span>Save £15. £35 from 27 December.</span></div><p>Ready within 24 hours of paying. Pay by midnight on Wednesday 23 December to have it for Christmas morning.</p><a class="btn" href="https://tally.so/r/q5Bga5">Order Standard</a></div>
-    <div><b>Express</b><div class="pr"><strong>£35</strong><span>Save £15. £50 from 27 December.</span></div><p>Ready within 3 hours of paying, ahead of Standard orders.</p><a class="btn" href="https://tally.so/r/q5Bga5">Order Express</a></div>
+    <div><h3 class="mid">Launch offer, until the end of Boxing Day</h3><p>The page only opens for people you give the link to.</p></div>
+    <div><b>Standard</b><div class="pr"><strong>£20</strong><span>Save £15. £35 after Boxing Day.</span></div><p>Ready within 24 hours of paying. Pay by midnight on Wednesday 23 December to have it for Christmas morning.</p><a class="btn" href="https://tally.so/r/q5Bga5">Order Standard</a></div>
+    <div><b>Express</b><div class="pr"><strong>£35</strong><span>Save £15. £50 after Boxing Day.</span></div><p>Ready within 3 hours of paying, ahead of Standard orders. Pay by midnight on Christmas Eve to have it for Christmas morning.</p><a class="btn" href="https://tally.so/r/q5Bga5">Order Express</a></div>
   </div>
   <div id="faq"><h2 class="mid">Questions</h2>
     <details><summary>Who can see it?</summary><p>Anyone you give the link to, and nobody else. The address is long and random, the page tells search engines not to list it, and nothing links to it. Ask and I'll take it down.</p></details>
@@ -457,7 +461,9 @@ footer button{min-height:44px;text-decoration:underline;text-underline-offset:4p
     <p class="lead" style="color:#d5e3da">Have a go at the padlock. The code's Christmas Day: day, then month.</p>
     <ul><li><b>Locked chapters</b>Every memory opens with a puzzle from your own stories.</li><li><b>A treasure hunt round the house</b>Printed codes to hide, each one unlocking the next clue.</li><li><b>An escape room</b>One Christmas room, four hidden digits, the present behind the last lock.</li></ul>
     <p style="margin-top:20px">The puzzle version isn't on sale yet. If you want one, email <a href="mailto:drumrollgifts@gmail.com?subject=Puzzle%20version">drumrollgifts@gmail.com</a>.</p></div>
-  <div id="lock"><div id="shk"></div><div id="lb"><div id="whl"></div></div><p id="lmsg" role="status">Four digits. You've got this.</p></div>
+  <div id="lock"><div id="shk"></div><div id="lb"><div id="whl"></div></div><p id="lmsg" role="status">Four digits. You've got this.</p>
+    <button type="button" id="lopen">Or open it for me</button>
+    <div id="inside" hidden><img src="interactive/img/dog.jpg" alt="A boxer dog" loading="lazy"><div><p><b>Ate my left boot. Looked like this about it.</b></p><p><small>Next clue</small>Look inside the right one.</p></div></div></div>
 </div></section>
 </main>
 <footer><div class="w"><span class="wm" style="color:var(--cream)">Drumr<i>o</i>ll</span><span>What you type here stays on your device.</span><button type="button" id="again">Start again with a different answer</button></div></footer>
@@ -528,7 +534,7 @@ function begin(to){
   if(to)$(to).scrollIntoView();else scrollTo(0,0);
 }
 $('#skip').onclick=$('#nav .wm').onclick=e=>{e.preventDefault();begin('#offer')};
-$('#again').onclick=()=>{scrollTo(0,0);y=0;$('#nav').className='';$('#nav').style.visibility=$('#skip').style.visibility='';$('#rib').style.transform='';root.classList.add('locked');root.classList.remove('crash','tapping');run++;busy=false;done=false;lit=false;$('#tale').hidden=true;$('#box').classList.remove('open','yes','nope');$('#gate').classList.remove('gone');$('#q2').hidden=$('#q3').hidden=true;$('#q1').hidden=false;$('#q1').classList.remove('out');$('#q3h').textContent="And who's it for?";S.n=$('#name').value='';S.kind='trip';S.d='Paris';kind('trip')};
+$('#again').onclick=()=>{if(location.hash)history.replaceState(null,'',location.pathname);scrollTo(0,0);y=0;$('#nav').className='';$('#nav').style.visibility=$('#skip').style.visibility='';$('#rib').style.transform='';root.classList.add('locked');root.classList.remove('crash','tapping');run++;busy=false;done=held=auto=false;miss=0;lit=false;$('#tale').hidden=true;$('#box').classList.remove('open','yes','nope');$('#gate').classList.remove('gone');$('#q2').hidden=$('#q3').hidden=true;$('#q1').hidden=false;$('#q1').classList.remove('out');$('#q3h').textContent="And who's it for?";S.n=$('#name').value='';S.kind='trip';S.d='Paris';kind('trip')};
 
 /* ---------- build repeated bits ---------- */
 const G=[['socks?',.14,.2],['a candle?',.74,.16],['that avocado thing?',.5,.84],['bath salts?',.1,.72],['a mug?',.84,.7],['a book you haven\'t read?',.34,.1],['a smaller candle?',.62,.93]];
@@ -538,7 +544,7 @@ $('#tun').innerHTML=T.map(t=>`<figure><img src="interactive/img/${t}.jpg" alt=""
 $('#grid').innerHTML='<i></i>'.repeat(365);
 $('#picks').innerHTML=[['dinner','pasta',"I'm cooking you dinner","Three courses. I do the washing up too."],['day','sunset','A day with me',"Planned start to finish. Costs nothing but the day."],['sundays','pancakes','Breakfast in bed',"Every Sunday in January, with the good jam."],['trip','venice','A weekend away',"Somewhere you keep saying you'll go."]].map(p=>`<button class="pk" type="button" data-k="${p[0]}"><img src="interactive/img/${p[1]}.jpg" alt=""><span><b>${p[2]}</b><small>${p[3]}</small></span></button>`).join('');
 $('#picks').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.kind=b.dataset.k;S.d=S.kind==='trip'?'Venice':'';fill();setTimeout(()=>scrollTo({top:$('#attempts').offsetTop+innerHeight*.3,behavior:calm?'auto':'smooth'}),350)};
-const U='https://rtyson47.github.io/gift-samples/';
+const U=/\/interactive\//.test(location.pathname)?'../':'./'; // same site, so a sample knows which page to go back to
 $('#smps').innerHTML=[['sample-dad/','racer','For Dad'],['sample-mum/','venice','For Mum'],['sample-kid/','fireworks','For a kid'],['sample-nan/','ballroom','For Nan']].map(s=>`<a class="smp" href="${U+s[0]}" target="_blank" rel="noopener"><img src="interactive/img/${s[1]}.jpg" alt="" loading="lazy"><span>${s[2]}</span></a>`).join('');
 
 /* ---------- the 365 dots ---------- */
@@ -555,10 +561,13 @@ const tap=h=>{if(!ac)return;const t=ac.currentTime;noise(t,.08,.12+.4*h,'bandpas
 const bang=()=>{if(!ac)return;const t=ac.currentTime;noise(t,1.9,.5,'highpass',4800);noise(t,.5,.4,'bandpass',900);tone(t,.45,.7,110,'sine',42);[262,330,392].forEach(f=>tone(t+.05,.16,.09,f,'sawtooth'));[349,440,523,698].forEach(f=>tone(t+.24,1.3,.08,f,'sawtooth'))};
 
 /* ---------- the drum ---------- */
-let held=false,pow=0,side=0,nextHit=0,done=false,last=0;
+let held=false,auto=false,miss=0,pow=0,side=0,nextHit=0,done=false,last=0;
 const hit=$('#hit'),sL=$('#sL'),sR=$('#sR');
 let downAt=0,upAt=-1e4;
-const down=e=>{if(done)return;audio();held=true;downAt=performance.now();root.classList.add('holding');kick()},up=()=>{root.classList.remove('holding');if(downAt){downAt=0;upAt=performance.now()}if(!held)return;held=false;if(!done)$('#hmsg').textContent=pow<.25?'Keep it held down':'So close. Hold it longer'};
+const down=e=>{if(done)return;audio();held=true;downAt=performance.now();root.classList.add('holding');kick()},up=e=>{const ms=downAt?performance.now()-downAt:0;root.classList.remove('holding');if(downAt){downAt=0;upAt=performance.now()}if(!held||auto)return;
+  /* second short press, or a hold the phone took away: the roll plays itself. A quick flick past the drum doesn't count */
+  if(ms&&!done&&!(e&&e.type==='pointercancel'&&ms<150)&&++miss>1){auto=true;return}
+  held=false;if(!done)$('#hmsg').textContent=pow<.25?'Keep it held down':'So close. Hold it longer'};
 /* a press on the words counts too. After 150ms still, a drifting thumb keeps the roll going; a quick flick still scrolls */
 [hit,$('#hold')].forEach(el=>{el.onpointerdown=down;el.oncontextmenu=e=>e.preventDefault();el.addEventListener('touchmove',e=>{if(downAt&&e.cancelable&&performance.now()-downAt>150)e.preventDefault()},{passive:false})});
 addEventListener('selectstart',e=>{if(downAt)e.preventDefault()});
@@ -568,6 +577,7 @@ let drumming=false;
 function kick(){if(!drumming){drumming=true;last=performance.now();requestAnimationFrame(roll)}}
 function roll(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(auto){const r=hit.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)auto=held=false}
   pow=cl(pow+(held?dt/2.7:-dt/1.1));
   if(held&&now>nextHit){side^=1;tap(pow);nextHit=now+mix(92,38,pow);navigator.vibrate&&navigator.vibrate(8)}
   const a=held?mix(13,8,pow):0;
@@ -575,7 +585,7 @@ function roll(now){
   const j=held&&!calm?pow*7:0;hit.style.transform=`translate(calc(-50% + ${(Math.random()-.5)*j}px),calc(-50% + ${(Math.random()-.5)*j}px)) scale(${1+pow*.1})`;
   $('#spot').style.opacity=1-pow*.35;$('#spot').style.transform=`scale(${1-pow*.35})`;$('#hold').style.setProperty('--v',pow);
   if(held)$('#hmsg').textContent=pow<.4?'Keep going':pow<.75?'Louder':'Nearly there';
-  if(pow>=1){done=true;held=false;bang();crash()}
+  if(pow>=1){done=true;held=auto=false;miss=0;bang();crash()}
   if(!done&&(held||pow>0))requestAnimationFrame(roll);else{drumming=false;if(done){pow=0;hit.style.transform='translate(-50%,-50%)';$('#hold').style.setProperty('--v',0);$('#spot').style.cssText='';$('#hmsg').textContent='Press and hold the drum (sound on)'}}
 }
 function crash(){root.classList.add('crash');navigator.vibrate&&navigator.vibrate([40,30,120]);flash(.9);burst(innerWidth/2,innerHeight*.56,170)}
@@ -699,13 +709,18 @@ setInterval(()=>{
 const dig=[0,0,0,0];
 $('#whl').innerHTML=dig.map((_,i)=>`<div class="wh"><button type="button" data-i="${i}" data-d="1" aria-label="Digit ${i+1} up">&#9650;</button><output>0</output><button type="button" data-i="${i}" data-d="9" aria-label="Digit ${i+1} down">&#9660;</button></div>`).join('');
 $('#whl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;dig[i]=(dig[i]+ +b.dataset.d)%10;$$('#whl output')[i].textContent=dig[i];
-  const ok=dig.join('')==='2512',was=$('#lock').classList.contains('ok');$('#lock').classList.toggle('ok',ok);
+  const ok=dig.join('')==='2512',was=$('#lock').classList.contains('ok');$('#lock').classList.toggle('ok',ok);$('#inside').hidden=!ok;
   $('#lmsg').textContent=ok?`Open. ${S.n?S.n+"'s":'Theirs'} would be your first date, or the old house number.`:dig[0]===2&&dig[1]===5?'Day\'s right. Now the month.':"Four digits. You've got this.";
-  if(ok&&!was){const r=$('#lock').getBoundingClientRect();burst(r.left+r.width/2,r.top+60,110);if(ac)bang()}};
+  if(ok&&!was){const r=$('#lock').getBoundingClientRect();burst(r.left+r.width/2,r.top+60,110);if(ac)bang();setTimeout(()=>$('#inside').scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'}),500)}};
+
+$('#lopen').onclick=()=>{[2,5,1].forEach((v,i)=>{dig[i]=v;$$('#whl output')[i].textContent=v});dig[3]=1;$$('#whl button')[6].click()};
+/* coming back from a sample: straight to the prices, not the questions */
+const toPrice=()=>{if(location.hash==='#price'){begin('#price');document.fonts&&document.fonts.ready.then(()=>setTimeout(()=>$('#price').scrollIntoView(),60))}};
+addEventListener('hashchange',toPrice);
 
 /* keep answers if the page is republished while open */
 const hot=window.claude&&window.claude.hot;hot&&hot.snapshot&&hot.snapshot(()=>({...S,on:!root.classList.contains('locked')}));
-fill();layout();
+fill();layout();toPrice();
 hot&&hot.ready&&hot.ready(d=>{if(d&&d.on){const{on,...r}=d;Object.assign(S,r);begin()}});
 document.fonts&&document.fonts.ready.then(layout);
 requestAnimationFrame(frame);
