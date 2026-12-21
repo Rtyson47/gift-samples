@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Drumroll: wrapping for the presents you can't wrap</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="You've bought the trip, the tickets or the dinner. I turn your photos and stories into a web page they open like a card, and the last thing on it is the present. £20 until Christmas, ready within 24 hours of paying.">
+<meta property="og:title" content="Drumroll: wrapping for the presents you can't wrap">
+<meta property="og:description" content="Your photos and stories, in a web page they open like a card. The last thing on it is the present. £20 until Christmas, then £35.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://drumrollgifts.com/simple/">
+<meta property="og:image" content="https://drumrollgifts.com/og.png?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d1222">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14192b;--deep:#0d1222;--cream:#f7f1e6;--paper:#fffaf1;--gold:#d9a943;--gold-l:#f0d48a;--green:#1f5a44;--mut:#c3c5cf;--soft:#4a4f61;--line:#e0d5c2;
+  --serif:'Fraunces',Georgia,serif;--sans:'Archivo',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--cream);color:var(--ink);font:17px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.08;letter-spacing:-.012em;text-wrap:balance}
+p{text-wrap:pretty}
+img{display:block;max-width:100%}
+a{color:var(--green)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;background:var(--gold);color:var(--ink);font-weight:700;text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--gold-l)}
+.btn.line{background:none;border:1.5px solid currentColor;color:inherit}
+
+/* first screen */
+.top{background:radial-gradient(ellipse 70% 60% at 50% 70%,#2a3560 0,#1b2344 50%,var(--deep) 100%);color:var(--cream);padding:18px 0 34px}
+.wm{font:700 27px/1 var(--serif);font-variation-settings:'opsz' 144;letter-spacing:-.015em}
+.wm i{display:inline-block;font-style:normal;transform:rotate(20deg);transform-origin:50% 74%}
+h1{font-size:clamp(32px,5.6vw,60px);margin-top:22px;max-width:15em}
+.sub{margin-top:12px;max-width:37em;font-size:clamp(17px,1.7vw,20px);color:#dcdde4}
+.buy{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:20px}
+.cost{display:flex;align-items:center;gap:12px;font-size:15px;line-height:1.35;color:var(--mut)}
+.cost strong{font:700 40px/1 var(--serif);color:var(--gold)}
+.cost b{color:var(--cream)}
+.go{display:flex;gap:10px}
+
+/* the three pictures: photos, page, present */
+.pics{list-style:none;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:clamp(4px,2vw,28px);align-items:start;margin-top:22px}
+.pics .arr{display:grid;place-items:center;height:clamp(150px,26vw,290px);color:var(--gold);font-size:clamp(18px,3vw,38px);line-height:1}
+.pic{height:clamp(150px,26vw,290px);display:grid;place-items:center}
+.pics p{min-height:42px;margin-top:8px;text-align:center;font-weight:600;font-size:clamp(14px,1.6vw,18px);line-height:1.3}
+.fan{position:relative;width:min(100%,clamp(110px,19vw,215px));height:100%}
+.fan img{position:absolute;width:74%;aspect-ratio:4/3;object-fit:cover;border:clamp(3px,.5vw,6px) solid var(--paper);box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.fan img:nth-child(1){left:0;top:3%;transform:rotate(-7deg)}
+.fan img:nth-child(2){right:0;top:29%;transform:rotate(6deg)}
+.fan img:nth-child(3){left:5%;top:56%;transform:rotate(-3deg)}
+.ph{position:relative;height:100%;aspect-ratio:9/17;border-radius:clamp(13px,2vw,24px);border:clamp(4px,.6vw,7px) solid #05070f;box-shadow:0 0 0 1px rgba(247,241,230,.3),0 12px 28px rgba(0,0,0,.45);overflow:hidden;background:#05070f}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 38%,rgba(5,7,15,.88))}
+.ph span{position:absolute;z-index:1;left:7%;right:7%;bottom:8%;text-align:center;color:#fff;font:700 clamp(12px,1.8vw,21px)/1.15 var(--serif)}
+.ph.end{border-color:var(--gold)}
+
+/* below */
+section{padding:52px 0}
+h2{font-size:clamp(28px,4vw,42px)}
+.lead{margin-top:10px;max-width:38em;color:var(--soft)}
+.how{list-style:none;counter-reset:n;display:grid;gap:22px;margin-top:26px}
+.how li{counter-increment:n;padding-left:52px;position:relative}
+.how li::before{content:counter(n);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#fff;font-weight:700}
+h3{font-size:21px;line-height:1.2;margin-bottom:5px}
+.how h3{padding-top:5px}
+.how p{color:var(--soft)}
+.smp{background:var(--ink);color:var(--cream)}
+.smp .w{display:grid;gap:24px;align-items:center}
+.smp .lead{color:var(--mut);margin-bottom:20px}
+.smp img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:14px}
+.tiers{display:grid;gap:16px;margin-top:26px}
+.tier{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;align-items:flex-start}
+.pr{display:flex;align-items:center;gap:14px;margin:4px 0 10px}
+.pr strong{font:700 48px/1 var(--serif)}
+.pr span{font-size:15px;line-height:1.35;color:var(--soft)}
+.tier p{margin-bottom:18px}
+.tier .btn{margin-top:auto}
+.faq{padding-top:0}
+details{border-bottom:1px solid var(--line)}
+summary{padding:16px 0;font-weight:700;cursor:pointer}
+details p{padding:0 0 18px;max-width:42em;color:var(--soft)}
+footer{background:var(--deep);color:var(--mut);padding:28px 0;font-size:15px}
+footer .w{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}
+footer a{color:var(--gold-l)}footer .wm{color:var(--cream)}
+@media(min-width:760px){
+  .how{grid-template-columns:repeat(3,1fr);gap:32px}
+  .smp .w{grid-template-columns:1fr 1fr;gap:48px}
+  .tiers{grid-template-columns:1fr 1fr}
+  section{padding:72px 0}.faq{padding-top:0}
+}
+@media(max-width:400px){.go .btn{padding:0 20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="w">
+  <span class="wm" role="img" aria-label="Drumroll">Drumr<i>o</i>ll</span>
+  <h1>Wrapping for the presents you can't wrap</h1>
+  <p class="sub">You've bought the trip, the tickets or the dinner. I turn your photos and stories into a web page they open like a card, and the last thing on it is the present.</p>
+  <ol class="pics">
+    <li><div class="pic"><div class="fan"><img src="../interactive/img/umbrella.jpg" alt="A couple under an umbrella"><img src="../interactive/img/dog.jpg" alt="Their dog"><img src="../interactive/img/beach.jpg" alt="Two people on a beach"></div></div><p>You send photos and stories</p></li>
+    <li class="arr" aria-hidden="true">→</li>
+    <li><div class="pic"><div class="ph"><img src="../interactive/img/dog.jpg" alt="" style="object-position:64% 50%"><span>The day we met Bramble</span></div></div><p>They scroll through them</p></li>
+    <li class="arr" aria-hidden="true">→</li>
+    <li><div class="pic"><div class="ph end"><img src="../interactive/img/lisbon.jpg" alt="" style="object-position:28% 50%"><span>We're going to Lisbon!</span></div></div><p>The present's at the end</p></li>
+  </ol>
+  <div class="buy">
+    <div class="go"><a class="btn" href="../sample-dad/">See a sample</a><a class="btn line" href="https://tally.so/r/q5Bga5">Order yours</a></div>
+    <div class="cost"><strong>£20</strong><span><b>Ready within 24 hours of paying.</b><br>£35 from 27 December.</span></div>
+  </div>
+</div></header>
+
+<main>
+<section><div class="w">
+  <h2>You buy the present. I make the page that reveals it.</h2>
+  <ol class="how">
+    <li><h3>Tell me about them</h3><p>Fill in the form with 5 to 10 photos, a few stories and what the present is. It takes about 10 minutes, and phone photos are fine. I email you a link to pay.</p></li>
+    <li><h3>Check the draft</h3><p>It's in your inbox within 24 hours of paying, or 3 hours with Express. One round of changes is included.</p></li>
+    <li><h3>Hand it over</h3><p>Send the link, or print the card I make you and wrap that. There's a code on it to scan.</p></li>
+  </ol>
+</div></section>
+
+<section class="smp"><div class="w">
+  <img src="../interactive/img/racer.jpg" alt="A blue racing car on a track" loading="lazy">
+  <div><h2>Try one: a page for Dad</h2>
+  <p class="lead">Pretend you're Dad, it's Christmas morning and the kids have sent you a link. The family's made up. The page is what you'd get.</p>
+  <a class="btn" href="../sample-dad/">Open Dad's page</a></div>
+</div></section>
+
+<section id="price"><div class="w">
+  <h2>Launch offer, until Christmas</h2>
+  <p class="lead">Last orders are midnight on Christmas Eve.</p>
+  <div class="tiers">
+    <div class="tier"><h3>Standard</h3><div class="pr"><strong>£20</strong><span>Save £15.<br>£35 from 27 December.</span></div><p>Ready within 24 hours of paying. Pay by midnight on Wednesday 23 December to have it for Christmas morning.</p><a class="btn" href="https://tally.so/r/q5Bga5">Order Standard</a></div>
+    <div class="tier"><h3>Express</h3><div class="pr"><strong>£35</strong><span>Save £15.<br>£50 from 27 December.</span></div><p>Ready within 3 hours of paying, ahead of Standard orders.</p><a class="btn" href="https://tally.so/r/q5Bga5">Order Express</a></div>
+  </div>
+</div></section>
+
+<section class="faq"><div class="w">
+  <h2>Questions</h2>
+  <details><summary>Who can see it?</summary><p>Anyone you give the link to, and nobody else. The address is long and random, the page tells search engines not to list it, and nothing links to it. Ask and I'll take it down.</p></details>
+  <details><summary>What happens to my photos?</summary><p>They're used for your page and nothing else. I don't post them or reuse them. Email me and I'll delete them and the page.</p></details>
+  <details><summary>Can I see it before they do?</summary><p>Yes. The first draft comes to you. Nothing goes to them until you send it.</p></details>
+  <details><summary>Do they need an app?</summary><p>No. It's a web page. It opens on any phone, tablet or laptop.</p></details>
+</div></section>
+</main>
+<footer><div class="w"><span class="wm" role="img" aria-label="Drumroll">Drumr<i>o</i>ll</span><span>Questions? <a href="mailto:drumrollgifts@gmail.com">drumrollgifts@gmail.com</a></span></div></footer>
+</body>
+</html>
