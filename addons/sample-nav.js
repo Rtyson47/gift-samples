@@ -31,6 +31,15 @@
   var i = SAMPLES.findIndex(function (s) { return s.dir === here; });   // -1: a sample left out of the list (sample-photos)
   var url = function (s) { return '../' + s.dir + '/'; };
 
+  /* visit counter (GoatCounter, no cookies). It lives here, not in the sample pages, because sample/ is the order template:
+     deploy.sh strips this file from orders, so customers' gift pages are never counted. */
+  var gc = document.createElement('script');
+  gc.async = true;
+  gc.src = 'https://gc.zgo.at/count.js';
+  gc.setAttribute('data-goatcounter', 'https://drumrollgifts.goatcounter.com/count');
+  gc.setAttribute('data-goatcounter-settings', JSON.stringify({ path: '/' + here + '/' }));
+  document.head.appendChild(gc);
+
   /* which sales page to go back to; remembered while they move between samples */
   var from = '';
   try {
