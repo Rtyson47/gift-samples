@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">
+<meta property="og:title" content="You've got a present"><title>You've got a present</title>
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0d1f19;color:#f6ecd6;font:600 20px/1.5 system-ui,sans-serif;text-align:center;padding:0 24px;box-sizing:border-box}</style>
+</head><body><p id="m">One moment&hellip;</p><script>
+(async()=>{
+  const say=s=>document.getElementById('m').textContent=s;
+  const k=location.hash.slice(1); addEventListener('hashchange',()=>location.reload(),{once:true});
+  if(!k) return say('This link is missing its last part. Copy the whole link and try again.');
+  let b; try{const r=await fetch('page.bin?v=1798160121126'); if(!r.ok) throw 0; b=await r.arrayBuffer()}catch(e){return say("It didn't load. Check your signal and refresh.")}
+  try{
+    const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+    const key=await crypto.subtle.importKey('raw',bytes(k.replace(/-/g,'+').replace(/_/g,'/')),'AES-GCM',false,['decrypt']);
+    const d=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12))));
+    let h=d.html; for(const f in d.imgs) h=h.split(f).join(URL.createObjectURL(new Blob([bytes(d.imgs[f])],{type:'image/jpeg'})));
+    document.open(); document.write(h); document.close();
+  }catch(e){say("This link isn't quite right. Copy the whole link and try again.")}
+})();
+</script></body></html>
